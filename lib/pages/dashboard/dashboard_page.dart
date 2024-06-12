@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:internet_connection_checker_plus/internet_connection_checker_plus.dart';
 import 'package:myanmarmarketprice/common/extensions/context_extension.dart';
 
@@ -9,14 +8,14 @@ import '../../constants/color_constant.dart';
 import '../../constants/widget_constant.dart';
 import 'widgets/custom_bottom_navigation_bar.dart';
 
-class Dashboard extends ConsumerStatefulWidget {
+class Dashboard extends StatefulWidget {
   const Dashboard({Key? key}) : super(key: key);
 
   @override
   DashboardState createState() => DashboardState();
 }
 
-class DashboardState extends ConsumerState<Dashboard> {
+class DashboardState extends State<Dashboard> {
   List<CustomBottomNavigationItem> tabs = [];
   final searchController = TextEditingController();
   List<dynamic> children = [];

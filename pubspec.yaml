@@ -18,7 +18,6 @@ dependencies:
     sdk: flutter
   hive: ^2.2.3
   path_provider: ^2.1.2
-  flutter_riverpod: ^2.4.9
   internet_connection_checker_plus: ^2.1.0
   dio:
 

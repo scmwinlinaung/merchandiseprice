@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:myanmarmarketprice/common/extensions/context_extension.dart';
 
 import '../../../constants/color_constant.dart';
 
-class CustomBottomNavigationBar extends ConsumerWidget {
+class CustomBottomNavigationBar extends StatelessWidget {
   final List<CustomBottomNavigationItem> children;
   final Function(int) onChange;
   final int currentIndex;
@@ -20,7 +19,7 @@ class CustomBottomNavigationBar extends ConsumerWidget {
   }
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     return Container(
       height: context.height * 0.08,
       color: const Color(0xffE2E7F2),
@@ -42,7 +41,7 @@ class CustomBottomNavigationBar extends ConsumerWidget {
                       ? ColorConstant.primary
                       : Colors.white),
               child: Icon(icon,
-                  size: context.width * 0.04,
+                  size: context.width * 0.06,
                   color: currentIndex == index ? Colors.white : Colors.black),
             ),
           );

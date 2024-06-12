@@ -1,20 +1,19 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:internet_connection_checker_plus/internet_connection_checker_plus.dart';
 import 'package:myanmarmarketprice/common/extensions/context_extension.dart';
 import 'package:myanmarmarketprice/common/routes/route_names.dart';
 import '../constants/color_constant.dart';
 import '../constants/widget_constant.dart';
 
-class SplashPage extends ConsumerStatefulWidget {
+class SplashPage extends StatefulWidget {
   const SplashPage({Key? key}) : super(key: key);
 
   @override
   SplashPageState createState() => SplashPageState();
 }
 
-class SplashPageState extends ConsumerState<SplashPage> {
+class SplashPageState extends State<SplashPage> {
   late StreamSubscription<InternetStatus> listener;
   startTime() async {
     var duration = const Duration(milliseconds: 500);
