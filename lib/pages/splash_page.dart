@@ -96,8 +96,8 @@ class SplashPageState extends State<SplashPage> {
       body: Container(
         decoration: const BoxDecoration(
             image: DecorationImage(
-                fit: BoxFit.cover,
-                image: AssetImage("assets/images/logo.png"))),
+                fit: BoxFit.contain,
+                image: AssetImage("assets/images/logo.jpeg"))),
       ),
     );
   }

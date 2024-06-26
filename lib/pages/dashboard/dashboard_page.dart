@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:internet_connection_checker_plus/internet_connection_checker_plus.dart';
 import 'package:myanmarmarketprice/common/extensions/context_extension.dart';
+import 'package:myanmarmarketprice/pages/dashboard/category_page.dart';
+import 'package:myanmarmarketprice/pages/dashboard/chart_page.dart';
 
 import '../../constants/color_constant.dart';
 import '../../constants/widget_constant.dart';
@@ -18,7 +20,7 @@ class Dashboard extends StatefulWidget {
 class DashboardState extends State<Dashboard> {
   List<CustomBottomNavigationItem> tabs = [];
   final searchController = TextEditingController();
-  List<dynamic> children = [];
+  List<dynamic> children = [const ChartPage(), const CategoryPage()];
   int index = 0;
   late StreamSubscription<InternetStatus> listener;
 
@@ -106,7 +108,7 @@ class DashboardState extends State<Dashboard> {
         backgroundColor: ColorConstant.light,
       ),
       backgroundColor: ColorConstant.light,
-      body: const LinearProgressIndicator(),
+      body: children[index],
       bottomNavigationBar: CustomBottomNavigationBar(
           children: tabs,
           currentIndex: index,

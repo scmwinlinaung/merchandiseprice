@@ -33,15 +33,15 @@ class CustomBottomNavigationBar extends StatelessWidget {
               changeIndex(index);
             },
             child: Container(
-              width: context.width * 0.06,
-              height: context.width * 0.06,
+              width: context.width * 0.1,
+              height: context.width * 0.1,
               decoration: BoxDecoration(
                   borderRadius: const BorderRadius.all(Radius.circular(25)),
                   color: currentIndex == index
                       ? ColorConstant.primary
                       : Colors.white),
               child: Icon(icon,
-                  size: context.width * 0.06,
+                  size: context.width * 0.08,
                   color: currentIndex == index ? Colors.white : Colors.black),
             ),
           );
