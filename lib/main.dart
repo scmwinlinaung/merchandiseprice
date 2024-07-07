@@ -1,8 +1,10 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:hive/hive.dart';
 import 'package:myanmarmarketprice/common/routes/route_names.dart';
+import 'package:myanmarmarketprice/common/utils/app_config.dart';
 
 import 'package:path_provider/path_provider.dart' as path_provider;
 
@@ -10,7 +12,16 @@ import 'common/routes/route.dart';
 import 'constants/theme.dart';
 
 void main() async {
+  // await dotenv.load(fileName: ".env");
   WidgetsFlutterBinding.ensureInitialized();
+
+  // String baseHttpUrl = dotenv.env['BASEHTTPURL']!;
+  AppConfig.create(
+      appName: "MyanMarket",
+      apiHttp: "http://127.0.0.1:7000/api/v1",
+      apiWebsocket: "",
+      flavor: Flavor.dev,
+      session: 6000);
   await _initHiveData();
   runApp(const MyApp());
 }

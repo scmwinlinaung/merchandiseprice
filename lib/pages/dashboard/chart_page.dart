@@ -1,21 +1,13 @@
 import 'package:fl_chart/fl_chart.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:myanmarmarketprice/common/extensions/context_extension.dart';
-import 'package:myanmarmarketprice/pages/dashboard/widgets/custom_drop_down_widget.dart';
+import 'package:get/get.dart';
+import 'package:myanmarmarketprice/controllers/chart_controller.dart';
+import 'package:myanmarmarketprice/pages/dashboard/widgets/custom_searchable_drop_down_widget.dart';
 
 import '../../constants/color_constant.dart';
 
-class ChartPage extends StatefulWidget {
+class ChartPage extends StatelessWidget {
   const ChartPage({super.key});
-
-  @override
-  State<ChartPage> createState() => _ChartPageState();
-}
-
-class _ChartPageState extends State<ChartPage> {
-  List<String> durationDropDown = ['1 year', '6 months', '3 months', '1 month'];
-  List<String> itemDropDown = ['USD', 'AUD', 'JPY'];
   Widget bottomTitleWidgets(double value, TitleMeta meta) {
     const style = TextStyle(
       fontSize: 14,
@@ -83,6 +75,7 @@ class _ChartPageState extends State<ChartPage> {
 
   @override
   Widget build(BuildContext context) {
+    final ChartController chartController = Get.put(ChartController());
     return Padding(
       padding: const EdgeInsets.fromLTRB(15, 10, 10, 10),
       child: Column(
@@ -91,10 +84,10 @@ class _ChartPageState extends State<ChartPage> {
         children: [
           Row(
             children: [
-              CustomDropDownWidget(
-                menus: durationDropDown,
-                value: durationDropDown[0],
-                function: () {},
+              CustomSearchableDropDownWidget(
+                menus: const ["1 year", "6 months", "3 months", "1 month"],
+                value: "1 year",
+                function: (item) {},
                 icon: const Icon(
                   Icons.calendar_month,
                   size: 25,
@@ -103,12 +96,23 @@ class _ChartPageState extends State<ChartPage> {
               const SizedBox(
                 width: 10,
               ),
-              CustomDropDownWidget(
-                menus: itemDropDown,
-                value: itemDropDown[0],
-                function: () {},
-                icon: const SizedBox.shrink(),
-              ),
+              GetBuilder<ChartController>(
+                  init: chartController,
+                  builder: (controller) {
+                    if (controller.itemNameList.isNotEmpty) {
+                      return CustomSearchableDropDownWidget(
+                        menus: controller.itemNameList,
+                        value: controller.itemNameList[0],
+                        function: (item) {},
+                        icon: const Icon(
+                          Icons.attach_money,
+                          size: 25,
+                        ),
+                      );
+                    } else {
+                      return const SizedBox.shrink();
+                    }
+                  }),
             ],
           ),
           const SizedBox(
@@ -143,7 +147,7 @@ class _ChartPageState extends State<ChartPage> {
                         FlSpot(11, 7),
                       ],
                       color: Colors.green,
-                      isCurved: true,
+                      isCurved: false,
                       barWidth: 3,
                       belowBarData: BarAreaData(
                         show: true,
