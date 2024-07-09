@@ -16,14 +16,13 @@ class SplashPage extends StatefulWidget {
 class SplashPageState extends State<SplashPage> {
   late StreamSubscription<InternetStatus> listener;
   startTime() async {
-    var duration = const Duration(milliseconds: 500);
+    var duration = const Duration(milliseconds: 300);
     return Timer(duration, navigationPage);
   }
 
   void navigationPage() async {
     Future.sync(() {
-      Navigator.of(context).pushNamedAndRemoveUntil(
-          MyanmarMarketPriceRoute.dashboard, (route) => false);
+      Navigator.of(context).pushNamed(MyanmarMarketPriceRoute.dashboard);
     });
   }
 
@@ -53,7 +52,7 @@ class SplashPageState extends State<SplashPage> {
               ),
             ));
           });
-          startTime();
+
           break;
         case InternetStatus.disconnected:
           Future.sync(() {
@@ -79,7 +78,7 @@ class SplashPageState extends State<SplashPage> {
           break;
       }
     });
-
+    startTime();
     super.initState();
   }
 

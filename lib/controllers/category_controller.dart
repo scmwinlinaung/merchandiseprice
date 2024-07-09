@@ -13,6 +13,6 @@ class CategoryController extends GetxController {
   Future<void> retrieveMarket() async {
     final categoryService = CategoryService();
     marketList.value = await categoryService.retrieveMarket();
-    update();
+    update(marketList);
   }
 }

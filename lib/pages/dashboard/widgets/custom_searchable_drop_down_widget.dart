@@ -130,6 +130,7 @@ class CustomSearchableDropDownWidget extends StatelessWidget {
           item,
           textAlign: TextAlign.center,
           style: TextStyle(
+              fontSize: 18,
               color: isSelected ? Colors.black : Colors.white,
               fontWeight: isSelected ? FontWeight.bold : FontWeight.normal),
         ),
