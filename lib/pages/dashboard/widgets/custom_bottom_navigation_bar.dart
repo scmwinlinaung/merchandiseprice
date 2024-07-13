@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:myanmarmarketprice/common/extensions/context_extension.dart';
-
 import '../../../constants/color_constant.dart';
 
 class CustomBottomNavigationBar extends StatelessWidget {
@@ -21,7 +20,7 @@ class CustomBottomNavigationBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: context.height * 0.08,
+      height: context.screenHeight * 0.08,
       color: const Color(0xffE2E7F2),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceAround,
@@ -33,15 +32,15 @@ class CustomBottomNavigationBar extends StatelessWidget {
               changeIndex(index);
             },
             child: Container(
-              width: context.width * 0.1,
-              height: context.width * 0.1,
+              width: context.screenWidth * 0.1,
+              height: context.screenWidth * 0.1,
               decoration: BoxDecoration(
                   borderRadius: const BorderRadius.all(Radius.circular(25)),
                   color: currentIndex == index
                       ? ColorConstant.primary
                       : Colors.white),
               child: Icon(icon,
-                  size: context.width * 0.08,
+                  size: context.screenWidth * 0.08,
                   color: currentIndex == index ? Colors.white : Colors.black),
             ),
           );

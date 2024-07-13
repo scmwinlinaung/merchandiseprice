@@ -5,7 +5,7 @@ class ChartService {
   final dio = Dio();
 
   Future<List<String>> retrieveItemName() async {
-    final result = await dio.get("${AppConfig.shared.apiHttp}/item_name");
+    final result = await dio.get("${AppConfig.shared.apiHttp}/itemName");
 
     return (result.data as Iterable).map((e) => e["name"].toString()).toList();
   }

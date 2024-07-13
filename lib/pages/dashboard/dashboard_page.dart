@@ -38,7 +38,7 @@ class DashboardState extends State<Dashboard> {
               content: Row(
                 children: [
                   SizedBox(
-                    width: context.width * 0.8,
+                    width: context.screenWidth * 0.8,
                     child: const Text(
                       WidgetConstant.connectionTitle,
                       style: TextStyle(fontSize: 14, color: Colors.black),
@@ -61,7 +61,7 @@ class DashboardState extends State<Dashboard> {
               content: Row(
                 children: [
                   SizedBox(
-                    width: context.width * 0.8,
+                    width: context.screenWidth * 0.8,
                     child: const Text(
                       WidgetConstant.noConnectionTitle,
                       style: TextStyle(fontSize: 14, color: Colors.black),

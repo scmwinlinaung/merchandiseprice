@@ -7,4 +7,11 @@ class CategoryConstant {
     Icons.monetization_on,
     Icons.oil_barrel
   ];
+
+  static const List<String> currencyHeader = [
+    "Currency",
+    "Unit",
+    "Buy",
+    "Sell"
+  ];
 }

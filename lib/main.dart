@@ -1,7 +1,6 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:hive/hive.dart';
 import 'package:myanmarmarketprice/common/routes/route_names.dart';
 import 'package:myanmarmarketprice/common/utils/app_config.dart';
@@ -41,7 +40,7 @@ class MyApp extends StatelessWidget {
       title: 'Multimedia',
       theme: ThemeConstant.lightTheme,
       darkTheme: ThemeConstant.darkTheme,
-      initialRoute: MyanmarMarketPriceRoute.splash,
+      initialRoute: MerchandisePriceRoute.splash,
       routes: RoutePage.routes,
     );
   }

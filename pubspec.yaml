@@ -25,7 +25,7 @@ dependencies:
   fl_chart: ^0.68.0
   flutter_dotenv:
   dropdown_search: ^5.0.6
-
+  scrollable_table_view: ^2.0.3
 dev_dependencies:
   flutter_test:
     sdk: flutter
