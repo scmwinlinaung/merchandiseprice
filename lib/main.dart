@@ -22,6 +22,7 @@ void main() async {
       flavor: Flavor.dev,
       session: 6000);
   await _initHiveData();
+
   runApp(const MyApp());
 }
 

@@ -1,9 +1,11 @@
+import '../common/utils/date_formation.dart';
+
 class Market {
   final String id;
   final String name;
   final String description;
-  final String createdDatetime;
-  final String modifiedDatetime;
+  final DateTime createdDatetime;
+  final DateTime modifiedDatetime;
 
   Market(
       {required this.id,
@@ -17,7 +19,9 @@ class Market {
         id: json["id"] ?? "",
         name: json["name"] ?? "",
         description: json["description"] ?? "",
-        createdDatetime: json["created_datetime"] ?? "",
-        modifiedDatetime: json["modified_datetime"] ?? "");
+        createdDatetime: DateFormation()
+            .convertStringToYYYYMMDDHHMMSS(json["createdDatetime"] ?? ""),
+        modifiedDatetime: DateFormation()
+            .convertStringToYYYYMMDDHHMMSS(json["modifiedDatetime"] ?? ""));
   }
 }

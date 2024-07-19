@@ -1,3 +1,5 @@
+import 'package:myanmarmarketprice/common/utils/date_formation.dart';
+
 enum Status { UP, DOWN }
 
 class Item {
@@ -5,15 +7,23 @@ class Item {
   final String name;
   final String marketId;
   final String unit;
+  final double buyPrice;
+  final double sellPrice;
+  final double buyPriceChanges;
+  final double sellPriceChanges;
   final Status status;
-  final String createdDatetime;
-  final String modifiedDatetime;
+  final DateTime createdDatetime;
+  final DateTime modifiedDatetime;
 
   Item(
       {required this.id,
       required this.name,
       required this.marketId,
       required this.unit,
+      required this.buyPrice,
+      required this.sellPrice,
+      required this.buyPriceChanges,
+      required this.sellPriceChanges,
       required this.status,
       required this.createdDatetime,
       required this.modifiedDatetime});
@@ -23,8 +33,16 @@ class Item {
         name: json["name"] ?? "",
         marketId: json["market_id"] ?? "",
         unit: json["unit"] ?? "",
+        buyPrice: double.parse((json["buyPrice"] ?? 0).toString()),
+        sellPrice: double.parse((json["sellPrice"] ?? 0).toString()),
+        buyPriceChanges:
+            double.parse((json["buyPriceChanges"] ?? 0).toString()),
+        sellPriceChanges:
+            double.parse((json["sellPriceChanges"] ?? 0).toString()),
         status: Status.values.byName(json["status"] ?? ""),
-        createdDatetime: json["created_datetime"] ?? "",
-        modifiedDatetime: json["modified_datetime"] ?? "");
+        createdDatetime: DateFormation()
+            .convertStringToYYYYMMDDHHMMSS(json["createdDatetime"] ?? ""),
+        modifiedDatetime: DateFormation()
+            .convertStringToYYYYMMDDHHMMSS(json["modifiedDatetime"] ?? ""));
   }
 }
