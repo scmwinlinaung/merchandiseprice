@@ -1,10 +1,8 @@
-import 'package:dio/dio.dart';
 import 'package:myanmarmarketprice/models/market.dart';
+import 'package:myanmarmarketprice/services/api_service.dart';
 import '../common/utils/app_config.dart';
 
-class CategoryService {
-  final dio = Dio();
-
+class CategoryService extends ApiService {
   Future<List<Market>> retrieveMarket() async {
     final result = await dio.get("${AppConfig.shared.apiHttp}/market");
 

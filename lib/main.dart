@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:hive/hive.dart';
 import 'package:myanmarmarketprice/common/routes/route_names.dart';
 import 'package:myanmarmarketprice/common/utils/app_config.dart';
+import 'package:myanmarmarketprice/constants/app_constant.dart';
+import 'package:myanmarmarketprice/services/app_service.dart';
 
 import 'package:path_provider/path_provider.dart' as path_provider;
 
@@ -21,14 +23,18 @@ void main() async {
       apiWebsocket: "",
       flavor: Flavor.dev,
       session: 6000);
-  await _initHiveData();
-
+  final box = await _initHiveData();
+  AppService appService = AppService();
+  // generating jwt token
+  final token = await appService.generateToken();
+  box.put(AppConstant.jwtSecureToken, token);
   runApp(const MyApp());
 }
 
-Future<void> _initHiveData() async {
+Future<Box> _initHiveData() async {
   Directory directory = await path_provider.getApplicationDocumentsDirectory();
   Hive.init(directory.path);
+  return Hive.openBox(AppConstant.hiveBoxName);
 }
 
 class MyApp extends StatelessWidget {

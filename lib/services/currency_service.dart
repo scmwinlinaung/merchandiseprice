@@ -1,11 +1,9 @@
-import 'package:dio/dio.dart';
 import 'package:myanmarmarketprice/models/item.dart';
+import 'package:myanmarmarketprice/services/api_service.dart';
 
 import '../common/utils/app_config.dart';
 
-class CurrencyService {
-  final dio = Dio();
-
+class CurrencyService extends ApiService {
   Future<List<Item>> retrieveCurrency(String marketId) async {
     final result = await dio
         .get("${AppConfig.shared.apiHttp}/allItemWithLatestPrice/$marketId");
