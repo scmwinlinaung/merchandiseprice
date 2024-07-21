@@ -79,6 +79,7 @@ class CategoryPage extends StatelessWidget {
                                   height: 20,
                                 ),
                               CircleAvatar(
+                                radius: 25,
                                 backgroundColor: Colors.white,
                                 child: Icon(
                                   CategoryConstant.categoryIcons[i],

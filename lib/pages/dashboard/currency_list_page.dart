@@ -36,9 +36,10 @@ class CurrencyListPage extends StatelessWidget {
                       label: label,
                     );
                   }).toList(),
+                  headerHeight: context.screenHeight * 0.05,
                   rows: [
                     for (var currency in controller.currencyList) ...[
-                      TableViewRow(cells: [
+                      TableViewRow(height: context.screenHeight / 16, cells: [
                         TableViewCell(
                           child: Text(currency.name),
                         ),
