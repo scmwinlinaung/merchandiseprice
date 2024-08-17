@@ -14,4 +14,6 @@ class CategoryConstant {
     "Buy",
     "Sell"
   ];
+
+  static const List<double> currencyHeaderWidth = [0.2, 0.2, 0.3, 0.3];
 }

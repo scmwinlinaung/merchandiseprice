@@ -1,9 +1,9 @@
 import 'package:myanmarmarketprice/common/utils/date_formation.dart';
+import 'package:myanmarmarketprice/models/base_model.dart';
 
 enum Status { UP, DOWN }
 
-class Item {
-  final String id;
+class Item extends BaseModel {
   final String name;
   final String marketId;
   final String unit;
@@ -12,21 +12,20 @@ class Item {
   final double buyPriceChanges;
   final double sellPriceChanges;
   final Status status;
-  final DateTime createdDatetime;
-  final DateTime modifiedDatetime;
 
-  Item(
-      {required this.id,
-      required this.name,
-      required this.marketId,
-      required this.unit,
-      required this.buyPrice,
-      required this.sellPrice,
-      required this.buyPriceChanges,
-      required this.sellPriceChanges,
-      required this.status,
-      required this.createdDatetime,
-      required this.modifiedDatetime});
+  Item({
+    required super.id,
+    required super.createdDatetime,
+    required super.modifiedDatetime,
+    required this.name,
+    required this.marketId,
+    required this.unit,
+    required this.buyPrice,
+    required this.sellPrice,
+    required this.buyPriceChanges,
+    required this.sellPriceChanges,
+    required this.status,
+  });
   factory Item.fromJson(Map<String, dynamic> json) {
     return Item(
         id: json["id"] ?? "",

@@ -1,22 +1,20 @@
+import 'package:myanmarmarketprice/models/base_model.dart';
+
 import '../common/utils/date_formation.dart';
 
-class Location {
-  final String id;
+class Location extends BaseModel {
   final String state;
   final String district;
   final String subdistrict;
   final String city;
-  final DateTime createdDatetime;
-  final DateTime modifiedDatetime;
-
   Location(
-      {required this.id,
+      {required super.id,
       required this.state,
       required this.district,
       required this.subdistrict,
       required this.city,
-      required this.createdDatetime,
-      required this.modifiedDatetime});
+      required super.createdDatetime,
+      required super.modifiedDatetime});
   factory Location.fromJson(Map<String, dynamic> json) {
     return Location(
         id: json["id"] ?? "",

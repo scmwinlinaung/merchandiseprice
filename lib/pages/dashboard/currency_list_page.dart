@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:myanmarmarketprice/common/extensions/context_extension.dart';
 import 'package:myanmarmarketprice/constants/category_constant.dart';
+import 'package:myanmarmarketprice/constants/color_constant.dart';
 import 'package:myanmarmarketprice/controllers/currency_controller.dart';
+import 'package:myanmarmarketprice/models/item.dart';
 import 'package:scrollable_table_view/scrollable_table_view.dart';
 
 class CurrencyListPage extends StatelessWidget {
@@ -24,37 +26,101 @@ class CurrencyListPage extends StatelessWidget {
               });
             },
             builder: (controller) {
-              return ScrollableTableView(
-                  headerBackgroundColor: Colors.grey,
-
-                  // paginationController: paginationController,
-                  headers: CategoryConstant.currencyHeader.map((label) {
-                    return TableViewHeader(
-                      width: context.screenWidth / 4,
-                      textStyle:
-                          const TextStyle(color: Colors.white, fontSize: 18),
-                      label: label,
-                    );
-                  }).toList(),
-                  headerHeight: context.screenHeight * 0.05,
-                  rows: [
-                    for (var currency in controller.currencyList) ...[
-                      TableViewRow(height: context.screenHeight / 16, cells: [
-                        TableViewCell(
-                          child: Text(currency.name),
-                        ),
-                        TableViewCell(
-                          child: Text(currency.unit),
-                        ),
-                        TableViewCell(
-                          child: Text(currency.buyPrice.toString()),
-                        ),
-                        TableViewCell(
-                          child: Text(currency.sellPrice.toString()),
-                        ),
-                      ])
-                    ]
-                  ]);
+              return Obx(() {
+                var i = 0;
+                return ScrollableTableView(
+                    headerBackgroundColor: Colors.grey.withOpacity(0.7),
+                    // paginationController: paginationController,
+                    headers: CategoryConstant.currencyHeader.map((label) {
+                      var widget = TableViewHeader(
+                        width: context.screenWidth *
+                            CategoryConstant.currencyHeaderWidth[i],
+                        textStyle:
+                            const TextStyle(color: Colors.white, fontSize: 18),
+                        label: label,
+                      );
+                      i++;
+                      return widget;
+                    }).toList(),
+                    headerHeight: context.screenHeight * 0.06,
+                    rows: [
+                      for (var j = 0;
+                          j < currencyController.currencyList.length;
+                          j++) ...[
+                        TableViewRow(
+                            onTap: () {
+                              controller.selectRow(j);
+                            },
+                            backgroundColor:
+                                j == controller.selectedRowIndex.value
+                                    ? ColorConstant.primary.withOpacity(0.2)
+                                    : Colors.transparent,
+                            height: context.screenHeight / 16,
+                            cells: [
+                              TableViewCell(
+                                child: Text(
+                                    currencyController.currencyList[j].name,
+                                    style:
+                                        Theme.of(context).textTheme.bodyMedium),
+                              ),
+                              TableViewCell(
+                                child: Text(
+                                    currencyController.currencyList[j].unit,
+                                    style:
+                                        Theme.of(context).textTheme.bodyMedium),
+                              ),
+                              TableViewCell(
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Text(
+                                        currencyController
+                                            .currencyList[j].buyPrice
+                                            .toString(),
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .bodyMedium),
+                                    currencyController.currencyList[j].status ==
+                                            Status.UP
+                                        ? const Icon(
+                                            Icons.arrow_upward,
+                                            color: ColorConstant.primary,
+                                            size: 25,
+                                          )
+                                        : const Icon(Icons.arrow_downward,
+                                            color: ColorConstant.primary,
+                                            size: 25)
+                                  ],
+                                ),
+                              ),
+                              TableViewCell(
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Text(
+                                        currencyController
+                                            .currencyList[j].sellPrice
+                                            .toString(),
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .bodyMedium),
+                                    currencyController.currencyList[j].status ==
+                                            Status.UP
+                                        ? const Icon(
+                                            Icons.arrow_upward,
+                                            color: ColorConstant.primary,
+                                            size: 25,
+                                          )
+                                        : const Icon(Icons.arrow_downward,
+                                            color: ColorConstant.primary,
+                                            size: 25)
+                                  ],
+                                ),
+                              )
+                            ]),
+                      ]
+                    ]);
+              });
             }));
   }
 }
