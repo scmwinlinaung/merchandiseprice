@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+import 'package:myanmarmarketprice/common/utils/date_formation.dart';
 import 'package:myanmarmarketprice/models/item.dart';
 import 'package:myanmarmarketprice/services/currency_service.dart';
 
@@ -21,10 +22,14 @@ class CurrencyController extends GetxController {
     update();
   }
 
-  Future<void> getPriceHistoryOfItem(String itemId) async {
+  Future<void> summaryOfAItemPrice(String itemId, String locationId,
+      String startDate, String endDate) async {
     final currencyService = CurrencyService();
-    currencyPriceHistoryList.value =
-        await currencyService.getPriceHistoryOfCurrrency(itemId);
+    currencyPriceHistoryList.value = await currencyService.summaryOfAItemPrice(
+        itemId,
+        locationId,
+        DateFormation().convertDateToYYYYMMDDHHMMSSString(DateTime.now()),
+        endDate);
     update();
   }
 }

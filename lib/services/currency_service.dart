@@ -11,9 +11,11 @@ class CurrencyService extends ApiService {
     return (result.data as Iterable).map((e) => Item.fromJson(e)).toList();
   }
 
-  Future<List<Item>> getPriceHistoryOfCurrrency(String itemId) async {
-    final result =
-        await dio.get("${AppConfig.shared.apiHttp}/itemPriceHistory/$itemId");
+  Future<List<Item>> summaryOfAItemPrice(String itemId, String locationId,
+      String startDate, String endDate) async {
+    final result = await dio.get(
+        "${AppConfig.shared.apiHttp}/summaryOfAItemPrice",
+        data: {itemId, locationId, startDate, endDate});
 
     return (result.data as Iterable).map((e) => Item.fromJson(e)).toList();
   }
