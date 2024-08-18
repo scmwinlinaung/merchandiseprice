@@ -22,9 +22,9 @@ class ThemeConstant {
         fontWeight: FontWeight.w600,
       ),
       titleLarge: TextStyle(
-        // color: ColorConstant.secondary,
+        color: Colors.white,
         fontSize: 18,
-        fontWeight: FontWeight.w600,
+        fontWeight: FontWeight.bold,
       ),
       titleMedium: TextStyle(
         // color: ColorConstant.secondary,
@@ -84,7 +84,7 @@ class ThemeConstant {
         fontWeight: FontWeight.w600,
       ),
       titleLarge: TextStyle(
-        color: ColorConstant.darkSecondary,
+        color: Colors.white,
         fontSize: 18,
         fontWeight: FontWeight.w600,
       ),

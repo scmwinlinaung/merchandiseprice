@@ -7,6 +7,8 @@ import 'package:myanmarmarketprice/controllers/currency_controller.dart';
 import 'package:myanmarmarketprice/models/item.dart';
 import 'package:scrollable_table_view/scrollable_table_view.dart';
 
+import '../../common/routes/route_names.dart';
+
 class CurrencyListPage extends StatelessWidget {
   const CurrencyListPage({super.key});
 
@@ -22,6 +24,7 @@ class CurrencyListPage extends StatelessWidget {
             init: currencyController,
             initState: (state) async {
               WidgetsBinding.instance.addPostFrameCallback((_) async {
+                state.controller?.selectRow(-1);
                 await state.controller?.retrieveCurrency(marketId);
               });
             },
@@ -50,6 +53,14 @@ class CurrencyListPage extends StatelessWidget {
                         TableViewRow(
                             onTap: () {
                               controller.selectRow(j);
+                              Navigator.pushNamed(context,
+                                  MerchandisePriceRoute.currencyHistory,
+                                  arguments: {
+                                    "itemId":
+                                        currencyController.currencyList[j].id,
+                                    "locationId": currencyController
+                                        .currencyList[j].locationId
+                                  });
                             },
                             backgroundColor:
                                 j == controller.selectedRowIndex.value
@@ -88,7 +99,7 @@ class CurrencyListPage extends StatelessWidget {
                                             size: 25,
                                           )
                                         : const Icon(Icons.arrow_downward,
-                                            color: ColorConstant.primary,
+                                            color: ColorConstant.danger,
                                             size: 25)
                                   ],
                                 ),
@@ -112,7 +123,7 @@ class CurrencyListPage extends StatelessWidget {
                                             size: 25,
                                           )
                                         : const Icon(Icons.arrow_downward,
-                                            color: ColorConstant.primary,
+                                            color: ColorConstant.danger,
                                             size: 25)
                                   ],
                                 ),

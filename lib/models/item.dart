@@ -6,31 +6,35 @@ enum Status { UP, DOWN }
 class Item extends BaseModel {
   final String name;
   final String marketId;
+  final String locationId;
   final String unit;
   final double buyPrice;
   final double sellPrice;
   final double buyPriceChanges;
   final double sellPriceChanges;
   final Status status;
+  final String time;
 
-  Item({
-    required super.id,
-    required super.createdDatetime,
-    required super.modifiedDatetime,
-    required this.name,
-    required this.marketId,
-    required this.unit,
-    required this.buyPrice,
-    required this.sellPrice,
-    required this.buyPriceChanges,
-    required this.sellPriceChanges,
-    required this.status,
-  });
+  Item(
+      {required super.id,
+      required super.createdDatetime,
+      required super.modifiedDatetime,
+      required this.name,
+      required this.marketId,
+      required this.locationId,
+      required this.unit,
+      required this.buyPrice,
+      required this.sellPrice,
+      required this.buyPriceChanges,
+      required this.sellPriceChanges,
+      required this.status,
+      required this.time});
   factory Item.fromJson(Map<String, dynamic> json) {
     return Item(
         id: json["id"] ?? "",
+        locationId: json["locationId"] ?? "",
         name: json["name"] ?? "",
-        marketId: json["market_id"] ?? "",
+        marketId: json["marketId"] ?? "",
         unit: json["unit"] ?? "",
         buyPrice: double.parse((json["buyPrice"] ?? 0).toString()),
         sellPrice: double.parse((json["sellPrice"] ?? 0).toString()),
@@ -39,6 +43,7 @@ class Item extends BaseModel {
         sellPriceChanges:
             double.parse((json["sellPriceChanges"] ?? 0).toString()),
         status: Status.values.byName(json["status"] ?? ""),
+        time: json["time"] ?? "",
         createdDatetime: DateFormation()
             .convertStringToYYYYMMDDHHMMSS(json["createdDatetime"] ?? ""),
         modifiedDatetime: DateFormation()

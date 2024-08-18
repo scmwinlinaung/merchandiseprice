@@ -1,4 +1,5 @@
 import 'package:myanmarmarketprice/models/item.dart';
+import 'package:myanmarmarketprice/models/summary_of_item.dart';
 import 'package:myanmarmarketprice/services/api_service.dart';
 
 import '../common/utils/app_config.dart';
@@ -11,12 +12,19 @@ class CurrencyService extends ApiService {
     return (result.data as Iterable).map((e) => Item.fromJson(e)).toList();
   }
 
-  Future<List<Item>> summaryOfAItemPrice(String itemId, String locationId,
-      String startDate, String endDate) async {
+  Future<List<SummaryOfItem>> summaryOfAItemPrice(String itemId,
+      String locationId, String startDate, String endDate) async {
     final result = await dio.get(
         "${AppConfig.shared.apiHttp}/summaryOfAItemPrice",
-        data: {itemId, locationId, startDate, endDate});
-
-    return (result.data as Iterable).map((e) => Item.fromJson(e)).toList();
+        queryParameters: {
+          "itemId": itemId,
+          "locationId": locationId,
+          "startDate": startDate,
+          "endDate": endDate
+        });
+    print(result.data);
+    return (result.data as Iterable)
+        .map((e) => SummaryOfItem.fromJson(e))
+        .toList();
   }
 }
