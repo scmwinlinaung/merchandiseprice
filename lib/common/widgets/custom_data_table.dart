@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:myanmarmarketprice/common/extensions/context_extension.dart';
+import 'package:myanmarmarketprice/common/utils/date_formation.dart';
 import '../../constants/color_constant.dart';
 import '../../models/item.dart';
 
@@ -43,7 +44,9 @@ class CustomDataTable extends StatelessWidget {
               SizedBox(
                 width: context.screenWidth * 0.22,
                 child: Center(
-                  child: Text(items[j].time,
+                  child: Text(
+                      DateFormation()
+                          .convert24HourFormatTo12Hour(items[j].time),
                       style: Theme.of(context).textTheme.bodyMedium),
                 ),
               ),

@@ -32,4 +32,15 @@ class DateFormation {
   String convertDateToYYYYMMDDHHMMSSString(DateTime dateTime) {
     return "${dateTime.year}-${dateTime.month}-${dateTime.day} ${dateTime.hour}:${dateTime.minute}:${dateTime.second}";
   }
+
+  String convert24HourFormatTo12Hour(String time) {
+    List<String> splittedTime = time.split(":");
+    int hour = int.tryParse(splittedTime[0])!;
+    if (hour >= 12) {
+      hour = hour % 12;
+      return "$hour:${splittedTime[1]}:${splittedTime[2]} PM";
+    } else {
+      return "$hour:${splittedTime[1]}:${splittedTime[2]} AM";
+    }
+  }
 }

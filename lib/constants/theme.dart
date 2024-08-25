@@ -4,7 +4,9 @@ import 'package:myanmarmarketprice/constants/color_constant.dart';
 class ThemeConstant {
   static final lightTheme = ThemeData(
     scaffoldBackgroundColor: Colors.white,
-    appBarTheme: const AppBarTheme(color: ColorConstant.primary),
+    appBarTheme: const AppBarTheme(
+        iconTheme: IconThemeData(color: Colors.white),
+        color: ColorConstant.primary),
     primaryColor: ColorConstant.primary,
     indicatorColor: const Color(0xff5e87d4),
     floatingActionButtonTheme: const FloatingActionButtonThemeData(
@@ -64,6 +66,9 @@ class ThemeConstant {
   );
 
   static final darkTheme = ThemeData(
+    appBarTheme: const AppBarTheme(
+        iconTheme: IconThemeData(color: Colors.white),
+        color: ColorConstant.primary),
     primaryColor: ColorConstant.darkPrimary,
     iconTheme: IconThemeData(
       color: Colors.lightBlue.shade200,

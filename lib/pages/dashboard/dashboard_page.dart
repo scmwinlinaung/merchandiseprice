@@ -102,11 +102,11 @@ class DashboardState extends State<Dashboard> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        elevation: 0,
-        toolbarOpacity: 0,
-        bottomOpacity: 0,
-        backgroundColor: ColorConstant.light,
-      ),
+          elevation: 0,
+          toolbarOpacity: 0,
+          bottomOpacity: 0,
+          backgroundColor: ColorConstant.light,
+          automaticallyImplyLeading: false),
       backgroundColor: ColorConstant.light,
       body: children[index],
       bottomNavigationBar: CustomBottomNavigationBar(
