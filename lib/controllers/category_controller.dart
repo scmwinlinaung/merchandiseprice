@@ -3,7 +3,7 @@ import 'package:myanmarmarketprice/models/market.dart';
 import 'package:myanmarmarketprice/services/category_service.dart';
 
 class CategoryController extends GetxController {
-  var marketList = <Market>[].obs;
+  var categoryList = <Market>[].obs;
   @override
   void onInit() {
     retrieveMarket();
@@ -12,7 +12,7 @@ class CategoryController extends GetxController {
 
   Future<void> retrieveMarket() async {
     final categoryService = CategoryService();
-    marketList.value = await categoryService.retrieveMarket();
+    categoryList.value = await categoryService.retrieveMarket();
     update();
   }
 }
