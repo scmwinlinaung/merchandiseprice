@@ -5,17 +5,37 @@ import 'package:myanmarmarketprice/services/currency_service.dart';
 import '../models/summary_of_item.dart';
 
 class CurrencyController extends GetxController {
+  var startDate = "".obs;
+  var endDate = "".obs;
+  var itemId = "".obs;
+  var locationId = "".obs;
   var currencyList = <Item>[].obs;
+  var isLoading = false.obs;
   var currencyPriceHistoryList = <SummaryOfItem>[].obs;
   var selectedRowIndex = (-1).obs;
-  var numberOfDays = (0).obs;
 
   void selectRow(int index) {
     selectedRowIndex.value = index;
   }
 
-  void updateNumberOfDays() {
-    numberOfDays.value += 5;
+  void setStartDate(String date) {
+    startDate.value = date;
+  }
+
+  void setEndDate(String date) {
+    endDate.value = date;
+  }
+
+  void setItemId(String id) {
+    itemId.value = id;
+  }
+
+  void setLocationId(String id) {
+    locationId.value = id;
+  }
+
+  void setLoading(bool load) {
+    isLoading.value = load;
   }
 
   Future<void> retrieveCurrency(String marketId) async {
@@ -29,7 +49,7 @@ class CurrencyController extends GetxController {
     final currencyService = CurrencyService();
     final summaryOfPriceHistory = await currencyService.summaryOfAItemPrice(
         itemId, locationId, startDate, endDate);
-    currencyPriceHistoryList.addAll(summaryOfPriceHistory);
+    currencyPriceHistoryList += summaryOfPriceHistory;
     update();
   }
 }

@@ -19,9 +19,9 @@ class DateFormation {
     }
   }
 
-  DateTime generateSpecifiedDaysBefore(int days) {
-    DateTime now = DateTime.now();
-    DateTime specifiedDaysBefore = now.subtract(Duration(days: days));
+  DateTime generateSpecifiedDaysBefore(String date) {
+    DateTime parsedDate = DateTime.parse(date);
+    DateTime specifiedDaysBefore = parsedDate.subtract(const Duration(days: 5));
     return specifiedDaysBefore;
   }
 

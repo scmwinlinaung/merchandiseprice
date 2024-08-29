@@ -14,10 +14,6 @@ class CurrencyService extends ApiService {
 
   Future<List<SummaryOfItem>> summaryOfAItemPrice(String itemId,
       String locationId, String startDate, String endDate) async {
-    print(itemId);
-    print(locationId);
-    print(startDate);
-    print(endDate);
     final result = await dio.get(
         "${AppConfig.shared.apiHttp}/summaryOfAItemPrice",
         queryParameters: {
@@ -26,7 +22,6 @@ class CurrencyService extends ApiService {
           "startDate": startDate,
           "endDate": endDate
         });
-    print(result.data);
     return (result.data as Iterable)
         .map((e) => SummaryOfItem.fromJson(e))
         .toList();
