@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:myanmarmarketprice/controllers/chart_controller.dart';
 import 'package:myanmarmarketprice/pages/dashboard/widgets/custom_searchable_drop_down_widget.dart';
+import 'package:myanmarmarketprice/pages/dashboard/widgets/market_searchable_drop_down_widget.dart';
 
 import '../../constants/color_constant.dart';
 
@@ -99,13 +100,17 @@ class ChartPage extends StatelessWidget {
               GetBuilder<ChartController>(
                   init: chartController,
                   builder: (controller) {
-                    if (controller.itemNameList.isNotEmpty) {
-                      return CustomSearchableDropDownWidget(
-                        menus: controller.itemNameList,
-                        value: controller.itemNameList[0],
-                        function: (item) {},
+                    if (controller.marketList.isNotEmpty) {
+                      return MarketSearchableDropDownWidget(
+                        menus: controller.marketList,
+                        value: controller.marketList[0],
+                        function: (item) async {
+                          controller.setMarketId(item!.id);
+                          await controller
+                              .retrieveItemName(controller.marketId.value);
+                        },
                         icon: const Icon(
-                          Icons.attach_money,
+                          Icons.shopping_basket,
                           size: 25,
                         ),
                       );
@@ -115,6 +120,26 @@ class ChartPage extends StatelessWidget {
                   }),
             ],
           ),
+          const SizedBox(
+            height: 10,
+          ),
+          GetBuilder<ChartController>(
+              init: chartController,
+              builder: (controller) {
+                if (controller.itemNameList.isNotEmpty) {
+                  return CustomSearchableDropDownWidget(
+                    menus: controller.itemNameList,
+                    value: controller.itemNameList[0],
+                    function: (item) {},
+                    icon: const Icon(
+                      Icons.attach_money,
+                      size: 25,
+                    ),
+                  );
+                } else {
+                  return const SizedBox.shrink();
+                }
+              }),
           const SizedBox(
             height: 20,
           ),

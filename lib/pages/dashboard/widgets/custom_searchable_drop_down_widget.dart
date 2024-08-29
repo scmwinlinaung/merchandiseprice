@@ -19,8 +19,8 @@ class CustomSearchableDropDownWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       alignment: Alignment.center,
-      width: 150,
-      height: 60,
+      width: 170,
+      height: 70,
       decoration: BoxDecoration(
           color: ColorConstant.primary.withOpacity(0.2),
           borderRadius: BorderRadius.circular(10)),
