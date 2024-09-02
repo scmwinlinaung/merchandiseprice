@@ -1,0 +1,56 @@
+import 'package:get/get.dart';
+import 'package:myanmarmarketprice/models/item.dart';
+
+import '../models/summary_of_item.dart';
+import '../services/petrol_and_diseal_service.dart';
+
+class PetrolAndDisealController extends GetxController {
+  var startDate = "".obs;
+  var endDate = "".obs;
+  var itemId = "".obs;
+  var locationId = "".obs;
+  var petrolAndDisealList = <Item>[].obs;
+  var isLoading = false.obs;
+  var petrolAndDisealPriceHistoryList = <SummaryOfItem>[].obs;
+  var selectedRowIndex = (-1).obs;
+
+  void selectRow(int index) {
+    selectedRowIndex.value = index;
+  }
+
+  void setStartDate(String date) {
+    startDate.value = date;
+  }
+
+  void setEndDate(String date) {
+    endDate.value = date;
+  }
+
+  void setItemId(String id) {
+    itemId.value = id;
+  }
+
+  void setLocationId(String id) {
+    locationId.value = id;
+  }
+
+  void setLoading(bool load) {
+    isLoading.value = load;
+  }
+
+  Future<void> retrievePetrolAndDiseal(String marketId) async {
+    final petrolAndDisealService = PetrolAndDisealService();
+    petrolAndDisealList.value =
+        await petrolAndDisealService.retrievePetrolAndDiseal(marketId);
+    update();
+  }
+
+  Future<void> summaryOfAItemPrice(String itemId, String locationId,
+      String startDate, String endDate) async {
+    final petrolAndDisealService = PetrolAndDisealService();
+    final summaryOfPriceHistory = await petrolAndDisealService
+        .summaryOfAItemPrice(itemId, locationId, startDate, endDate);
+    petrolAndDisealPriceHistoryList += summaryOfPriceHistory;
+    update();
+  }
+}

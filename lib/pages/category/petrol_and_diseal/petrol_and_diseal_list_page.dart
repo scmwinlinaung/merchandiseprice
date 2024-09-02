@@ -1,0 +1,160 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:myanmarmarketprice/common/extensions/context_extension.dart';
+import 'package:myanmarmarketprice/common/widgets/empty_image.dart';
+import 'package:myanmarmarketprice/constants/category_constant.dart';
+import 'package:myanmarmarketprice/constants/color_constant.dart';
+import 'package:myanmarmarketprice/models/item.dart';
+import 'package:scrollable_table_view/scrollable_table_view.dart';
+import '../../../common/routes/route_names.dart';
+import '../../../controllers/petrol_and_diseal_controller.dart';
+
+class PetrolAndDisealListPage extends StatelessWidget {
+  const PetrolAndDisealListPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final String marketId =
+        ModalRoute.of(context)!.settings.arguments as String;
+
+    final PetrolAndDisealController petrolAndDisealController =
+        Get.put(PetrolAndDisealController());
+    return Scaffold(
+        appBar: AppBar(),
+        body: GetBuilder<PetrolAndDisealController>(
+            init: petrolAndDisealController,
+            initState: (state) async {
+              WidgetsBinding.instance.addPostFrameCallback((_) async {
+                state.controller?.selectRow(-1);
+                await state.controller?.retrievePetrolAndDiseal(marketId);
+              });
+            },
+            builder: (controller) {
+              return Obx(() {
+                var i = 0;
+                if (controller.petrolAndDisealList.isNotEmpty) {
+                  return ScrollableTableView(
+                      headerBackgroundColor: Colors.grey.withOpacity(0.7),
+                      // paginationController: paginationController,
+                      headers:
+                          CategoryConstant.petrolAndDisealHeader.map((label) {
+                        var widget = TableViewHeader(
+                          width: context.screenWidth *
+                              CategoryConstant.petrolAndDisealHeaderWidth[i],
+                          textStyle: const TextStyle(
+                              color: Colors.white, fontSize: 18),
+                          label: label,
+                        );
+                        i++;
+                        return widget;
+                      }).toList(),
+                      headerHeight: context.screenHeight * 0.06,
+                      rows: [
+                        if (petrolAndDisealController
+                            .petrolAndDisealList.isNotEmpty)
+                          for (var j = 0;
+                              j <
+                                  petrolAndDisealController
+                                      .petrolAndDisealList.length;
+                              j++) ...[
+                            TableViewRow(
+                                onTap: () {
+                                  controller.selectRow(j);
+                                  Navigator.pushNamed(
+                                      context,
+                                      MerchandisePriceRoute
+                                          .petrolAndDisealHistory,
+                                      arguments: {
+                                        "itemId": petrolAndDisealController
+                                            .petrolAndDisealList[j].id,
+                                        "locationId": petrolAndDisealController
+                                            .petrolAndDisealList[j].locationId
+                                      });
+                                },
+                                backgroundColor:
+                                    j == controller.selectedRowIndex.value
+                                        ? ColorConstant.primary.withOpacity(0.2)
+                                        : Colors.transparent,
+                                height: context.screenHeight / 16,
+                                cells: [
+                                  TableViewCell(
+                                    child: Text(
+                                        petrolAndDisealController
+                                            .petrolAndDisealList[j].name,
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .bodyMedium),
+                                  ),
+                                  TableViewCell(
+                                    child: Text(
+                                        petrolAndDisealController
+                                            .petrolAndDisealList[j].unit,
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .bodyMedium),
+                                  ),
+                                  TableViewCell(
+                                    child: Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
+                                      children: [
+                                        Text(
+                                            petrolAndDisealController
+                                                .petrolAndDisealList[j].buyPrice
+                                                .toString(),
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .bodyMedium),
+                                        petrolAndDisealController
+                                                    .petrolAndDisealList[j]
+                                                    .status ==
+                                                Status.UP
+                                            ? const Icon(
+                                                Icons.arrow_upward,
+                                                color: ColorConstant.primary,
+                                                size: 25,
+                                              )
+                                            : const Icon(Icons.arrow_downward,
+                                                color: ColorConstant.danger,
+                                                size: 25)
+                                      ],
+                                    ),
+                                  ),
+                                  TableViewCell(
+                                    child: Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
+                                      children: [
+                                        Text(
+                                            petrolAndDisealController
+                                                .petrolAndDisealList[j]
+                                                .sellPrice
+                                                .toString(),
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .bodyMedium),
+                                        petrolAndDisealController
+                                                    .petrolAndDisealList[j]
+                                                    .status ==
+                                                Status.UP
+                                            ? const Icon(
+                                                Icons.arrow_upward,
+                                                color: ColorConstant.primary,
+                                                size: 25,
+                                              )
+                                            : const Icon(Icons.arrow_downward,
+                                                color: ColorConstant.danger,
+                                                size: 25)
+                                      ],
+                                    ),
+                                  )
+                                ]),
+                          ],
+                      ]);
+                } else {
+                  return const EmptyImage();
+                }
+              });
+            }));
+  }
+}

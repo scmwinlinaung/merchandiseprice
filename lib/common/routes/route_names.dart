@@ -9,4 +9,8 @@ class MerchandisePriceRoute {
   static const String vegetableListing = '$dashboard/vegetable-listing';
   static const String vegetableHistory =
       '$dashboard/vegetable-listing/vegetable-history';
+  static const String petrolAndDisealListing =
+      '$dashboard/petrolAndDiseal-listing';
+  static const String petrolAndDisealHistory =
+      '$dashboard/petrolAndDiseal-listing/petrolAndDiseal-history';
 }

@@ -3,6 +3,8 @@ import 'package:myanmarmarketprice/common/routes/route_names.dart';
 import 'package:myanmarmarketprice/pages/category/currency/currency_history_page.dart';
 import 'package:myanmarmarketprice/pages/category/currency/currency_list_page.dart';
 import 'package:myanmarmarketprice/pages/category/gold/gold_list_page.dart';
+import 'package:myanmarmarketprice/pages/category/petrol_and_diseal/petrol_and_diseal_history_page.dart';
+import 'package:myanmarmarketprice/pages/category/petrol_and_diseal/petrol_and_diseal_list_page.dart';
 import 'package:myanmarmarketprice/pages/category/vegetable/vegetable_history_page.dart';
 import 'package:myanmarmarketprice/pages/category/vegetable/vegetable_list_page.dart';
 import 'package:myanmarmarketprice/pages/dashboard/dashboard_page.dart';
@@ -23,6 +25,10 @@ class RoutePage {
     MerchandisePriceRoute.vegetableListing: (context) =>
         const VegetableListPage(),
     MerchandisePriceRoute.vegetableHistory: (context) =>
-        const VegetableHistoryPage()
+        const VegetableHistoryPage(),
+    MerchandisePriceRoute.petrolAndDisealListing: (context) =>
+        const PetrolAndDisealListPage(),
+    MerchandisePriceRoute.petrolAndDisealHistory: (context) =>
+        const PetrolAndDisealHistoryPage()
   };
 }

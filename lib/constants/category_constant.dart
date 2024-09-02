@@ -38,4 +38,20 @@ class CategoryConstant {
     "Buy",
     "Sell"
   ];
+
+  static const List<String> petrolAndDisealHeader = [
+    "Name",
+    "Unit",
+    "Buy",
+    "Sell"
+  ];
+
+  static const List<double> petrolAndDisealHeaderWidth = [0.2, 0.2, 0.3, 0.3];
+
+  static const List<String> petrolAndDisealHistoryHeader = [
+    "Time",
+    "Unit",
+    "Buy",
+    "Sell"
+  ];
 }

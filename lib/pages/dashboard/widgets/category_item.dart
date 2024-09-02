@@ -31,7 +31,10 @@ class CategoryItem extends StatelessWidget {
               Navigator.pushNamed(context, MerchandisePriceRoute.goldListing,
                   arguments: id);
               break;
-            case "Diseal And Petrol Price":
+            case "Petrol And Diseal Price":
+              Navigator.pushNamed(
+                  context, MerchandisePriceRoute.petrolAndDisealListing,
+                  arguments: id);
               break;
           }
         },
