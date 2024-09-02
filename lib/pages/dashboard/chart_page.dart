@@ -1,65 +1,91 @@
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:myanmarmarketprice/common/utils/date_formation.dart';
 import 'package:myanmarmarketprice/controllers/chart_controller.dart';
-import 'package:myanmarmarketprice/pages/dashboard/widgets/custom_searchable_drop_down_widget.dart';
+import 'package:myanmarmarketprice/models/summary_of_item.dart';
+import 'package:myanmarmarketprice/pages/dashboard/widgets/item_searchable_drop_down_widget.dart';
 import 'package:myanmarmarketprice/pages/dashboard/widgets/market_searchable_drop_down_widget.dart';
-
 import '../../constants/color_constant.dart';
 
-class ChartPage extends StatelessWidget {
+class ChartPage extends StatefulWidget {
   const ChartPage({super.key});
+
+  @override
+  State<ChartPage> createState() => _ChartPageState();
+}
+
+class _ChartPageState extends State<ChartPage> {
+  List<FlSpot> period1 = [];
+  List<FlSpot> period2 = [];
+  List<FlSpot> period3 = [];
+  List<FlSpot> period4 = [];
+  List<FlSpot> period5 = [];
+  List<FlSpot> period6 = [];
+
+  @override
+  void initState() {
+    Get.put(ChartController());
+    super.initState();
+  }
+
   Widget bottomTitleWidgets(double value, TitleMeta meta) {
     const style = TextStyle(
       fontSize: 14,
     );
-    String text;
-    switch (value.toInt()) {
-      case 0:
-        text = 'Jan';
-        break;
-      case 1:
-        text = 'Feb';
-        break;
-      case 2:
-        text = 'Mar';
-        break;
-      case 3:
-        text = 'Apr';
-        break;
-      case 4:
-        text = 'May';
-        break;
-      case 5:
-        text = 'Jun';
-        break;
-      case 6:
-        text = 'Jul';
-        break;
-      case 7:
-        text = 'Aug';
-        break;
-      case 8:
-        text = 'Sep';
-        break;
-      case 9:
-        text = 'Oct';
-        break;
-      case 10:
-        text = 'Nov';
-        break;
-      case 11:
-        text = 'Dec';
-        break;
-      default:
-        return Container();
+    String text = "";
+    int day = value.toInt();
+    if (day == 1) {
+      text = "1";
+    } else if (day == 5) {
+      text = "5";
+    } else if (day == 10) {
+      text = "10";
+    } else if (day == 15) {
+      text = "15";
+    } else if (day == 20) {
+      text = "20";
+    } else if (day == 25) {
+      text = "25";
+    } else if (day == 28) {
+      text = DateFormation().daysInCurrentMonth().toString();
     }
-
     return SideTitleWidget(
       axisSide: meta.axisSide,
       space: 4,
       child: Text(text, style: style),
     );
+  }
+
+  Future<List<FlSpot>> calculateAvgPriceOfEachMonth(
+      String itemId, String locationId, String startDay, String endDay) async {
+    final controller = Get.find<ChartController>();
+    final startDate =
+        "${DateTime.now().year.toString()}-${DateTime.now().month.toString()}-$startDay 00:00:00";
+    final endDate =
+        "${DateTime.now().year.toString()}-${DateTime.now().month.toString()}-$endDay 24:00:00";
+
+    await controller.summaryOfAItemPrice(
+        itemId, locationId, startDate, endDate);
+    List<SummaryOfItem> summaryOfItem = controller.currencyPriceHistoryList;
+
+    List<FlSpot> spots = [];
+    for (var summary in summaryOfItem) {
+      // final avgTotal = (summary.priceHistory
+      //         .map((history) => history.sellPrice)
+      //         .reduce((value, element) => value + element)) /
+      //     summary.priceHistory.length;
+      final day = double.parse(summary.date
+          .toString()
+          .split("-")[2]
+          .split(" ")[0]); // get day from date
+
+      spots.addAll(summary.priceHistory
+          .map((history) => FlSpot(day, history.sellPrice))
+          .toList());
+    }
+
+    return spots;
   }
 
   Widget leftTitleWidgets(double value, TitleMeta meta) {
@@ -68,7 +94,7 @@ class ChartPage extends StatelessWidget {
     return SideTitleWidget(
       axisSide: meta.axisSide,
       child: Text(
-        '\$ ${value + 0.5}',
+        '$value',
         style: style,
       ),
     );
@@ -76,7 +102,6 @@ class ChartPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final ChartController chartController = Get.put(ChartController());
     return Padding(
       padding: const EdgeInsets.fromLTRB(15, 10, 10, 10),
       child: Column(
@@ -85,20 +110,20 @@ class ChartPage extends StatelessWidget {
         children: [
           Row(
             children: [
-              CustomSearchableDropDownWidget(
-                menus: const ["1 year", "6 months", "3 months", "1 month"],
-                value: "1 year",
-                function: (item) {},
-                icon: const Icon(
-                  Icons.calendar_month,
-                  size: 25,
-                ),
-              ),
-              const SizedBox(
-                width: 10,
-              ),
+              // CustomSearchableDropDownWidget(
+              //   menus: ChartConstant.period,
+              //   value: ChartConstant.period[0],
+              //   function: (item) {
+              //     chartController.setPeriod(item!);
+              //   },
+              //   icon: const Icon(
+              //     Icons.calendar_month,
+              //     size: 25,
+              //   ),
+              // ),
+
               GetBuilder<ChartController>(
-                  init: chartController,
+                  init: Get.find<ChartController>(),
                   builder: (controller) {
                     if (controller.marketList.isNotEmpty) {
                       return MarketSearchableDropDownWidget(
@@ -107,10 +132,32 @@ class ChartPage extends StatelessWidget {
                         function: (item) async {
                           controller.setMarketId(item!.id);
                           await controller
-                              .retrieveItemName(controller.marketId.value);
+                              .retrieveItem(controller.marketId.value);
                         },
                         icon: const Icon(
                           Icons.shopping_basket,
+                          size: 25,
+                        ),
+                      );
+                    } else {
+                      return const SizedBox.shrink();
+                    }
+                  }),
+              const SizedBox(
+                width: 10,
+              ),
+              GetBuilder<ChartController>(
+                  init: Get.find<ChartController>(),
+                  builder: (controller) {
+                    if (controller.itemList.isNotEmpty) {
+                      return ItemSearchableDropDownWidget(
+                        menus: controller.itemList,
+                        value: controller.itemList[0],
+                        function: (item) {
+                          controller.setItem(item!);
+                        },
+                        icon: const Icon(
+                          Icons.attach_money,
                           size: 25,
                         ),
                       );
@@ -123,111 +170,161 @@ class ChartPage extends StatelessWidget {
           const SizedBox(
             height: 10,
           ),
-          GetBuilder<ChartController>(
-              init: chartController,
-              builder: (controller) {
-                if (controller.itemNameList.isNotEmpty) {
-                  return CustomSearchableDropDownWidget(
-                    menus: controller.itemNameList,
-                    value: controller.itemNameList[0],
-                    function: (item) {},
-                    icon: const Icon(
-                      Icons.attach_money,
-                      size: 25,
-                    ),
-                  );
-                } else {
-                  return const SizedBox.shrink();
-                }
-              }),
+          Chip(
+              color: const MaterialStatePropertyAll(ColorConstant.primary),
+              label: Text(
+                "${DateFormation().getMonthName(DateTime.now().month)},${DateTime.now().year}",
+                style: const TextStyle(
+                    fontSize: 16,
+                    color: Colors.white,
+                    fontWeight: FontWeight.bold),
+              )),
           const SizedBox(
             height: 20,
           ),
           SizedBox(
-            height: context.height * 0.5,
-            child: Padding(
-              padding: const EdgeInsets.only(
-                left: 10,
-                right: 18,
-                top: 10,
-                bottom: 4,
-              ),
-              child: LineChart(
-                LineChartData(
-                  lineTouchData: const LineTouchData(enabled: false),
-                  lineBarsData: [
-                    LineChartBarData(
-                      spots: const [
-                        FlSpot(0, 4),
-                        FlSpot(1, 3.5),
-                        FlSpot(2, 4.5),
-                        FlSpot(3, 1),
-                        FlSpot(4, 4),
-                        FlSpot(5, 6),
-                        FlSpot(6, 6.5),
-                        FlSpot(7, 6),
-                        FlSpot(8, 4),
-                        FlSpot(9, 6),
-                        FlSpot(10, 6),
-                        FlSpot(11, 7),
-                      ],
-                      color: Colors.green,
-                      isCurved: false,
-                      barWidth: 3,
-                      belowBarData: BarAreaData(
-                        show: true,
-                        gradient: LinearGradient(
-                          colors: [
-                            ColorConstant.primary.withOpacity(0.3),
-                            ColorConstant.primary.withOpacity(0.5),
-                          ],
-                        ),
-                      ),
-                      dotData: FlDotData(show: false),
-                    ),
-                  ],
-                  minY: 0,
-                  borderData: FlBorderData(
-                    show: false,
+              height: context.height * 0.5,
+              child: Padding(
+                  padding: const EdgeInsets.only(
+                    left: 10,
+                    right: 18,
+                    top: 10,
+                    bottom: 4,
                   ),
-                  titlesData: FlTitlesData(
-                    bottomTitles: AxisTitles(
-                      sideTitles: SideTitles(
-                        showTitles: true,
-                        interval: 1,
-                        getTitlesWidget: bottomTitleWidgets,
-                      ),
-                    ),
-                    leftTitles: AxisTitles(
-                      sideTitles: SideTitles(
-                        showTitles: true,
-                        getTitlesWidget: leftTitleWidgets,
-                        interval: 1,
-                        reservedSize: 36,
-                      ),
-                    ),
-                    topTitles: const AxisTitles(
-                      sideTitles: SideTitles(showTitles: false),
-                    ),
-                    rightTitles: const AxisTitles(
-                      sideTitles: SideTitles(showTitles: false),
-                    ),
-                  ),
-                  gridData: FlGridData(
-                    show: true,
-                    drawVerticalLine: false,
-                    horizontalInterval: 1,
-                    checkToShowHorizontalLine: (double value) {
-                      return value == 1 ||
-                          value == 6 ||
-                          value == 4 ||
-                          value == 5;
-                    },
-                  ),
-                ),
-              ),
-            ),
-          ),
+                  child: GetBuilder<ChartController>(
+                      init: Get.find<ChartController>(),
+                      initState: (state) {
+                        WidgetsBinding.instance
+                            .addPostFrameCallback((timeStamp) async {
+                          await state.controller?.retrieveMarket();
+                          await state.controller
+                              ?.retrieveItem(state.controller!.marketId.value);
+                          if (state.controller?.item.value.id != "" &&
+                              state.controller?.item.value.locationId != "") {
+                            final avgPrice1 =
+                                await calculateAvgPriceOfEachMonth(
+                                    state.controller!.item.value.id,
+                                    state.controller!.item.value.locationId,
+                                    "1",
+                                    "5");
+                            final avgPrice2 =
+                                await calculateAvgPriceOfEachMonth(
+                                    state.controller!.item.value.id,
+                                    state.controller!.item.value.locationId,
+                                    "6",
+                                    "10");
+                            final avgPrice3 =
+                                await calculateAvgPriceOfEachMonth(
+                                    state.controller!.item.value.id,
+                                    state.controller!.item.value.locationId,
+                                    "11",
+                                    "15");
+                            final avgPrice4 =
+                                await calculateAvgPriceOfEachMonth(
+                                    state.controller!.item.value.id,
+                                    state.controller!.item.value.locationId,
+                                    "16",
+                                    "20");
+                            final avgPrice5 =
+                                await calculateAvgPriceOfEachMonth(
+                                    state.controller!.item.value.id,
+                                    state.controller!.item.value.locationId,
+                                    "21",
+                                    "25");
+                            final avgPrice6 =
+                                await calculateAvgPriceOfEachMonth(
+                                    state.controller!.item.value.id,
+                                    state.controller!.item.value.locationId,
+                                    "26",
+                                    DateFormation()
+                                        .daysInCurrentMonth()
+                                        .toString());
+                            setState(() {
+                              period1 = avgPrice1;
+                              period2 = avgPrice2;
+                              period3 = avgPrice3;
+                              period4 = avgPrice4;
+                              period5 = avgPrice5;
+                              period6 = avgPrice6;
+                            });
+                          }
+                        });
+                      },
+                      builder: (controller) {
+                        if (controller.itemList.isNotEmpty) {
+                          return LineChart(
+                            LineChartData(
+                              lineTouchData:
+                                  const LineTouchData(enabled: false),
+                              lineBarsData: [
+                                LineChartBarData(
+                                  spots: [
+                                    ...period1,
+                                    ...period2,
+                                    ...period3,
+                                    ...period4,
+                                    ...period5,
+                                    ...period6,
+                                  ],
+                                  color: Colors.green,
+                                  isCurved: false,
+                                  barWidth: 3,
+                                  belowBarData: BarAreaData(
+                                    show: true,
+                                    gradient: LinearGradient(
+                                      colors: [
+                                        ColorConstant.primary.withOpacity(0.3),
+                                        ColorConstant.primary.withOpacity(0.5),
+                                      ],
+                                    ),
+                                  ),
+                                  dotData: const FlDotData(show: false),
+                                ),
+                              ],
+                              minY: 0,
+                              borderData: FlBorderData(
+                                show: false,
+                              ),
+                              titlesData: FlTitlesData(
+                                bottomTitles: AxisTitles(
+                                  sideTitles: SideTitles(
+                                    showTitles: true,
+                                    interval: 1,
+                                    getTitlesWidget: bottomTitleWidgets,
+                                  ),
+                                ),
+                                leftTitles: AxisTitles(
+                                  sideTitles: SideTitles(
+                                    showTitles: true,
+                                    getTitlesWidget: leftTitleWidgets,
+                                    interval: 1000,
+                                    reservedSize: 50,
+                                  ),
+                                ),
+                                topTitles: const AxisTitles(
+                                  sideTitles: SideTitles(showTitles: false),
+                                ),
+                                rightTitles: const AxisTitles(
+                                  sideTitles: SideTitles(showTitles: false),
+                                ),
+                              ),
+                              gridData: FlGridData(
+                                show: true,
+                                drawVerticalLine: false,
+                                horizontalInterval: 1,
+                                checkToShowHorizontalLine: (double value) {
+                                  return value == 1 ||
+                                      value == 6 ||
+                                      value == 4 ||
+                                      value == 5;
+                                },
+                              ),
+                            ),
+                          );
+                        } else {
+                          return Container();
+                        }
+                      }))),
         ],
       ),
     );

@@ -43,4 +43,33 @@ class DateFormation {
       return "$hour:${splittedTime[1]}:${splittedTime[2]} AM";
     }
   }
+
+  int daysInCurrentMonth() {
+    DateTime now = DateTime.now();
+    // Move to the first day of the next month
+    DateTime firstDayOfNextMonth = DateTime(now.year, now.month + 1, 1);
+    // Subtract one day to get the last day of the current month
+    DateTime lastDayOfCurrentMonth =
+        firstDayOfNextMonth.subtract(const Duration(days: 1));
+    return lastDayOfCurrentMonth.day;
+  }
+
+  String getMonthName(int month) {
+    List<String> monthNames = [
+      'January',
+      'February',
+      'March',
+      'April',
+      'May',
+      'June',
+      'July',
+      'August',
+      'September',
+      'October',
+      'November',
+      'December'
+    ];
+
+    return monthNames[month - 1];
+  }
 }

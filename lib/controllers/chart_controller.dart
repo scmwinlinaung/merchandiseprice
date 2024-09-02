@@ -1,20 +1,33 @@
 import 'package:get/get.dart';
+import 'package:myanmarmarketprice/constants/chart_constant.dart';
+import 'package:myanmarmarketprice/models/item.dart';
 import 'package:myanmarmarketprice/models/market.dart';
 import 'package:myanmarmarketprice/services/chart_service.dart';
 
+import '../models/summary_of_item.dart';
+
 class ChartController extends GetxController {
-  var itemNameList = <String>[].obs;
+  var itemList = <Item>[].obs;
   var marketList = <Market>[].obs;
   var marketId = "".obs;
+  var item = Item.empty().obs;
+  var period = ChartConstant.period[0].obs;
+  var currencyPriceHistoryList = <SummaryOfItem>[].obs;
   @override
   void onInit() async {
-    await retrieveMarket();
-    await retrieveItemName(marketId.value);
     super.onInit();
   }
 
-  void setMarketId(String id) async {
+  void setMarketId(String id) {
     marketId.value = id;
+  }
+
+  void setItem(Item item) {
+    item = item;
+  }
+
+  void setPeriod(String time) {
+    period.value = time;
   }
 
   Future<void> retrieveMarket() async {
@@ -24,9 +37,19 @@ class ChartController extends GetxController {
     update();
   }
 
-  Future<void> retrieveItemName(String marketId) async {
+  Future<void> retrieveItem(String marketId) async {
     final chartService = ChartService();
-    itemNameList.value = await chartService.retrieveItemName(marketId);
+    itemList.value = await chartService.retrieveItem(marketId);
+    item.value = itemList[0];
+    update();
+  }
+
+  Future<void> summaryOfAItemPrice(String itemId, String locationId,
+      String startDate, String endDate) async {
+    final chartService = ChartService();
+    final summaryOfPriceHistory = await chartService.summaryOfAItemPrice(
+        itemId, locationId, startDate, endDate);
+    currencyPriceHistoryList.value = summaryOfPriceHistory;
     update();
   }
 }

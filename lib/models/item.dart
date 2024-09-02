@@ -29,6 +29,24 @@ class Item extends BaseModel {
       required this.sellPriceChanges,
       required this.status,
       required this.time});
+
+  factory Item.empty() {
+    return Item(
+        id: '',
+        createdDatetime: DateTime.now(),
+        modifiedDatetime: DateTime.now(),
+        name: '',
+        marketId: '',
+        locationId: '',
+        unit: '',
+        buyPrice: 0,
+        sellPrice: 0,
+        buyPriceChanges: 0,
+        sellPriceChanges: 0,
+        status: Status.DOWN,
+        time: '');
+  }
+
   factory Item.fromJson(Map<String, dynamic> json) {
     return Item(
         id: json["id"] ?? "",
