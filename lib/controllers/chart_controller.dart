@@ -13,17 +13,13 @@ class ChartController extends GetxController {
   var item = Item.empty().obs;
   var period = ChartConstant.period[0].obs;
   var currencyPriceHistoryList = <SummaryOfItem>[].obs;
-  @override
-  void onInit() async {
-    super.onInit();
-  }
 
   void setMarketId(String id) {
     marketId.value = id;
   }
 
-  void setItem(Item item) {
-    item = item;
+  void setItem(Item obj) {
+    item.value = obj;
   }
 
   void setPeriod(String time) {
@@ -40,7 +36,7 @@ class ChartController extends GetxController {
   Future<void> retrieveItem(String marketId) async {
     final chartService = ChartService();
     itemList.value = await chartService.retrieveItem(marketId);
-    item.value = itemList[0];
+    if (itemList.isNotEmpty) item.value = itemList[0];
     update();
   }
 

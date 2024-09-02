@@ -18,6 +18,9 @@ class CategoryItem extends StatelessWidget {
         onTap: () {
           switch (name) {
             case "Vegetable":
+              Navigator.pushNamed(
+                  context, MerchandisePriceRoute.vegetableListing,
+                  arguments: id);
               break;
             case "Currency":
               Navigator.pushNamed(
@@ -25,6 +28,8 @@ class CategoryItem extends StatelessWidget {
                   arguments: id);
               break;
             case "Gold Price":
+              Navigator.pushNamed(context, MerchandisePriceRoute.goldListing,
+                  arguments: id);
               break;
             case "Diseal And Petrol Price":
               break;

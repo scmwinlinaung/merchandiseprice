@@ -1,9 +1,13 @@
 import 'package:flutter/widgets.dart';
 import 'package:myanmarmarketprice/common/routes/route_names.dart';
-import 'package:myanmarmarketprice/pages/dashboard/currency_history_page.dart';
-import 'package:myanmarmarketprice/pages/dashboard/currency_list_page.dart';
+import 'package:myanmarmarketprice/pages/category/currency/currency_history_page.dart';
+import 'package:myanmarmarketprice/pages/category/currency/currency_list_page.dart';
+import 'package:myanmarmarketprice/pages/category/gold/gold_list_page.dart';
+import 'package:myanmarmarketprice/pages/category/vegetable/vegetable_history_page.dart';
+import 'package:myanmarmarketprice/pages/category/vegetable/vegetable_list_page.dart';
 import 'package:myanmarmarketprice/pages/dashboard/dashboard_page.dart';
 
+import '../../pages/category/gold/gold_history_page.dart';
 import '../../pages/splash_page.dart';
 
 class RoutePage {
@@ -13,6 +17,12 @@ class RoutePage {
     MerchandisePriceRoute.currencyListing: (context) =>
         const CurrencyListPage(),
     MerchandisePriceRoute.currencyHistory: (context) =>
-        const CurrencyHistoryPage()
+        const CurrencyHistoryPage(),
+    MerchandisePriceRoute.goldListing: (context) => const GoldListPage(),
+    MerchandisePriceRoute.goldHistory: (context) => const GoldHistoryPage(),
+    MerchandisePriceRoute.vegetableListing: (context) =>
+        const VegetableListPage(),
+    MerchandisePriceRoute.vegetableHistory: (context) =>
+        const VegetableHistoryPage()
   };
 }

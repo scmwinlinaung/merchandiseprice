@@ -9,7 +9,7 @@ import 'package:myanmarmarketprice/common/widgets/custom_loading.dart';
 import 'package:myanmarmarketprice/constants/category_constant.dart';
 import 'package:myanmarmarketprice/constants/color_constant.dart';
 
-import '../../controllers/currency_controller.dart';
+import '../../../controllers/currency_controller.dart';
 
 class CurrencyHistoryPage extends StatefulWidget {
   const CurrencyHistoryPage({super.key});

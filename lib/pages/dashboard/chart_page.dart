@@ -2,6 +2,7 @@ import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:myanmarmarketprice/common/utils/date_formation.dart';
+import 'package:myanmarmarketprice/common/widgets/empty_image.dart';
 import 'package:myanmarmarketprice/controllers/chart_controller.dart';
 import 'package:myanmarmarketprice/models/summary_of_item.dart';
 import 'package:myanmarmarketprice/pages/dashboard/widgets/item_searchable_drop_down_widget.dart';
@@ -70,6 +71,7 @@ class _ChartPageState extends State<ChartPage> {
     List<SummaryOfItem> summaryOfItem = controller.currencyPriceHistoryList;
 
     List<FlSpot> spots = [];
+
     for (var summary in summaryOfItem) {
       // final avgTotal = (summary.priceHistory
       //         .map((history) => history.sellPrice)
@@ -98,6 +100,55 @@ class _ChartPageState extends State<ChartPage> {
         style: style,
       ),
     );
+  }
+
+  Future<void> fetchChartDate() async {
+    print("Fetch Chart Data");
+    final controller = Get.find<ChartController>();
+    if (controller.item.value.id != "" &&
+        controller.item.value.locationId != "") {
+      controller.currencyPriceHistoryList.clear();
+      final avgPrice1 = await calculateAvgPriceOfEachMonth(
+          controller.item.value.id, controller.item.value.locationId, "1", "5");
+      final avgPrice2 = await calculateAvgPriceOfEachMonth(
+          controller.item.value.id,
+          controller.item.value.locationId,
+          "6",
+          "10");
+      final avgPrice3 = await calculateAvgPriceOfEachMonth(
+          controller.item.value.id,
+          controller.item.value.locationId,
+          "11",
+          "15");
+      final avgPrice4 = await calculateAvgPriceOfEachMonth(
+          controller.item.value.id,
+          controller.item.value.locationId,
+          "16",
+          "20");
+      final avgPrice5 = await calculateAvgPriceOfEachMonth(
+          controller.item.value.id,
+          controller.item.value.locationId,
+          "21",
+          "25");
+      final avgPrice6 = await calculateAvgPriceOfEachMonth(
+          controller.item.value.id,
+          controller.item.value.locationId,
+          "26",
+          DateFormation().daysInCurrentMonth().toString());
+      setState(() {
+        period1 = avgPrice1;
+        period2 = avgPrice2;
+        period3 = avgPrice3;
+        period4 = avgPrice4;
+        period5 = avgPrice5;
+        period6 = avgPrice6;
+      });
+    }
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
   }
 
   @override
@@ -131,8 +182,12 @@ class _ChartPageState extends State<ChartPage> {
                         value: controller.marketList[0],
                         function: (item) async {
                           controller.setMarketId(item!.id);
+                          controller.itemList.clear();
                           await controller
                               .retrieveItem(controller.marketId.value);
+                          if (controller.itemList.isNotEmpty) {
+                            await fetchChartDate();
+                          }
                         },
                         icon: const Icon(
                           Icons.shopping_basket,
@@ -153,8 +208,12 @@ class _ChartPageState extends State<ChartPage> {
                       return ItemSearchableDropDownWidget(
                         menus: controller.itemList,
                         value: controller.itemList[0],
-                        function: (item) {
+                        function: (item) async {
                           controller.setItem(item!);
+
+                          if (controller.itemList.isNotEmpty) {
+                            await fetchChartDate();
+                          }
                         },
                         icon: const Icon(
                           Icons.attach_money,
@@ -199,55 +258,7 @@ class _ChartPageState extends State<ChartPage> {
                           await state.controller?.retrieveMarket();
                           await state.controller
                               ?.retrieveItem(state.controller!.marketId.value);
-                          if (state.controller?.item.value.id != "" &&
-                              state.controller?.item.value.locationId != "") {
-                            final avgPrice1 =
-                                await calculateAvgPriceOfEachMonth(
-                                    state.controller!.item.value.id,
-                                    state.controller!.item.value.locationId,
-                                    "1",
-                                    "5");
-                            final avgPrice2 =
-                                await calculateAvgPriceOfEachMonth(
-                                    state.controller!.item.value.id,
-                                    state.controller!.item.value.locationId,
-                                    "6",
-                                    "10");
-                            final avgPrice3 =
-                                await calculateAvgPriceOfEachMonth(
-                                    state.controller!.item.value.id,
-                                    state.controller!.item.value.locationId,
-                                    "11",
-                                    "15");
-                            final avgPrice4 =
-                                await calculateAvgPriceOfEachMonth(
-                                    state.controller!.item.value.id,
-                                    state.controller!.item.value.locationId,
-                                    "16",
-                                    "20");
-                            final avgPrice5 =
-                                await calculateAvgPriceOfEachMonth(
-                                    state.controller!.item.value.id,
-                                    state.controller!.item.value.locationId,
-                                    "21",
-                                    "25");
-                            final avgPrice6 =
-                                await calculateAvgPriceOfEachMonth(
-                                    state.controller!.item.value.id,
-                                    state.controller!.item.value.locationId,
-                                    "26",
-                                    DateFormation()
-                                        .daysInCurrentMonth()
-                                        .toString());
-                            setState(() {
-                              period1 = avgPrice1;
-                              period2 = avgPrice2;
-                              period3 = avgPrice3;
-                              period4 = avgPrice4;
-                              period5 = avgPrice5;
-                              period6 = avgPrice6;
-                            });
-                          }
+                          await fetchChartDate();
                         });
                       },
                       builder: (controller) {
@@ -287,20 +298,32 @@ class _ChartPageState extends State<ChartPage> {
                               ),
                               titlesData: FlTitlesData(
                                 bottomTitles: AxisTitles(
-                                  sideTitles: SideTitles(
-                                    showTitles: true,
-                                    interval: 1,
-                                    getTitlesWidget: bottomTitleWidgets,
-                                  ),
-                                ),
+                                    sideTitles: SideTitles(
+                                      showTitles: true,
+                                      interval: 1,
+                                      getTitlesWidget: bottomTitleWidgets,
+                                    ),
+                                    axisNameSize: 30,
+                                    axisNameWidget: const Text(
+                                      "Day",
+                                      style: TextStyle(
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.bold),
+                                    )),
                                 leftTitles: AxisTitles(
-                                  sideTitles: SideTitles(
-                                    showTitles: true,
-                                    getTitlesWidget: leftTitleWidgets,
-                                    interval: 1000,
-                                    reservedSize: 50,
-                                  ),
-                                ),
+                                    sideTitles: SideTitles(
+                                      showTitles: true,
+                                      getTitlesWidget: leftTitleWidgets,
+                                      interval: 1000,
+                                      reservedSize: 50,
+                                    ),
+                                    axisNameSize: 30,
+                                    axisNameWidget: const Text(
+                                      "Kyat",
+                                      style: TextStyle(
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.bold),
+                                    )),
                                 topTitles: const AxisTitles(
                                   sideTitles: SideTitles(showTitles: false),
                                 ),
@@ -322,7 +345,7 @@ class _ChartPageState extends State<ChartPage> {
                             ),
                           );
                         } else {
-                          return Container();
+                          return const EmptyImage();
                         }
                       }))),
         ],
