@@ -1,6 +1,8 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:hive/hive.dart';
 import 'package:myanmarmarketprice/common/routes/route_names.dart';
 import 'package:myanmarmarketprice/common/utils/app_config.dart';
@@ -15,7 +17,7 @@ import 'constants/theme.dart';
 void main() async {
   // await dotenv.load(fileName: ".env");
   WidgetsFlutterBinding.ensureInitialized();
-
+  unawaited(MobileAds.instance.initialize());
   // String baseHttpUrl = dotenv.env['BASEHTTPURL']!;
   AppConfig.create(
       appName: "MyanMarket",

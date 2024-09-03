@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:myanmarmarketprice/pages/dashboard/widgets/category_item.dart';
-
 import '../../controllers/category_controller.dart';
 
 class CategoryPage extends StatelessWidget {
   const CategoryPage({super.key});
-
   @override
   Widget build(BuildContext context) {
     final CategoryController categoryController = Get.put(CategoryController());
@@ -29,6 +28,18 @@ class CategoryPage extends StatelessWidget {
                       id: controller.categoryList[i + 1].id,
                       index: i + 1)
                 ],
+              ),
+            if (categoryController.bannerAd != null)
+              Align(
+                alignment: Alignment.topCenter,
+                child: Padding(
+                  padding: const EdgeInsets.only(top: 10),
+                  child: SizedBox(
+                    width: categoryController.bannerAd!.size.width.toDouble(),
+                    height: categoryController.bannerAd!.size.height.toDouble(),
+                    child: AdWidget(ad: categoryController.bannerAd!),
+                  ),
+                ),
               ),
           ]),
     );

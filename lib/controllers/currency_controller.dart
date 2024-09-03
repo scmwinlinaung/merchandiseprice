@@ -1,7 +1,6 @@
 import 'package:get/get.dart';
 import 'package:myanmarmarketprice/models/item.dart';
 import 'package:myanmarmarketprice/services/currency_service.dart';
-
 import '../models/summary_of_item.dart';
 
 class CurrencyController extends GetxController {

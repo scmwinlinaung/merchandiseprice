@@ -27,6 +27,7 @@ dependencies:
   dropdown_search: ^5.0.6
   scrollable_table_view: ^2.0.3
   intl: ^0.17.0
+  google_mobile_ads: ^5.1.0
 dev_dependencies:
   flutter_test:
     sdk: flutter

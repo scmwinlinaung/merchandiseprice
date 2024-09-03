@@ -1,12 +1,14 @@
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:myanmarmarketprice/common/utils/date_formation.dart';
 import 'package:myanmarmarketprice/common/widgets/empty_image.dart';
 import 'package:myanmarmarketprice/controllers/chart_controller.dart';
 import 'package:myanmarmarketprice/models/summary_of_item.dart';
 import 'package:myanmarmarketprice/pages/dashboard/widgets/item_searchable_drop_down_widget.dart';
 import 'package:myanmarmarketprice/pages/dashboard/widgets/market_searchable_drop_down_widget.dart';
+import '../../constants/ad_helper.dart';
 import '../../constants/color_constant.dart';
 
 class ChartPage extends StatefulWidget {
@@ -23,11 +25,53 @@ class _ChartPageState extends State<ChartPage> {
   List<FlSpot> period4 = [];
   List<FlSpot> period5 = [];
   List<FlSpot> period6 = [];
+  InterstitialAd? interstitialAd;
+
+  bool isAdLoaded = false;
 
   @override
   void initState() {
-    Get.put(ChartController());
+    loadInterstitialAd();
     super.initState();
+  }
+
+  void loadInterstitialAd() {
+    Get.put(ChartController());
+    InterstitialAd.load(
+        adUnitId: AdHelper.interstitialAdUnitId,
+        request: const AdRequest(),
+        adLoadCallback: InterstitialAdLoadCallback(
+          // Called when an ad is successfully received.
+          onAdLoaded: (ad) {
+            // Keep a reference to the ad so you can show it later.
+
+            setState(() {
+              interstitialAd = ad;
+              isAdLoaded = true;
+            });
+            ad.fullScreenContentCallback = FullScreenContentCallback(
+              onAdDismissedFullScreenContent: (InterstitialAd ad) {
+                ad.dispose();
+                loadInterstitialAd(); // Load a new ad for the next time
+              },
+              onAdFailedToShowFullScreenContent:
+                  (InterstitialAd ad, AdError error) {
+                print('Failed to show interstitial ad: $error');
+                ad.dispose();
+              },
+            );
+          },
+          // Called when an ad request failed.
+          onAdFailedToLoad: (LoadAdError error) {
+            print('InterstitialAd failed to load: $error');
+          },
+        ));
+  }
+
+  @override
+  void dispose() {
+    interstitialAd?.dispose();
+    super.dispose();
   }
 
   Widget bottomTitleWidgets(double value, TitleMeta meta) {
@@ -56,6 +100,18 @@ class _ChartPageState extends State<ChartPage> {
       space: 4,
       child: Text(text, style: style),
     );
+  }
+
+  void showInterstitialAd() async {
+    if (!interstitialAd.isBlank! && isAdLoaded) {
+      interstitialAd?.show();
+      setState(() {
+        interstitialAd = null;
+        isAdLoaded = false;
+      });
+    } else {
+      print('Interstitial ad is not yet loaded');
+    }
   }
 
   Future<List<FlSpot>> calculateAvgPriceOfEachMonth(
@@ -103,7 +159,6 @@ class _ChartPageState extends State<ChartPage> {
   }
 
   Future<void> fetchChartDate() async {
-    print("Fetch Chart Data");
     final controller = Get.find<ChartController>();
     if (controller.item.value.id != "" &&
         controller.item.value.locationId != "") {
@@ -144,11 +199,6 @@ class _ChartPageState extends State<ChartPage> {
         period6 = avgPrice6;
       });
     }
-  }
-
-  @override
-  void dispose() {
-    super.dispose();
   }
 
   @override
@@ -213,6 +263,7 @@ class _ChartPageState extends State<ChartPage> {
 
                           if (controller.itemList.isNotEmpty) {
                             await fetchChartDate();
+                            showInterstitialAd();
                           }
                         },
                         icon: const Icon(

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:myanmarmarketprice/common/extensions/context_extension.dart';
 import 'package:myanmarmarketprice/constants/category_constant.dart';
 import 'package:myanmarmarketprice/constants/color_constant.dart';
@@ -9,9 +10,74 @@ import 'package:scrollable_table_view/scrollable_table_view.dart';
 
 import '../../../common/routes/route_names.dart';
 import '../../../common/widgets/empty_image.dart';
+import '../../../constants/ad_helper.dart';
 
-class CurrencyListPage extends StatelessWidget {
+class CurrencyListPage extends StatefulWidget {
   const CurrencyListPage({super.key});
+
+  @override
+  State<CurrencyListPage> createState() => _CurrencyListPageState();
+}
+
+class _CurrencyListPageState extends State<CurrencyListPage> {
+  InterstitialAd? interstitialAd;
+  bool isAdLoaded = false;
+
+  @override
+  void initState() {
+    loadInterstitialAd();
+    super.initState();
+  }
+
+  void loadInterstitialAd() {
+    InterstitialAd.load(
+        adUnitId: AdHelper.interstitialAdUnitId,
+        request: const AdRequest(),
+        adLoadCallback: InterstitialAdLoadCallback(
+          // Called when an ad is successfully received.
+          onAdLoaded: (ad) {
+            // Keep a reference to the ad so you can show it later.
+
+            setState(() {
+              interstitialAd = ad;
+              isAdLoaded = true;
+            });
+            ad.fullScreenContentCallback = FullScreenContentCallback(
+              onAdDismissedFullScreenContent: (InterstitialAd ad) {
+                ad.dispose();
+                loadInterstitialAd(); // Load a new ad for the next time
+              },
+              onAdFailedToShowFullScreenContent:
+                  (InterstitialAd ad, AdError error) {
+                print('Failed to show interstitial ad: $error');
+                ad.dispose();
+              },
+            );
+          },
+          // Called when an ad request failed.
+          onAdFailedToLoad: (LoadAdError error) {
+            print('InterstitialAd failed to load: $error');
+          },
+        ));
+  }
+
+  @override
+  void dispose() {
+    interstitialAd?.dispose();
+    super.dispose();
+  }
+
+  void showInterstitialAd() async {
+    if (!interstitialAd.isBlank! && isAdLoaded) {
+      interstitialAd?.show();
+      setState(() {
+        interstitialAd = null;
+        isAdLoaded = false;
+      });
+    } else {
+      print('Interstitial ad is not yet loaded');
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -54,6 +120,7 @@ class CurrencyListPage extends StatelessWidget {
                             j++) ...[
                           TableViewRow(
                               onTap: () {
+                                showInterstitialAd();
                                 controller.selectRow(j);
                                 Navigator.pushNamed(context,
                                     MerchandisePriceRoute.currencyHistory,
