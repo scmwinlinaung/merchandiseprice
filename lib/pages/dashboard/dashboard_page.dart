@@ -3,9 +3,9 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:internet_connection_checker_plus/internet_connection_checker_plus.dart';
 import 'package:myanmarmarketprice/common/extensions/context_extension.dart';
-import 'package:myanmarmarketprice/pages/dashboard/category_page.dart';
-import 'package:myanmarmarketprice/pages/dashboard/chart_page.dart';
-
+import 'package:myanmarmarketprice/pages/category/category_page.dart';
+import 'package:myanmarmarketprice/pages/chart/chart_page.dart';
+import 'package:myanmarmarketprice/pages/converter/converter_page.dart';
 import '../../constants/color_constant.dart';
 import '../../constants/widget_constant.dart';
 import 'widgets/custom_bottom_navigation_bar.dart';
@@ -20,7 +20,11 @@ class Dashboard extends StatefulWidget {
 class DashboardState extends State<Dashboard> {
   List<CustomBottomNavigationItem> tabs = [];
   final searchController = TextEditingController();
-  List<dynamic> children = [const ChartPage(), const CategoryPage()];
+  List<dynamic> children = [
+    const ChartPage(),
+    const CategoryPage(),
+    const ConverterPage()
+  ];
   int index = 0;
   late StreamSubscription<InternetStatus> listener;
 
@@ -83,11 +87,17 @@ class DashboardState extends State<Dashboard> {
     setState(() {
       tabs = [
         CustomBottomNavigationItem(
-            icon: Icons.bar_chart,
+            icon: Icons.bar_chart_outlined,
             label: 'Graph',
             color: ColorConstant.primary),
         CustomBottomNavigationItem(
-            icon: Icons.category, label: 'Menu', color: ColorConstant.primary),
+            icon: Icons.auto_awesome_mosaic_outlined,
+            label: 'Menu',
+            color: ColorConstant.primary),
+        CustomBottomNavigationItem(
+            icon: Icons.swap_horiz_outlined,
+            label: 'Exchange',
+            color: ColorConstant.primary)
       ];
     });
   }

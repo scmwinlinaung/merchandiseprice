@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
-import 'package:myanmarmarketprice/pages/dashboard/widgets/category_item.dart';
+import 'package:myanmarmarketprice/common/widgets/custom_loading.dart';
+import 'package:myanmarmarketprice/common/widgets/empty_image.dart';
+import 'package:myanmarmarketprice/pages/category/widgets/category_item.dart';
 import '../../controllers/category_controller.dart';
 
 class CategoryPage extends StatelessWidget {
@@ -15,6 +17,7 @@ class CategoryPage extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.center,
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
+            if (controller.categoryList.isEmpty) const EmptyImage(),
             for (int i = 0; i < controller.categoryList.length; i += 2)
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
