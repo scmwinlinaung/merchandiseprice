@@ -1,13 +1,12 @@
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:google_mobile_ads/google_mobile_ads.dart';
+//import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:myanmarmarketprice/common/utils/date_formation.dart';
 import 'package:myanmarmarketprice/common/widgets/empty_image.dart';
 import 'package:myanmarmarketprice/controllers/chart_controller.dart';
 import 'package:myanmarmarketprice/models/summary_of_item.dart';
 import 'package:myanmarmarketprice/pages/dashboard/widgets/item_searchable_drop_down_widget.dart';
-import 'package:myanmarmarketprice/pages/dashboard/widgets/market_searchable_drop_down_widget.dart';
 import '../../constants/ad_helper.dart';
 import '../../constants/color_constant.dart';
 
@@ -25,52 +24,52 @@ class _ChartPageState extends State<ChartPage> {
   List<FlSpot> period4 = [];
   List<FlSpot> period5 = [];
   List<FlSpot> period6 = [];
-  InterstitialAd? interstitialAd;
+  //InterstitialAd? interstitialAd;
 
   bool isAdLoaded = false;
 
   @override
   void initState() {
-    loadInterstitialAd();
+    //loadInterstitialAd();
     super.initState();
   }
 
-  void loadInterstitialAd() {
-    Get.put(ChartController());
-    InterstitialAd.load(
-        adUnitId: AdHelper.interstitialAdUnitId,
-        request: const AdRequest(),
-        adLoadCallback: InterstitialAdLoadCallback(
-          // Called when an ad is successfully received.
-          onAdLoaded: (ad) {
-            // Keep a reference to the ad so you can show it later.
+  //void loadInterstitialAd() {
+  //  Get.put(ChartController());
+  //  InterstitialAd.load(
+  //      adUnitId: AdHelper.interstitialAdUnitId,
+  //      request: const AdRequest(),
+  //      adLoadCallback: InterstitialAdLoadCallback(
+  //        // Called when an ad is successfully received.
+  //        onAdLoaded: (ad) {
+  //          // Keep a reference to the ad so you can show it later.
 
-            setState(() {
-              interstitialAd = ad;
-              isAdLoaded = true;
-            });
-            ad.fullScreenContentCallback = FullScreenContentCallback(
-              onAdDismissedFullScreenContent: (InterstitialAd ad) {
-                ad.dispose();
-                loadInterstitialAd(); // Load a new ad for the next time
-              },
-              onAdFailedToShowFullScreenContent:
-                  (InterstitialAd ad, AdError error) {
-                print('Failed to show interstitial ad: $error');
-                ad.dispose();
-              },
-            );
-          },
-          // Called when an ad request failed.
-          onAdFailedToLoad: (LoadAdError error) {
-            print('InterstitialAd failed to load: $error');
-          },
-        ));
-  }
+  //          setState(() {
+  //            interstitialAd = ad;
+  //            isAdLoaded = true;
+  //          });
+  //          ad.fullScreenContentCallback = FullScreenContentCallback(
+  //            onAdDismissedFullScreenContent: (InterstitialAd ad) {
+  //              ad.dispose();
+  //              loadInterstitialAd(); // Load a new ad for the next time
+  //            },
+  //            onAdFailedToShowFullScreenContent:
+  //                (InterstitialAd ad, AdError error) {
+  //              print('Failed to show interstitial ad: $error');
+  //              ad.dispose();
+  //            },
+  //          );
+  //        },
+  //        // Called when an ad request failed.
+  //        onAdFailedToLoad: (LoadAdError error) {
+  //          print('InterstitialAd failed to load: $error');
+  //        },
+  //      ));
+  //}
 
   @override
   void dispose() {
-    interstitialAd?.dispose();
+    //interstitialAd?.dispose();
     super.dispose();
   }
 
@@ -102,17 +101,17 @@ class _ChartPageState extends State<ChartPage> {
     );
   }
 
-  void showInterstitialAd() async {
-    if (!interstitialAd.isBlank! && isAdLoaded) {
-      interstitialAd?.show();
-      setState(() {
-        interstitialAd = null;
-        isAdLoaded = false;
-      });
-    } else {
-      print('Interstitial ad is not yet loaded');
-    }
-  }
+  //void showInterstitialAd() async {
+  //  if (!interstitialAd.isBlank! && isAdLoaded) {
+  //    interstitialAd?.show();
+  //    setState(() {
+  //      interstitialAd = null;
+  //      isAdLoaded = false;
+  //    });
+  //  } else {
+  //    print('Interstitial ad is not yet loaded');
+  //  }
+  //}
 
   Future<List<FlSpot>> calculateAvgPriceOfEachMonth(
       String itemId, String locationId, String startDay, String endDay) async {
@@ -223,31 +222,31 @@ class _ChartPageState extends State<ChartPage> {
               //   ),
               // ),
 
-              GetBuilder<ChartController>(
-                  init: Get.find<ChartController>(),
-                  builder: (controller) {
-                    if (controller.marketList.isNotEmpty) {
-                      return MarketSearchableDropDownWidget(
-                        menus: controller.marketList,
-                        value: controller.marketList[0],
-                        function: (item) async {
-                          controller.setMarketId(item!.id);
-                          controller.itemList.clear();
-                          await controller
-                              .retrieveItem(controller.marketId.value);
-                          if (controller.itemList.isNotEmpty) {
-                            await fetchChartDate();
-                          }
-                        },
-                        icon: const Icon(
-                          Icons.shopping_basket,
-                          size: 25,
-                        ),
-                      );
-                    } else {
-                      return const SizedBox.shrink();
-                    }
-                  }),
+              //GetBuilder<ChartController>(
+              //    init: Get.find<ChartController>(),
+              //    builder: (controller) {
+              //      if (controller.marketList.isNotEmpty) {
+              //        return MarketSearchableDropDownWidget(
+              //          menus: controller.marketList,
+              //          value: controller.marketList[0],
+              //          function: (item) async {
+              //            controller.setMarketId(item!.id);
+              //            controller.itemList.clear();
+              //            await controller
+              //                .retrieveItem(controller.marketId.value);
+              //            if (controller.itemList.isNotEmpty) {
+              //              await fetchChartDate();
+              //            }
+              //          },
+              //          icon: const Icon(
+              //            Icons.shopping_basket,
+              //            size: 25,
+              //          ),
+              //        );
+              //      } else {
+              //        return const SizedBox.shrink();
+              //      }
+              //    }),
               const SizedBox(
                 width: 10,
               ),
@@ -263,7 +262,7 @@ class _ChartPageState extends State<ChartPage> {
 
                           if (controller.itemList.isNotEmpty) {
                             await fetchChartDate();
-                            showInterstitialAd();
+                            //showInterstitialAd();
                           }
                         },
                         icon: const Icon(
@@ -308,7 +307,7 @@ class _ChartPageState extends State<ChartPage> {
                             .addPostFrameCallback((timeStamp) async {
                           await state.controller?.retrieveMarket();
                           await state.controller
-                              ?.retrieveItem(state.controller!.marketId.value);
+                              ?.retrieveItems();
                           await fetchChartDate();
                         });
                       },

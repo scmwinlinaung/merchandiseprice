@@ -33,9 +33,9 @@ class ChartController extends GetxController {
     update();
   }
 
-  Future<void> retrieveItem(String marketId) async {
+  Future<void> retrieveItems() async {
     final chartService = ChartService();
-    itemList.value = await chartService.retrieveItem(marketId);
+    itemList.value = await chartService.retrieveItems();
     if (itemList.isNotEmpty) item.value = itemList[0];
     update();
   }

@@ -5,7 +5,13 @@ import '../common/utils/app_config.dart';
 class AppService {
   final dio = Dio();
   Future<String> generateToken() async {
-    final result = await dio.get("${AppConfig.shared.apiHttp}/generateToken");
-    return result.data["token"] as String;
+    try {
+      print("Generating token...");
+      final result = await dio.get("${AppConfig.shared.apiHttp}/generateToken");
+      return result.data["token"] as String;
+    } catch(e) {
+      print("Error generating token: $e");
+      return "";
+    }
   }
 }

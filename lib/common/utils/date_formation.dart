@@ -1,19 +1,21 @@
 import 'package:intl/intl.dart';
 
 class DateFormation {
-  DateTime convertStringToYYYYMMDDHHMMSS(String dateString) {
-    try {
-      DateTime dateTime = DateFormat("yyyy-MM-dd").parse(dateString);
-      return dateTime;
-    } catch (e) {
-      return DateTime.now();
-    }
+DateTime convertStringToYYYYMMDDHHMMSS(String dateString) {
+  try {
+    String cleaned = dateString.trim();
+    DateTime dateTime = DateTime.parse(cleaned);
+    return dateTime;
+  } catch (e) {
+    print("❌ Parsing error: $e");
+    return DateTime.now();
   }
+}
 
   DateTime convertStringToYYYYMMDD(String dateString) {
     try {
       DateTime dateTime = DateTime.parse(dateString);
-      return dateTime;
+      return dateTime.toLocal();
     } catch (e) {
       return DateTime.now();
     }
@@ -26,10 +28,11 @@ class DateFormation {
   }
 
   String convertDateToYYYYMMDDString(DateTime dateTime) {
-    return DateFormat("yyyy-MM-dd").format(dateTime);
+    return DateFormat("yyyy-MM-dd").format(dateTime.toLocal());
   }
 
   String convertDateToYYYYMMDDHHMMSSString(DateTime dateTime) {
+    dateTime = dateTime.toLocal();
     return "${dateTime.year}-${dateTime.month}-${dateTime.day} ${dateTime.hour}:${dateTime.minute}:${dateTime.second}";
   }
 

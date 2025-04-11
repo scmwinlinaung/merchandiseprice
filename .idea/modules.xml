@@ -2,8 +2,8 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/myanmarmarketprice.iml" filepath="$PROJECT_DIR$/myanmarmarketprice.iml" />
-      <module fileurl="file://$PROJECT_DIR$/android/myanmarmarketprice_android.iml" filepath="$PROJECT_DIR$/android/myanmarmarketprice_android.iml" />
+      <module fileurl="file://$PROJECT_DIR$/merchandiseprice_new.iml" filepath="$PROJECT_DIR$/merchandiseprice_new.iml" />
+      <module fileurl="file://$PROJECT_DIR$/android/merchandiseprice_new_android.iml" filepath="$PROJECT_DIR$/android/merchandiseprice_new_android.iml" />
     </modules>
   </component>
 </project>

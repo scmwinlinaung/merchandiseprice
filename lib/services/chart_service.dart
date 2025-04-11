@@ -5,12 +5,18 @@ import '../models/item.dart';
 import '../models/summary_of_item.dart';
 
 class ChartService extends ApiService {
-  Future<List<Item>> retrieveItem(String marketId) async {
+  Future<List<Item>> retrieveItems() async {
     final result = await dio
-        .get("${AppConfig.shared.apiHttp}/allItemWithLatestPrice/$marketId");
+        .get("${AppConfig.shared.apiHttp}/items");
 
     return (result.data as Iterable).map((e) => Item.fromJson(e)).toList();
   }
+  //Future<List<Item>> retrieveItem(String marketId) async {
+  //  final result = await dio
+  //      .get("${AppConfig.shared.apiHttp}/allItemWithLatestPrice/$marketId");
+
+  //  return (result.data as Iterable).map((e) => Item.fromJson(e)).toList();
+  //}
 
   Future<List<Market>> retrieveMarket() async {
     final result = await dio.get("${AppConfig.shared.apiHttp}/market");

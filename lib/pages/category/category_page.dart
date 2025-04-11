@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:google_mobile_ads/google_mobile_ads.dart';
-import 'package:myanmarmarketprice/common/widgets/custom_loading.dart';
+//import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:myanmarmarketprice/common/widgets/empty_image.dart';
 import 'package:myanmarmarketprice/pages/category/widgets/category_item.dart';
 import '../../controllers/category_controller.dart';
@@ -32,18 +31,18 @@ class CategoryPage extends StatelessWidget {
                       index: i + 1)
                 ],
               ),
-            if (categoryController.bannerAd != null)
-              Align(
-                alignment: Alignment.topCenter,
-                child: Padding(
-                  padding: const EdgeInsets.only(top: 10),
-                  child: SizedBox(
-                    width: categoryController.bannerAd!.size.width.toDouble(),
-                    height: categoryController.bannerAd!.size.height.toDouble(),
-                    child: AdWidget(ad: categoryController.bannerAd!),
-                  ),
-                ),
-              ),
+            //if (categoryController.bannerAd != null)
+            //  Align(
+            //    alignment: Alignment.topCenter,
+            //    child: Padding(
+            //      padding: const EdgeInsets.only(top: 10),
+            //      child: SizedBox(
+            //        width: categoryController.bannerAd!.size.width.toDouble(),
+            //        height: categoryController.bannerAd!.size.height.toDouble(),
+            //        child: AdWidget(ad: categoryController.bannerAd!),
+            //      ),
+            //    ),
+            //  ),
           ]),
     );
   }

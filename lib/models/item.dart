@@ -13,7 +13,7 @@ class Item extends BaseModel {
   final double buyPriceChanges;
   final double sellPriceChanges;
   final Status status;
-  final String time;
+  final DateTime time;
 
   Item(
       {required super.id,
@@ -44,7 +44,7 @@ class Item extends BaseModel {
         buyPriceChanges: 0,
         sellPriceChanges: 0,
         status: Status.DOWN,
-        time: '');
+        time: DateTime.now());
   }
 
   factory Item.fromJson(Map<String, dynamic> json) {
@@ -61,7 +61,7 @@ class Item extends BaseModel {
         sellPriceChanges:
             double.parse((json["sellPriceChanges"] ?? 0).toString()),
         status: Status.values.byName(json["status"] ?? ""),
-        time: json["time"] ?? "",
+        time: DateFormation().convertStringToYYYYMMDDHHMMSS(json["time"] ?? ""),
         createdDatetime: DateFormation()
             .convertStringToYYYYMMDDHHMMSS(json["createdDatetime"] ?? ""),
         modifiedDatetime: DateFormation()

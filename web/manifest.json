@@ -1,6 +1,6 @@
 {
-    "name": "myanmarmarketprice",
-    "short_name": "myanmarmarketprice",
+    "name": "merchandiseprice_new",
+    "short_name": "merchandiseprice_new",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

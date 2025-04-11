@@ -46,7 +46,7 @@ class CustomDataTable extends StatelessWidget {
                 child: Center(
                   child: Text(
                       DateFormation()
-                          .convert24HourFormatTo12Hour(items[j].time),
+                          .convert24HourFormatTo12Hour(items[j].time.toString().split(" ")[1]),
                       style: Theme.of(context).textTheme.bodyMedium),
                 ),
               ),
