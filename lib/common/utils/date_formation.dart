@@ -5,7 +5,7 @@ DateTime convertStringToYYYYMMDDHHMMSS(String dateString) {
   try {
     String cleaned = dateString.trim();
     DateTime dateTime = DateTime.parse(cleaned);
-    return dateTime;
+    return dateTime.toLocal();
   } catch (e) {
     print("❌ Parsing error: $e");
     return DateTime.now();

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:hive/hive.dart';
 import 'package:myanmarmarketprice/common/extensions/context_extension.dart';
 import 'package:myanmarmarketprice/common/utils/date_formation.dart';
 import '../../constants/color_constant.dart';
@@ -35,18 +36,23 @@ class CustomDataTable extends StatelessWidget {
       Column(children: [
         for (var j = 0; j < items.length; j++) ...[
           Container(
-            width: context.screenWidth,
-            height: context.screenHeight * 0.05,
-            color: j % 2 == 0
+            decoration: BoxDecoration(
+              shape: BoxShape.rectangle,
+                 color: j % 2 == 0
                 ? ColorConstant.primary.withOpacity(0.2)
                 : Colors.transparent,
+                ),
+                
+            width: context.screenWidth,
+            height: context.screenHeight * 0.05,
+         
             child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
               SizedBox(
                 width: context.screenWidth * 0.22,
                 child: Center(
                   child: Text(
                       DateFormation()
-                          .convert24HourFormatTo12Hour(items[j].time.toString().split(" ")[1]),
+                          .convert24HourFormatTo12Hour(items[j].time.toString().split(" ")[1].split(".")[0]),
                       style: Theme.of(context).textTheme.bodyMedium),
                 ),
               ),

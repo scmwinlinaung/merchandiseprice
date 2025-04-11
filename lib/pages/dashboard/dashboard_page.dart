@@ -109,24 +109,69 @@ class DashboardState extends State<Dashboard> {
   }
 
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-          elevation: 0,
-          toolbarOpacity: 0,
-          bottomOpacity: 0,
-          backgroundColor: ColorConstant.light,
-          automaticallyImplyLeading: false),
-      backgroundColor: ColorConstant.light,
-      body: children[index],
-      bottomNavigationBar: CustomBottomNavigationBar(
-          children: tabs,
-          currentIndex: index,
-          onChange: (i) {
-            setState(() {
-              index = i;
-            });
-          }),
-    );
-  }
+Widget build(BuildContext context) {
+  final screenHeight = context.screenHeight;
+  final screenWidth = context.screenWidth;
+
+  return Scaffold(
+    //backgroundColor: Colors.transparent,
+    body: Stack(
+      children: [
+        // Grey background (behind everything)
+        Align(
+          alignment: Alignment.bottomCenter,
+          child: Container(
+            height: screenHeight * 0.6,
+            width: screenWidth,
+            decoration:const BoxDecoration(
+              color: ColorConstant.light,
+              borderRadius:  BorderRadius.only(
+                topRight: Radius.circular(40),
+
+              ),
+            ),
+          ),
+        ),
+        // Green top background with bottom-left corner radius
+        Align(
+          alignment: Alignment.topCenter,
+          child: Container(
+            height: screenHeight * 0.4,
+            width: screenWidth,
+            decoration:const BoxDecoration(
+              color: ColorConstant.primary,
+              borderRadius:  BorderRadius.only(
+                bottomLeft: Radius.circular(40),
+                bottomRight: Radius.circular(40)
+              ),
+            ),
+          ),
+        ),
+
+        // Page content
+        Column(
+          children: [
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.only(top: 30),
+                child: children[index],
+              ),
+            ),
+          ],
+        ),
+      ],
+    ),
+
+    bottomNavigationBar: CustomBottomNavigationBar(
+      children: tabs,
+      currentIndex: index,
+      onChange: (i) {
+        setState(() {
+          index = i;
+        });
+      },
+    ),
+  );
+}
+
 }

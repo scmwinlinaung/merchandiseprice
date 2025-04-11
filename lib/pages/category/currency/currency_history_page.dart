@@ -104,7 +104,7 @@ class _CurrencyHistoryPageState extends State<CurrencyHistoryPage> {
                           mainAxisAlignment: MainAxisAlignment.start,
                           children: [
                             Chip(
-                              color: const MaterialStatePropertyAll(
+                              color: const WidgetStatePropertyAll(
                                   Colors.white70),
                               label: Row(
                                 children: [
