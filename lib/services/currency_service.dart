@@ -43,4 +43,10 @@ class CurrencyService extends ApiService {
       return [];
     }
   }
+   Future<List<Item>> retrieveItem(String marketId) async {
+    final result = await dio
+        .get("${AppConfig.shared.apiHttp}/allItemWithLatestPrice/$marketId");
+
+    return (result.data as Iterable).map((e) => Item.fromJson(e)).toList();
+  }
 }

@@ -6,6 +6,7 @@ import 'package:myanmarmarketprice/constants/color_constant.dart';
 import 'package:myanmarmarketprice/controllers/currency_controller.dart';
 import 'package:myanmarmarketprice/models/item.dart';
 import 'package:scrollable_table_view/scrollable_table_view.dart';
+import 'package:flutter_animate/flutter_animate.dart'; // Make sure it's correctly imported
 
 import '../../../common/routes/route_names.dart';
 import '../../../common/widgets/empty_image.dart';
@@ -100,13 +101,13 @@ class _CurrencyListPageState extends State<CurrencyListPage> {
                         child: Text(
                           currency.name,
                           style: TextStyle(fontSize: fontSize),
-                        ),
+                        ).animate().fadeIn(duration: 500.ms).slideX(begin: -0.3),
                       ),
                       TableViewCell(
                         child: Text(
                           currency.unit,
                           style: TextStyle(fontSize: fontSize),
-                        ),
+                        ).animate().fadeIn(duration: 500.ms).slideX(begin: -0.3),
                       ),
                       TableViewCell(
                         child: Row(
@@ -126,7 +127,7 @@ class _CurrencyListPageState extends State<CurrencyListPage> {
                               size: iconSize,
                             ),
                           ],
-                        ),
+                        ).animate().fadeIn(duration: 500.ms).slideX(begin: -0.3),
                       ),
                       TableViewCell(
                         child: Row(
@@ -146,7 +147,7 @@ class _CurrencyListPageState extends State<CurrencyListPage> {
                               size: iconSize,
                             ),
                           ],
-                        ),
+                        ).animate().fadeIn(duration: 500.ms).slideX(begin: -0.3),
                       ),
                     ],
                   );

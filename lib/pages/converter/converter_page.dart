@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:get/get.dart';
+
+import '../../controllers/converter_controller.dart';
 
 class ConverterPage extends StatefulWidget {
   const ConverterPage({super.key});
@@ -9,44 +12,52 @@ class ConverterPage extends StatefulWidget {
 }
 
 class _ConverterPageState extends State<ConverterPage> {
+  final ConverterController controller = Get.put(ConverterController());
   final TextEditingController amountController =
       TextEditingController(text: '1');
 
-  final List<String> currencies = ['MMK', 'USD', 'EUR', 'THB'];
-  final List<String> goldUnits = ['Gold (Kyat)', 'Gold (Gram)', 'Gold (Ounce)'];
-
-  String fromCurrency = 'USD';
-  String toCurrency = 'MMK';
-  String toGoldUnit = 'Gold (Kyat)';
+  String? fromItemName;
+  String? toCurrencyItemName;
+  String? toGoldItemName;
   String errorMessage = '';
 
-  final Map<String, double> currencyRates = {
-    'MMK': 1,
-    'USD': 2100,
-    'EUR': 2300,
-    'THB': 60,
-  };
-
-  final Map<String, double> goldRates = {
-    'Gold (Kyat)': 4800000,
-    'Gold (Gram)': 140000,
-    'Gold (Ounce)': 4000000,
-  };
-
   @override
-  Widget build(BuildContext context) {
-    final spacing = SizedBox(height: MediaQuery.of(context).size.width * 0.05);
+  void initState() {
+    super.initState();
+    controller.retrieveItems().then((_) {
+      setState(() {
+        fromItemName = controller.currencyItems.firstOrNull?.name;
+        toCurrencyItemName = controller.currencyItems.lastOrNull?.name;
 
-    return Scaffold(
-      
-      body: SingleChildScrollView(
+        if (controller.goldItems.isNotEmpty) {
+          toGoldItemName = controller.goldItems.first.name;
+        }
+      });
+    });
+  }
+
+@override
+Widget build(BuildContext context) {
+  final spacing = SizedBox(height: MediaQuery.of(context).size.width * 0.05);
+
+  return Scaffold(
+    body: Obx(() {
+      // Don't render UI until required items are loaded
+      if (controller.items.isEmpty ||
+          fromItemName == null ||
+          toCurrencyItemName == null ||
+          (controller.goldItems.isNotEmpty && toGoldItemName == null)) {
+        return const Center(child: CircularProgressIndicator());
+      }
+
+      return SingleChildScrollView(
         padding: EdgeInsets.symmetric(
-            horizontal: 16.0, vertical: MediaQuery.of(context).size.height * 0.25),
+          horizontal: 16.0,
+          vertical: MediaQuery.of(context).size.height * 0.25,
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
-          mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            // Error message
             if (errorMessage.isNotEmpty)
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 8.0),
@@ -60,54 +71,53 @@ class _ConverterPageState extends State<ConverterPage> {
                 ),
               ),
 
-            // Input
             _buildConverterCard(
               label: "From",
-              currency: fromCurrency,
-              onCurrencyChanged: (val) => setState(() => fromCurrency = val),
+              currency: fromItemName!,
+              onCurrencyChanged: (val) => setState(() => fromItemName = val),
               controller: amountController,
               color: Colors.greenAccent.shade100,
+              items: controller.currencyItems.map((e) => e.name).toList(),
             ).animate().slideX(begin: -1).fadeIn(),
 
             spacing,
 
-            // To Currency
             _buildConverterCard(
-              label: "To",
-              currency: toCurrency,
-              onCurrencyChanged: (val) => setState(() => toCurrency = val),
-              value: _convertToCurrency(),
+              label: "To Currency",
+              currency: toCurrencyItemName!,
+              onCurrencyChanged: (val) => setState(() => toCurrencyItemName = val),
+              value: _convertToItem(fromItemName!, toCurrencyItemName!),
               color: Colors.blue.shade100,
+              items: controller.currencyItems.map((e) => e.name).toList(),
             ).animate().slideX(begin: 1).fadeIn(),
 
             spacing,
 
-            // To Gold
-            _buildConverterCard(
-              label: "To",
-              currency: toGoldUnit,
-              onCurrencyChanged: (val) => setState(() => toGoldUnit = val),
-              value: _convertToGold(),
-              color: Colors.amber.shade100,
-              isGold: true,
-            ).animate(delay: 300.ms).slideX(begin: -1).fadeIn(),
+            if (controller.goldItems.isNotEmpty && toGoldItemName != null)
+              _buildConverterCard(
+                label: "To Gold",
+                currency: toGoldItemName!,
+                onCurrencyChanged: (val) => setState(() => toGoldItemName = val),
+                value: _convertToItem(fromItemName!, toGoldItemName!),
+                color: Colors.amber.shade100,
+                items: controller.goldItems.map((e) => e.name).toList(),
+              ).animate(delay: 300.ms).slideX(begin: -1).fadeIn(),
           ],
         ),
-      ),
-    );
-  }
+      );
+    }),
+  );
+}
 
   Widget _buildConverterCard({
     required String label,
     required String currency,
     required Function(String) onCurrencyChanged,
+    required List<String> items,
     Color? color,
     TextEditingController? controller,
     String? value,
-    bool isGold = false,
   }) {
-    final items = isGold ? goldUnits : currencies;
-
     return Card(
       elevation: 6,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
@@ -116,29 +126,21 @@ class _ConverterPageState extends State<ConverterPage> {
         padding: const EdgeInsets.all(16.0),
         child: Row(
           children: [
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 8),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(10),
+            DropdownButton<String>(
+              value: currency,
+              onChanged: (val) => onCurrencyChanged(val!),
+              underline: const SizedBox(),
+              style: const TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+                color: Colors.black,
               ),
-              child: DropdownButton<String>(
-                value: currency,
-                onChanged: (val) => onCurrencyChanged(val!),
-                underline: const SizedBox(),
-                isDense: true,
-                iconSize: 20,
-                style: const TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.black),
-                items: items
-                    .map((c) => DropdownMenuItem(
-                          value: c,
-                          alignment: Alignment.center,
-                          child: Text(c),
-                        ))
-                    .toList(),
-              ),
+              items: items
+                  .map((c) => DropdownMenuItem(
+                        value: c,
+                        child: Text(c),
+                      ))
+                  .toList(),
             ),
             const SizedBox(width: 12),
             Expanded(
@@ -151,8 +153,10 @@ class _ConverterPageState extends State<ConverterPage> {
                         border: OutlineInputBorder(),
                       ),
                       onChanged: (val) {
-                        setState(() {
-                          errorMessage = '';
+                        WidgetsBinding.instance.addPostFrameCallback((_) {
+                          if (mounted) {
+                            setState(() => errorMessage = '');
+                          }
                         });
                       },
                     )
@@ -171,35 +175,21 @@ class _ConverterPageState extends State<ConverterPage> {
     );
   }
 
-  String _convertToCurrency() {
+  String _convertToItem(String fromName, String toName) {
+    if (amountController.text.trim().isEmpty) return "0.00";
+
     final input = double.tryParse(amountController.text.replaceAll(',', ''));
     if (input == null || input <= 0) {
-      setState(() {
-        errorMessage = 'Please enter a valid amount greater than 0';
-      });
+      setState(() => errorMessage = 'Please enter a valid amount greater than 0');
       return "0.00";
     }
 
-    double fromRate = currencyRates[fromCurrency]!;
-    double toRate = currencyRates[toCurrency]!;
+    final from = controller.getItemByName(fromName);
+    final to = controller.getItemByName(toName);
 
-    double result = (input * fromRate) / toRate;
+    if (from == null || to == null) return "0.00";
+
+    double result = (input * from.buyPrice) / to.buyPrice;
     return result.toStringAsFixed(2);
-  }
-
-  String _convertToGold() {
-    final input = double.tryParse(amountController.text.replaceAll(',', ''));
-    if (input == null || input <= 0) {
-      setState(() {
-        errorMessage = 'Please enter a valid amount greater than 0';
-      });
-      return "0.00";
-    }
-
-    double fromRate = currencyRates[fromCurrency]!;
-    double goldRate = goldRates[toGoldUnit]!;
-
-    double result = (input * fromRate) / goldRate;
-    return result.toStringAsFixed(4);
   }
 }
