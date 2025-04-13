@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:get/get.dart';
 //import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:myanmarmarketprice/common/extensions/context_extension.dart';
@@ -140,13 +141,13 @@ class _GoldListPageState extends State<GoldListPage> {
                                     child: Text(goldController.goldList[j].name,
                                         style: Theme.of(context)
                                             .textTheme
-                                            .bodyMedium),
+                                            .bodyMedium).animate().fadeIn(duration: 500.ms).slideX(begin: -0.3),
                                   ),
                                   TableViewCell(
                                     child: Text(goldController.goldList[j].unit,
                                         style: Theme.of(context)
                                             .textTheme
-                                            .bodyMedium),
+                                            .bodyMedium).animate().fadeIn(duration: 500.ms).slideX(begin: -0.3),
                                   ),
                                   TableViewCell(
                                     child: Row(
@@ -158,7 +159,7 @@ class _GoldListPageState extends State<GoldListPage> {
                                                 .toString(),
                                             style: Theme.of(context)
                                                 .textTheme
-                                                .bodyMedium),
+                                                .bodyMedium).animate().fadeIn(duration: 500.ms).slideX(begin: -0.3),
                                         goldController.goldList[j].status ==
                                                 Status.UP
                                             ? const Icon(
@@ -182,7 +183,7 @@ class _GoldListPageState extends State<GoldListPage> {
                                                 .toString(),
                                             style: Theme.of(context)
                                                 .textTheme
-                                                .bodyMedium),
+                                                .bodyMedium).animate().fadeIn(duration: 500.ms).slideX(begin: -0.3),
                                         goldController.goldList[j].status ==
                                                 Status.UP
                                             ? const Icon(

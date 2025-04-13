@@ -13,6 +13,7 @@ class Item extends BaseModel {
   final double buyPriceChanges;
   final double sellPriceChanges;
   final Status status;
+  final String marketName;
   final DateTime time;
 
   Item(
@@ -28,6 +29,7 @@ class Item extends BaseModel {
       required this.buyPriceChanges,
       required this.sellPriceChanges,
       required this.status,
+	  required this.marketName,
       required this.time});
 
 factory Item.MMK() {
@@ -43,6 +45,7 @@ factory Item.MMK() {
     sellPriceChanges: 0,
     status: Status.DOWN,
     time: DateTime.now(),
+	marketName: 'Currency',
     createdDatetime: DateTime.now(),
     modifiedDatetime: DateTime.now(),
   );
@@ -62,6 +65,7 @@ factory Item.MMK() {
         buyPriceChanges: 0,
         sellPriceChanges: 0,
         status: Status.DOWN,
+		marketName: '',
         time: DateTime.now());
   }
 
@@ -72,6 +76,7 @@ factory Item.MMK() {
         name: json["name"] ?? "",
         marketId: json["marketId"] ?? "",
         unit: json["unit"] ?? "",
+		marketName: json["marketName"] ?? "",
         buyPrice: double.parse((json["buyPrice"] ?? 0).toString()),
         sellPrice: double.parse((json["sellPrice"] ?? 0).toString()),
         buyPriceChanges:
