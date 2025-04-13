@@ -7,6 +7,7 @@ class ConverterController extends GetxController {
   Future<void> retrieveItems() async {
     final converterService = ConverterService();
     items.value = await converterService.retrieveItem("");
+    items.insert(0, Item.MMK());
     update();
   }
 

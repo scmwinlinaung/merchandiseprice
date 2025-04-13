@@ -21,7 +21,7 @@ void main() async {
   // String baseHttpUrl = dotenv.env['BASEHTTPURL']!;
   AppConfig.create(
       appName: "MyanMarket",
-      apiHttp: "http://192.168.1.10:7000/api/v1",
+      apiHttp: "http://192.168.1.3:7000/api/v1",
       apiWebsocket: "",
       flavor: Flavor.dev,
       session: 6000);

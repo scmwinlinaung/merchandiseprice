@@ -9,7 +9,6 @@ import 'package:myanmarmarketprice/models/item.dart';
 import 'package:scrollable_table_view/scrollable_table_view.dart';
 
 import '../../../common/routes/route_names.dart';
-import '../../../constants/ad_helper.dart';
 import '../../../controllers/gold_controller.dart';
 
 class GoldListPage extends StatefulWidget {

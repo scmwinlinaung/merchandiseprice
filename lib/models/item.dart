@@ -30,6 +30,24 @@ class Item extends BaseModel {
       required this.status,
       required this.time});
 
+factory Item.MMK() {
+  return Item(
+    id: 'mmk-id',
+    name: 'MMK',
+    marketId: '',
+    locationId: '',
+    unit: 'MMK',
+    buyPrice: 1,
+    sellPrice: 1, // ✅ Fix here
+    buyPriceChanges: 0,
+    sellPriceChanges: 0,
+    status: Status.DOWN,
+    time: DateTime.now(),
+    createdDatetime: DateTime.now(),
+    modifiedDatetime: DateTime.now(),
+  );
+}
+
   factory Item.empty() {
     return Item(
         id: '',

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:get/get.dart';
-
+import 'package:flutter/services.dart';  // For TextInputFormatter
 import '../../controllers/converter_controller.dart';
 
 class ConverterPage extends StatefulWidget {
@@ -13,8 +13,7 @@ class ConverterPage extends StatefulWidget {
 
 class _ConverterPageState extends State<ConverterPage> {
   final ConverterController controller = Get.put(ConverterController());
-  final TextEditingController amountController =
-      TextEditingController(text: '1');
+  final TextEditingController amountController = TextEditingController(text: '1');
 
   String? fromItemName;
   String? toCurrencyItemName;
@@ -28,7 +27,6 @@ class _ConverterPageState extends State<ConverterPage> {
       setState(() {
         fromItemName = controller.currencyItems.firstOrNull?.name;
         toCurrencyItemName = controller.currencyItems.lastOrNull?.name;
-
         if (controller.goldItems.isNotEmpty) {
           toGoldItemName = controller.goldItems.first.name;
         }
@@ -36,78 +34,77 @@ class _ConverterPageState extends State<ConverterPage> {
     });
   }
 
-@override
-Widget build(BuildContext context) {
-  final spacing = SizedBox(height: MediaQuery.of(context).size.width * 0.05);
+  @override
+  Widget build(BuildContext context) {
+    final spacing = SizedBox(height: MediaQuery.of(context).size.width * 0.05);
 
-  return Scaffold(
-    body: Obx(() {
-      // Don't render UI until required items are loaded
-      if (controller.items.isEmpty ||
-          fromItemName == null ||
-          toCurrencyItemName == null ||
-          (controller.goldItems.isNotEmpty && toGoldItemName == null)) {
-        return const Center(child: CircularProgressIndicator());
-      }
+    return Scaffold(
+      body: Obx(() {
+        if (controller.items.isEmpty ||
+            fromItemName == null ||
+            toCurrencyItemName == null ||
+            (controller.goldItems.isNotEmpty && toGoldItemName == null)) {
+          return const Center(child: CircularProgressIndicator());
+        }
 
-      return SingleChildScrollView(
-        padding: EdgeInsets.symmetric(
-          horizontal: 16.0,
-          vertical: MediaQuery.of(context).size.height * 0.25,
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            if (errorMessage.isNotEmpty)
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 8.0),
-                child: Text(
-                  errorMessage,
-                  style: const TextStyle(
-                    color: Colors.red,
-                    fontWeight: FontWeight.bold,
-                    fontSize: 16,
+        return SingleChildScrollView(
+          padding: EdgeInsets.symmetric(
+            horizontal: 16.0,
+            vertical: MediaQuery.of(context).size.height * 0.25,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              if (errorMessage.isNotEmpty)
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 8.0),
+                  child: Text(
+                    errorMessage,
+                    style: const TextStyle(
+                      color: Colors.red,
+                      fontWeight: FontWeight.bold,
+                      fontSize: 16,
+                    ),
                   ),
                 ),
-              ),
 
-            _buildConverterCard(
-              label: "From",
-              currency: fromItemName!,
-              onCurrencyChanged: (val) => setState(() => fromItemName = val),
-              controller: amountController,
-              color: Colors.greenAccent.shade100,
-              items: controller.currencyItems.map((e) => e.name).toList(),
-            ).animate().slideX(begin: -1).fadeIn(),
-
-            spacing,
-
-            _buildConverterCard(
-              label: "To Currency",
-              currency: toCurrencyItemName!,
-              onCurrencyChanged: (val) => setState(() => toCurrencyItemName = val),
-              value: _convertToItem(fromItemName!, toCurrencyItemName!),
-              color: Colors.blue.shade100,
-              items: controller.currencyItems.map((e) => e.name).toList(),
-            ).animate().slideX(begin: 1).fadeIn(),
-
-            spacing,
-
-            if (controller.goldItems.isNotEmpty && toGoldItemName != null)
               _buildConverterCard(
-                label: "To Gold",
-                currency: toGoldItemName!,
-                onCurrencyChanged: (val) => setState(() => toGoldItemName = val),
-                value: _convertToItem(fromItemName!, toGoldItemName!),
-                color: Colors.amber.shade100,
-                items: controller.goldItems.map((e) => e.name).toList(),
-              ).animate(delay: 300.ms).slideX(begin: -1).fadeIn(),
-          ],
-        ),
-      );
-    }),
-  );
-}
+                label: "From",
+                currency: fromItemName!,
+                onCurrencyChanged: (val) => setState(() => fromItemName = val),
+                controller: amountController,
+                color: Colors.greenAccent.shade100,
+                items: controller.currencyItems.map((e) => e.name).toList(),
+              ).animate().slideX(begin: -1).fadeIn(),
+
+              spacing,
+
+              _buildConverterCard(
+                label: "To Currency",
+                currency: toCurrencyItemName!,
+                onCurrencyChanged: (val) => setState(() => toCurrencyItemName = val),
+                value: _convertToItem(fromItemName!, toCurrencyItemName!),
+                color: Colors.blue.shade100,
+                items: controller.currencyItems.map((e) => e.name).toList(),
+              ).animate().slideX(begin: 1).fadeIn(),
+
+              spacing,
+
+              if (controller.goldItems.isNotEmpty && toGoldItemName != null)
+                _buildConverterCard(
+                  label: "To Gold",
+                  currency: toGoldItemName!,
+                  onCurrencyChanged: (val) => setState(() => toGoldItemName = val),
+                  value: _convertToItem(fromItemName!, toGoldItemName!),
+                  color: Colors.amber.shade100,
+                  items: controller.goldItems.map((e) => e.name).toList(),
+                ).animate(delay: 300.ms).slideX(begin: -1).fadeIn(),
+            ],
+          ),
+        );
+      }),
+    );
+  }
 
   Widget _buildConverterCard({
     required String label,
@@ -147,7 +144,10 @@ Widget build(BuildContext context) {
               child: controller != null
                   ? TextField(
                       controller: controller,
-                      keyboardType: TextInputType.number,
+                      keyboardType: TextInputType.numberWithOptions(decimal: true),
+                      inputFormatters: [
+                        FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d*$')), // Only allow numbers and decimal point
+                      ],
                       decoration: const InputDecoration(
                         labelText: "Enter amount",
                         border: OutlineInputBorder(),
@@ -187,9 +187,18 @@ Widget build(BuildContext context) {
     final from = controller.getItemByName(fromName);
     final to = controller.getItemByName(toName);
 
-    if (from == null || to == null) return "0.00";
+    if (from == null || to == null || to.sellPrice == 0) return "0.00";
 
-    double result = (input * from.buyPrice) / to.buyPrice;
+    double result;
+
+    if (from.name.toUpperCase() == "MMK") {
+      result = input / to.sellPrice;
+    } else if (to.name.toUpperCase() == "MMK") {
+      result = input * from.sellPrice;
+    } else {
+      result = (input * from.sellPrice) / to.sellPrice;
+    }
+
     return result.toStringAsFixed(2);
   }
 }

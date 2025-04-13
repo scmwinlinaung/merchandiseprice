@@ -29,7 +29,6 @@ class _GoldHistoryPageState extends State<GoldHistoryPage> {
 
   void onScroll() async {
     // Check if the scroll has reached the end
-
     if (scrollController.position.pixels ==
         scrollController.position.maxScrollExtent) {
       if (debounce?.isActive ?? false) debounce?.cancel();
@@ -96,19 +95,20 @@ class _GoldHistoryPageState extends State<GoldHistoryPage> {
                   itemCount: goldController.goldPriceHistoryList.length,
                   itemBuilder: (context, j) {
                     return Padding(
-                      padding: const EdgeInsets.only(bottom: 10),
+                      padding: EdgeInsets.only(bottom: context.screenHeight * 0.01),
                       child: Card(
                         elevation: 2,
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.start,
                           children: [
+                            // Updated Chip with flexible text handling
                             Chip(
                               color: const MaterialStatePropertyAll(
                                   Colors.white70),
                               label: Row(
                                 children: [
                                   CircleAvatar(
-                                    minRadius: 25,
+                                    minRadius: context.screenWidth * 0.08,
                                     backgroundColor:
                                         ColorConstant.primary.withOpacity(0.5),
                                     child: Text(
@@ -116,17 +116,27 @@ class _GoldHistoryPageState extends State<GoldHistoryPage> {
                                           .goldPriceHistoryList[j].name,
                                       style: Theme.of(context)
                                           .textTheme
-                                          .titleLarge,
+                                          .titleLarge!
+                                          .copyWith(
+                                            fontSize: context.textScaleFactor * 18,
+                                          ),
                                     ),
                                   ),
-                                  const SizedBox(width: 10),
-                                  Text(
-                                    DateFormation().convertDateToYYYYMMDDString(
-                                      goldController
-                                          .goldPriceHistoryList[j].date,
+                                  SizedBox(width: context.screenWidth * 0.03),
+                                  Flexible(
+                                    child: Text(
+                                      DateFormation().convertDateToYYYYMMDDString(
+                                        goldController
+                                            .goldPriceHistoryList[j].date,
+                                      ),
+                                      overflow: TextOverflow.ellipsis, // Prevent overflow
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .titleMedium!
+                                          .copyWith(
+                                            fontSize: context.textScaleFactor * 16,
+                                          ),
                                     ),
-                                    style:
-                                        Theme.of(context).textTheme.titleMedium,
                                   ),
                                 ],
                               ),
@@ -146,7 +156,7 @@ class _GoldHistoryPageState extends State<GoldHistoryPage> {
                 if (controller.isLoading.value)
                   Positioned(
                       left: context.screenWidth * 0.42,
-                      bottom: 0,
+                      bottom: context.screenHeight * 0.02,
                       child: const CustomLoading())
               ],
             ),
