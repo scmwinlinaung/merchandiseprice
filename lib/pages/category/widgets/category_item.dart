@@ -21,14 +21,17 @@ class CategoryItem extends StatelessWidget {
     final screenWidth = MediaQuery.of(context).size.width;
     final screenHeight = MediaQuery.of(context).size.height;
 
+    // Responsive Sizing
     final double fontSize = screenWidth * 0.045;
-    final double iconSize = screenWidth * 0.09;
+    final double iconSize = screenWidth * 0.08;
     final double circleAvatarRadius = screenWidth * 0.10;
-    final double cardWidth = screenWidth * 0.43;
+    final double cardWidth = screenWidth * 0.44;
     final double cardHeight = screenHeight * 0.18;
-    final double arrowIconSize = screenWidth * 0.07;
+    final double arrowIconSize = screenWidth * 0.06;
+    final double spacing = screenHeight * 0.01;
 
     return InkWell(
+      borderRadius: BorderRadius.circular(15),
       onTap: () {
         switch (name) {
           case "Vegetable":
@@ -46,63 +49,57 @@ class CategoryItem extends StatelessWidget {
         }
       },
       child: Card(
-        elevation: 4,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+        elevation: 6,
+        margin: const EdgeInsets.all(6),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(15),
+        ),
         child: Container(
           width: cardWidth,
           height: cardHeight,
-          padding: EdgeInsets.symmetric(horizontal: screenWidth * 0.02),
+          padding: EdgeInsets.symmetric(horizontal: screenWidth * 0.025),
           decoration: BoxDecoration(
-            color: ColorConstant.primary.withOpacity(0.15),
+            color: ColorConstant.primary.withOpacity(0.1),
             borderRadius: BorderRadius.circular(15),
           ),
           child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              Flexible(
+              Expanded(
+                flex: 4,
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    // Responsive, dynamic name handling
                     Text(
-                      name.length > 15 ? name.substring(0, 15) : name,
+                      name,
                       style: TextStyle(
                         fontSize: fontSize,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.black,
+                        fontWeight: FontWeight.w600,
+                        color: Colors.black87,
                       ),
+                      maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      maxLines: 1,
                     ),
-                    if (name.length > 15)
-                      Text(
-                        name.substring(15),
-                        style: TextStyle(
-                          fontSize: fontSize,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.black,
-                        ),
-                        overflow: TextOverflow.ellipsis,
-                        maxLines: 1,
-                      ),
-                    if (name.length <= 15)
-                      SizedBox(height: screenHeight * 0.01),
-                    SizedBox(height: screenHeight * 0.01),
+                    SizedBox(height: spacing),
                     CircleAvatar(
                       radius: circleAvatarRadius,
                       backgroundColor: Colors.white,
                       child: Icon(
                         CategoryConstant.categoryIcons[index],
                         size: iconSize,
-                        color: ColorConstant.primary.withOpacity(0.8),
+                        color: ColorConstant.primary,
                       ),
                     ),
                   ],
                 ),
               ),
+              const Spacer(),
               Icon(
-                Icons.arrow_forward_ios,
+                Icons.arrow_forward_ios_rounded,
                 size: arrowIconSize,
-                color: Colors.grey,
+                color: Colors.grey.shade600,
               ),
             ],
           ),

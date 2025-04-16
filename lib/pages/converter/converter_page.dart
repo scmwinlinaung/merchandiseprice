@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:get/get.dart';
-import 'package:flutter/services.dart';  // For TextInputFormatter
+import 'package:flutter/services.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
+
 import '../../controllers/converter_controller.dart';
+import '../../constants/ad_helper.dart';
 
 class ConverterPage extends StatefulWidget {
   const ConverterPage({super.key});
@@ -20,6 +23,11 @@ class _ConverterPageState extends State<ConverterPage> {
   String? toGoldItemName;
   String errorMessage = '';
 
+  late final BannerAd _topBanner;
+  late final BannerAd _bottomBanner;
+  bool _isTopBannerLoaded = false;
+  bool _isBottomBannerLoaded = false;
+
   @override
   void initState() {
     super.initState();
@@ -32,11 +40,45 @@ class _ConverterPageState extends State<ConverterPage> {
         }
       });
     });
+
+    _topBanner = BannerAd(
+      adUnitId: AdHelper.banner1Id,
+      size: AdSize.banner,
+      request: const AdRequest(),
+      listener: BannerAdListener(
+        onAdLoaded: (_) => setState(() => _isTopBannerLoaded = true),
+        onAdFailedToLoad: (_, __) => setState(() => _isTopBannerLoaded = false),
+      ),
+    )..load();
+
+    _bottomBanner = BannerAd(
+      adUnitId: AdHelper.banner3Id,
+      size: AdSize.banner,
+      request: const AdRequest(),
+      listener: BannerAdListener(
+        onAdLoaded: (_) => setState(() => _isBottomBannerLoaded = true),
+        onAdFailedToLoad: (_, __) => setState(() => _isBottomBannerLoaded = false),
+      ),
+    )..load();
+  }
+
+  @override
+  void dispose() {
+    amountController.dispose();
+    _topBanner.dispose();
+    _bottomBanner.dispose();
+    super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    final spacing = SizedBox(height: MediaQuery.of(context).size.width * 0.05);
+    final width = MediaQuery.of(context).size.width;
+    final height = MediaQuery.of(context).size.height;
+    final spacing = SizedBox(height: width * 0.05);
+    final double dropdownFontSize = width * 0.045;
+    final double inputFontSize = width * 0.045;
+    final double resultFontSize = width * 0.055;
+    final double errorFontSize = width * 0.04;
 
     return Scaffold(
       body: Obx(() {
@@ -47,60 +89,87 @@ class _ConverterPageState extends State<ConverterPage> {
           return const Center(child: CircularProgressIndicator());
         }
 
-        return SingleChildScrollView(
-          padding: EdgeInsets.symmetric(
-            horizontal: 16.0,
-            vertical: MediaQuery.of(context).size.height * 0.25,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              if (errorMessage.isNotEmpty)
-                Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 8.0),
-                  child: Text(
-                    errorMessage,
-                    style: const TextStyle(
-                      color: Colors.red,
-                      fontWeight: FontWeight.bold,
-                      fontSize: 16,
-                    ),
-                  ),
+        return Column(
+          children: [
+            if (_isTopBannerLoaded)
+              SizedBox(
+                width: _topBanner.size.width.toDouble(),
+                height: _topBanner.size.height.toDouble(),
+                child: AdWidget(ad: _topBanner),
+              ),
+
+            Expanded(
+              child: SingleChildScrollView(
+                padding: EdgeInsets.symmetric(
+                  horizontal: width * 0.04,
+                  vertical: height * 0.28,
                 ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    if (errorMessage.isNotEmpty)
+                      Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 8.0),
+                        child: Text(
+                          errorMessage,
+                          style: TextStyle(
+                            color: Colors.red,
+                            fontWeight: FontWeight.bold,
+                            fontSize: errorFontSize,
+                          ),
+                        ),
+                      ),
 
-              _buildConverterCard(
-                label: "From",
-                currency: fromItemName!,
-                onCurrencyChanged: (val) => setState(() => fromItemName = val),
-                controller: amountController,
-                color: Colors.greenAccent.shade100,
-                items: controller.currencyItems.map((e) => e.name).toList(),
-              ).animate().slideX(begin: -1).fadeIn(),
+                    _buildConverterCard(
+                      label: "From",
+                      currency: fromItemName!,
+                      onCurrencyChanged: (val) => setState(() => fromItemName = val),
+                      controller: amountController,
+                      color: Colors.greenAccent.shade100,
+                      items: controller.currencyItems.map((e) => e.name).toList(),
+                      dropdownFontSize: dropdownFontSize,
+                      inputFontSize: inputFontSize,
+                      resultFontSize: resultFontSize,
+                    ).animate().slideX(begin: -1).fadeIn(),
 
-              spacing,
+                    spacing,
 
-              _buildConverterCard(
-                label: "To Currency",
-                currency: toCurrencyItemName!,
-                onCurrencyChanged: (val) => setState(() => toCurrencyItemName = val),
-                value: _convertToItem(fromItemName!, toCurrencyItemName!),
-                color: Colors.blue.shade100,
-                items: controller.currencyItems.map((e) => e.name).toList(),
-              ).animate().slideX(begin: 1).fadeIn(),
+                    _buildConverterCard(
+                      label: "To Currency",
+                      currency: toCurrencyItemName!,
+                      onCurrencyChanged: (val) => setState(() => toCurrencyItemName = val),
+                      value: _convertToItem(fromItemName!, toCurrencyItemName!),
+                      color: Colors.blue.shade100,
+                      items: controller.currencyItems.map((e) => e.name).toList(),
+                      dropdownFontSize: dropdownFontSize,
+                      resultFontSize: resultFontSize,
+                    ).animate().slideX(begin: 1).fadeIn(),
 
-              spacing,
+                    spacing,
 
-              if (controller.goldItems.isNotEmpty && toGoldItemName != null)
-                _buildConverterCard(
-                  label: "To Gold",
-                  currency: toGoldItemName!,
-                  onCurrencyChanged: (val) => setState(() => toGoldItemName = val),
-                  value: _convertToItem(fromItemName!, toGoldItemName!),
-                  color: Colors.amber.shade100,
-                  items: controller.goldItems.map((e) => e.name).toList(),
-                ).animate(delay: 300.ms).slideX(begin: -1).fadeIn(),
-            ],
-          ),
+                    if (controller.goldItems.isNotEmpty && toGoldItemName != null)
+                      _buildConverterCard(
+                        label: "To Gold",
+                        currency: toGoldItemName!,
+                        onCurrencyChanged: (val) => setState(() => toGoldItemName = val),
+                        value: _convertToItem(fromItemName!, toGoldItemName!),
+                        color: Colors.amber.shade100,
+                        items: controller.goldItems.map((e) => e.name).toList(),
+                        dropdownFontSize: dropdownFontSize,
+                        resultFontSize: resultFontSize,
+                      ).animate(delay: 300.ms).slideX(begin: -1).fadeIn(),
+                  ],
+                ),
+              ),
+            ),
+
+            if (_isBottomBannerLoaded)
+              SizedBox(
+                width: _bottomBanner.size.width.toDouble(),
+                height: _bottomBanner.size.height.toDouble(),
+                child: AdWidget(ad: _bottomBanner),
+              ),
+          ],
         );
       }),
     );
@@ -114,6 +183,9 @@ class _ConverterPageState extends State<ConverterPage> {
     Color? color,
     TextEditingController? controller,
     String? value,
+    double dropdownFontSize = 16,
+    double inputFontSize = 16,
+    double resultFontSize = 22,
   }) {
     return Card(
       elevation: 6,
@@ -127,15 +199,15 @@ class _ConverterPageState extends State<ConverterPage> {
               value: currency,
               onChanged: (val) => onCurrencyChanged(val!),
               underline: const SizedBox(),
-              style: const TextStyle(
-                fontSize: 18,
+              style: TextStyle(
+                fontSize: dropdownFontSize,
                 fontWeight: FontWeight.bold,
                 color: Colors.black,
               ),
               items: items
                   .map((c) => DropdownMenuItem(
                         value: c,
-                        child: Text(c),
+                        child: Text(c, style: TextStyle(fontSize: dropdownFontSize)),
                       ))
                   .toList(),
             ),
@@ -146,12 +218,14 @@ class _ConverterPageState extends State<ConverterPage> {
                       controller: controller,
                       keyboardType: TextInputType.numberWithOptions(decimal: true),
                       inputFormatters: [
-                        FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d*$')), // Only allow numbers and decimal point
+                        FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d*$')),
                       ],
-                      decoration: const InputDecoration(
+                      decoration: InputDecoration(
                         labelText: "Enter amount",
-                        border: OutlineInputBorder(),
+                        labelStyle: TextStyle(fontSize: inputFontSize * 0.9),
+                        border: const OutlineInputBorder(),
                       ),
+                      style: TextStyle(fontSize: inputFontSize),
                       onChanged: (val) {
                         WidgetsBinding.instance.addPostFrameCallback((_) {
                           if (mounted) {
@@ -163,8 +237,8 @@ class _ConverterPageState extends State<ConverterPage> {
                   : Text(
                       value ?? "0.00",
                       textAlign: TextAlign.end,
-                      style: const TextStyle(
-                        fontSize: 22,
+                      style: TextStyle(
+                        fontSize: resultFontSize,
                         fontWeight: FontWeight.bold,
                       ),
                     ),

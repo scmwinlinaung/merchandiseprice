@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-//import 'package:google_mobile_ads/google_mobile_ads.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart'; // <-- Added
 import 'package:myanmarmarketprice/common/extensions/context_extension.dart';
 import 'package:myanmarmarketprice/common/widgets/empty_image.dart';
 import 'package:myanmarmarketprice/constants/category_constant.dart';
@@ -20,65 +20,35 @@ class VegetableListPage extends StatefulWidget {
 }
 
 class _VegetableListPageState extends State<VegetableListPage> {
-  //InterstitialAd? interstitialAd;
-
-  bool isAdLoaded = false;
+  BannerAd? _bannerAd;
 
   @override
   void initState() {
-    //loadInterstitialAd();
+    _loadBannerAd();
     super.initState();
   }
 
-  //void loadInterstitialAd() {
-  //  InterstitialAd.load(
-  //      adUnitId: AdHelper.interstitialAdUnitId,
-  //      request: const AdRequest(),
-  //      adLoadCallback: InterstitialAdLoadCallback(
-  //        // Called when an ad is successfully received.
-  //        onAdLoaded: (ad) {
-  //          // Keep a reference to the ad so you can show it later.
-
-  //          setState(() {
-  //            interstitialAd = ad;
-  //            isAdLoaded = true;
-  //          });
-  //          ad.fullScreenContentCallback = FullScreenContentCallback(
-  //            onAdDismissedFullScreenContent: (InterstitialAd ad) {
-  //              ad.dispose();
-  //              loadInterstitialAd(); // Load a new ad for the next time
-  //            },
-  //            onAdFailedToShowFullScreenContent:
-  //                (InterstitialAd ad, AdError error) {
-  //              print('Failed to show interstitial ad: $error');
-  //              ad.dispose();
-  //            },
-  //          );
-  //        },
-  //        // Called when an ad request failed.
-  //        onAdFailedToLoad: (LoadAdError error) {
-  //          print('InterstitialAd failed to load: $error');
-  //        },
-  //      ));
-  //}
+  void _loadBannerAd() {
+    _bannerAd = BannerAd(
+      adUnitId: AdHelper.banner1Id,
+      size: AdSize.banner,
+      request: const AdRequest(),
+      listener: BannerAdListener(
+        onAdLoaded: (_) {
+          setState(() {});
+        },
+        onAdFailedToLoad: (ad, error) {
+          ad.dispose();
+        },
+      ),
+    )..load();
+  }
 
   @override
   void dispose() {
-    //interstitialAd?.dispose();
+    _bannerAd?.dispose();
     super.dispose();
   }
-
-  //void showInterstitialAd() async {
-  //  if (!interstitialAd.isBlank! && isAdLoaded) {
-  //    interstitialAd?.show();
-  //    setState(() {
-  //      interstitialAd = null;
-  //      isAdLoaded = false;
-  //    });
-  //  } else {
-  //    print('Interstitial ad is not yet loaded');
-  //  }
-  //}
 
   @override
   Widget build(BuildContext context) {
@@ -87,22 +57,30 @@ class _VegetableListPageState extends State<VegetableListPage> {
 
     final VegetableController goldController = Get.put(VegetableController());
     return Scaffold(
-        appBar: AppBar(),
-        body: GetBuilder<VegetableController>(
-            init: goldController,
-            initState: (state) async {
-              WidgetsBinding.instance.addPostFrameCallback((_) async {
-                state.controller?.selectRow(-1);
-                await state.controller?.retrieveVegetable(marketId);
-              });
-            },
-            builder: (controller) {
-              return Obx(() {
-                var i = 0;
-                if (controller.vegetableList.isNotEmpty) {
-                  return ScrollableTableView(
+      appBar: AppBar(),
+      body: Column(
+        children: [
+          if (_bannerAd != null)
+            SizedBox(
+              width: _bannerAd!.size.width.toDouble(),
+              height: _bannerAd!.size.height.toDouble(),
+              child: AdWidget(ad: _bannerAd!),
+            ),
+          Expanded(
+            child: GetBuilder<VegetableController>(
+              init: goldController,
+              initState: (state) async {
+                WidgetsBinding.instance.addPostFrameCallback((_) async {
+                  state.controller?.selectRow(-1);
+                  await state.controller?.retrieveVegetable(marketId);
+                });
+              },
+              builder: (controller) {
+                return Obx(() {
+                  var i = 0;
+                  if (controller.vegetableList.isNotEmpty) {
+                    return ScrollableTableView(
                       headerBackgroundColor: Colors.grey.withOpacity(0.7),
-                      // paginationController: paginationController,
                       headers: CategoryConstant.goldHeader.map((label) {
                         var widget = TableViewHeader(
                           width: context.screenWidth *
@@ -116,101 +94,105 @@ class _VegetableListPageState extends State<VegetableListPage> {
                       }).toList(),
                       headerHeight: context.screenHeight * 0.06,
                       rows: [
-                        if (goldController.vegetableList.isNotEmpty)
-                          for (var j = 0;
-                              j < goldController.vegetableList.length;
-                              j++) ...[
-                            TableViewRow(
-                                onTap: () {
-                                  controller.selectRow(j);
-                                  Navigator.pushNamed(context,
-                                      MerchandisePriceRoute.goldHistory,
-                                      arguments: {
-                                        "itemId":
-                                            goldController.vegetableList[j].id,
-                                        "locationId": goldController
-                                            .vegetableList[j].locationId
-                                      });
+                        for (var j = 0; j < goldController.vegetableList.length; j++)
+                          TableViewRow(
+                            onTap: () {
+                              controller.selectRow(j);
+                              Navigator.pushNamed(
+                                context,
+                                MerchandisePriceRoute.goldHistory,
+                                arguments: {
+                                  "itemId": goldController.vegetableList[j].id,
+                                  "locationId":
+                                      goldController.vegetableList[j].locationId
                                 },
-                                backgroundColor:
-                                    j == controller.selectedRowIndex.value
-                                        ? ColorConstant.primary.withOpacity(0.2)
-                                        : Colors.transparent,
-                                height: context.screenHeight / 16,
-                                cells: [
-                                  TableViewCell(
-                                    child: Text(
-                                        goldController.vegetableList[j].name,
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .bodyMedium),
-                                  ),
-                                  TableViewCell(
-                                    child: Text(
-                                        goldController.vegetableList[j].unit,
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .bodyMedium),
-                                  ),
-                                  TableViewCell(
-                                    child: Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.center,
-                                      children: [
-                                        Text(
-                                            goldController
-                                                .vegetableList[j].buyPrice
-                                                .toString(),
-                                            style: Theme.of(context)
-                                                .textTheme
-                                                .bodyMedium),
-                                        goldController
-                                                    .vegetableList[j].status ==
-                                                Status.UP
-                                            ? const Icon(
-                                                Icons.arrow_upward,
-                                                color: ColorConstant.primary,
-                                                size: 25,
-                                              )
-                                            : const Icon(Icons.arrow_downward,
-                                                color: ColorConstant.danger,
-                                                size: 25)
-                                      ],
+                              );
+                            },
+                            backgroundColor: j ==
+                                    controller.selectedRowIndex.value
+                                ? ColorConstant.primary.withOpacity(0.2)
+                                : Colors.transparent,
+                            height: context.screenHeight / 16,
+                            cells: [
+                              TableViewCell(
+                                child: Text(
+                                  goldController.vegetableList[j].name,
+                                  style:
+                                      Theme.of(context).textTheme.bodyMedium,
+                                ),
+                              ),
+                              TableViewCell(
+                                child: Text(
+                                  goldController.vegetableList[j].unit,
+                                  style:
+                                      Theme.of(context).textTheme.bodyMedium,
+                                ),
+                              ),
+                              TableViewCell(
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Text(
+                                      goldController.vegetableList[j].buyPrice
+                                          .toString(),
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .bodyMedium,
                                     ),
-                                  ),
-                                  TableViewCell(
-                                    child: Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.center,
-                                      children: [
-                                        Text(
-                                            goldController
-                                                .vegetableList[j].sellPrice
-                                                .toString(),
-                                            style: Theme.of(context)
-                                                .textTheme
-                                                .bodyMedium),
-                                        goldController
-                                                    .vegetableList[j].status ==
-                                                Status.UP
-                                            ? const Icon(
-                                                Icons.arrow_upward,
-                                                color: ColorConstant.primary,
-                                                size: 25,
-                                              )
-                                            : const Icon(Icons.arrow_downward,
-                                                color: ColorConstant.danger,
-                                                size: 25)
-                                      ],
+                                    goldController.vegetableList[j].status ==
+                                            Status.UP
+                                        ? const Icon(
+                                            Icons.arrow_upward,
+                                            color: ColorConstant.primary,
+                                            size: 25,
+                                          )
+                                        : const Icon(
+                                            Icons.arrow_downward,
+                                            color: ColorConstant.danger,
+                                            size: 25,
+                                          )
+                                  ],
+                                ),
+                              ),
+                              TableViewCell(
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Text(
+                                      goldController.vegetableList[j].sellPrice
+                                          .toString(),
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .bodyMedium,
                                     ),
-                                  )
-                                ]),
-                          ],
-                      ]);
-                } else {
-                  return const EmptyImage();
-                }
-              });
-            }));
+                                    goldController.vegetableList[j].status ==
+                                            Status.UP
+                                        ? const Icon(
+                                            Icons.arrow_upward,
+                                            color: ColorConstant.primary,
+                                            size: 25,
+                                          )
+                                        : const Icon(
+                                            Icons.arrow_downward,
+                                            color: ColorConstant.danger,
+                                            size: 25,
+                                          )
+                                  ],
+                                ),
+                              )
+                            ],
+                          ),
+                      ],
+                    );
+                  } else {
+                    return const EmptyImage();
+                  }
+                });
+              },
+            ),
+          ),
+        ],
+      ),
+    );
   }
 }

@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
 //import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:hive/hive.dart';
 import 'package:myanmarmarketprice/common/routes/route_names.dart';
@@ -20,8 +21,8 @@ void main() async {
   //unawaited(MobileAds.instance.initialize());
   // String baseHttpUrl = dotenv.env['BASEHTTPURL']!;
   AppConfig.create(
-      appName: "MyanMarket",
-      apiHttp: "http://192.168.1.8:7000/api/v1",
+      appName: AppConstant.appName,
+      apiHttp: "http://${AppConstant.host}:${AppConstant.port}/api/v1",
       apiWebsocket: "",
       flavor: Flavor.dev,
       session: 6000);

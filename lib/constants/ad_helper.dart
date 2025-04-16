@@ -3,9 +3,29 @@ import 'dart:io';
 class AdHelper {
   static String get banner1Id {
     if (Platform.isAndroid) {
-      return 'ca-app-pub-3550184481313879/1189580392';
+      return 'ca-app-pub-5381552973021157/5146203247';
     } else if (Platform.isIOS) {
-      return 'ca-app-pub-3550184481313879/1189580392';
+      return 'ca-app-pub-5381552973021157/5146203247';
+    } else {
+      throw UnsupportedError('Unsupported platform');
+    }
+  }
+
+    static String get banner2Id {
+    if (Platform.isAndroid) {
+      return 'ca-app-pub-5381552973021157/2492716217';
+    } else if (Platform.isIOS) {
+      return 'ca-app-pub-5381552973021157/2492716217';
+    } else {
+      throw UnsupportedError('Unsupported platform');
+    }
+  }
+
+    static String get banner3Id {
+    if (Platform.isAndroid) {
+      return 'ca-app-pub-5381552973021157/1179634549';
+    } else if (Platform.isIOS) {
+      return 'ca-app-pub-5381552973021157/1179634549';
     } else {
       throw UnsupportedError('Unsupported platform');
     }
