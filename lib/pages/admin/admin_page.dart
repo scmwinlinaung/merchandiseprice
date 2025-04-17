@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:myanmarmarketprice/constants/color_constant.dart';
 import 'package:myanmarmarketprice/models/admin_card_data.dart';
 import 'package:myanmarmarketprice/pages/admin/widgets/admin_card.dart';
 
@@ -11,8 +10,6 @@ class AdminPage extends StatelessWidget {
     final width = MediaQuery.of(context).size.width;
     final textScaler = MediaQuery.textScalerOf(context);
     final double cardFontSize = textScaler.scale(width * 0.045);
-    final double titleFontSize = textScaler.scale(width * 0.05);
-
     final List<AdminCardData> cards = [
       AdminCardData(title: "Market", icon: Icons.store),
       AdminCardData(title: "Location", icon: Icons.location_on),
@@ -21,13 +18,7 @@ class AdminPage extends StatelessWidget {
     ];
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          'Admin ',
-          style: TextStyle(fontSize: titleFontSize, color: ColorConstant.light),
-        ),
-        centerTitle: true,
-      ),
+    
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: GridView.builder(

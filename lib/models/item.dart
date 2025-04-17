@@ -1,7 +1,7 @@
 import 'package:myanmarmarketprice/common/utils/date_formation.dart';
 import 'package:myanmarmarketprice/models/base_model.dart';
 
-enum Status { UP, DOWN }
+enum Status { UP, DOWN, UNCHANGE }
 
 class Item extends BaseModel {
   final String name;

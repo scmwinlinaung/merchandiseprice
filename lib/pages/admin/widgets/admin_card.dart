@@ -1,5 +1,6 @@
 
 import 'package:flutter/material.dart';
+import 'package:myanmarmarketprice/common/routes/route_names.dart';
 
 class AdminCard extends StatelessWidget {
   final String title;
@@ -21,7 +22,18 @@ class AdminCard extends StatelessWidget {
       child: InkWell(
         borderRadius: BorderRadius.circular(16),
         onTap: () {
-          // TODO: Handle tap for navigation or functionality
+           switch (title) {
+             case "Market":
+               break;
+             case "Location":
+               break;
+             case "Item":
+               break;
+              case "Item Price":
+               Navigator.pushNamed(context, MerchandisePriceRoute.createItemPrice);
+               break;
+             default:
+           }
         },
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16.0),

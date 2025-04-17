@@ -13,4 +13,6 @@ class MerchandisePriceRoute {
       '$dashboard/petrolAndDiseal-listing';
   static const String petrolAndDisealHistory =
       '$dashboard/petrolAndDiseal-listing/petrolAndDiseal-history';
+  static const String createItemPrice = 
+      '$dashboard/createItemPrice';
 }
