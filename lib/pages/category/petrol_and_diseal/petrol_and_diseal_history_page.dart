@@ -13,6 +13,8 @@ import 'package:myanmarmarketprice/constants/color_constant.dart';
 import '../../../constants/ad_helper.dart';
 import '../../../controllers/petrol_and_diseal_controller.dart';
 
+// ... (imports remain unchanged)
+
 class PetrolAndDisealHistoryPage extends StatefulWidget {
   const PetrolAndDisealHistoryPage({super.key});
 
@@ -86,6 +88,7 @@ class _PetrolAndDisealHistoryPageState
 
   @override
   Widget build(BuildContext context) {
+    final textScaler = MediaQuery.textScalerOf(context);
     final Map arguments =
         ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>;
     final PetrolAndDisealController petrolAndDisealController =
@@ -154,7 +157,16 @@ class _PetrolAndDisealHistoryPageState
                                                 .name,
                                             style: Theme.of(context)
                                                 .textTheme
-                                                .titleLarge,
+                                                .titleLarge
+                                                ?.copyWith(
+                                                  fontSize: textScaler.scale(
+                                                    Theme.of(context)
+                                                            .textTheme
+                                                            .titleLarge
+                                                            ?.fontSize ??
+                                                        20,
+                                                  ),
+                                                ),
                                           ),
                                         ),
                                         const SizedBox(width: 10),
@@ -167,7 +179,16 @@ class _PetrolAndDisealHistoryPageState
                                           ),
                                           style: Theme.of(context)
                                               .textTheme
-                                              .titleMedium,
+                                              .titleMedium
+                                              ?.copyWith(
+                                                fontSize: textScaler.scale(
+                                                  Theme.of(context)
+                                                          .textTheme
+                                                          .titleMedium
+                                                          ?.fontSize ??
+                                                      16,
+                                                ),
+                                              ),
                                         ),
                                       ],
                                     ),
@@ -204,3 +225,4 @@ class _PetrolAndDisealHistoryPageState
     );
   }
 }
+

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:google_mobile_ads/google_mobile_ads.dart'; // <-- Added
+import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:myanmarmarketprice/common/extensions/context_extension.dart';
 import 'package:myanmarmarketprice/common/widgets/empty_image.dart';
 import 'package:myanmarmarketprice/constants/category_constant.dart';
@@ -29,7 +29,7 @@ class _PetrolAndDisealListPageState extends State<PetrolAndDisealListPage> {
 
   void _loadBannerAd() {
     _bannerAd = BannerAd(
-      adUnitId: AdHelper.banner1Id, // Make sure this ID is correct
+      adUnitId: AdHelper.banner1Id,
       size: AdSize.banner,
       request: const AdRequest(),
       listener: BannerAdListener(
@@ -51,6 +51,7 @@ class _PetrolAndDisealListPageState extends State<PetrolAndDisealListPage> {
 
   @override
   Widget build(BuildContext context) {
+    final textScaler = MediaQuery.textScalerOf(context);
     final String marketId = ModalRoute.of(context)!.settings.arguments as String;
 
     final PetrolAndDisealController petrolAndDisealController =
@@ -85,7 +86,10 @@ class _PetrolAndDisealListPageState extends State<PetrolAndDisealListPage> {
                         var widget = TableViewHeader(
                           width: context.screenWidth *
                               CategoryConstant.petrolAndDisealHeaderWidth[i],
-                          textStyle: const TextStyle(color: Colors.white, fontSize: 18),
+                          textStyle: TextStyle(
+                            color: Colors.white,
+                            fontSize: textScaler.scale(18),
+                          ),
                           label: label,
                         );
                         i++;
@@ -114,13 +118,19 @@ class _PetrolAndDisealListPageState extends State<PetrolAndDisealListPage> {
                               TableViewCell(
                                 child: Text(
                                   controller.petrolAndDisealList[j].name,
-                                  style: Theme.of(context).textTheme.bodyMedium,
+                                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                                        fontSize: textScaler.scale(
+                                            Theme.of(context).textTheme.bodyMedium?.fontSize ?? 14),
+                                      ),
                                 ),
                               ),
                               TableViewCell(
                                 child: Text(
                                   controller.petrolAndDisealList[j].unit,
-                                  style: Theme.of(context).textTheme.bodyMedium,
+                                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                                        fontSize: textScaler.scale(
+                                            Theme.of(context).textTheme.bodyMedium?.fontSize ?? 14),
+                                      ),
                                 ),
                               ),
                               TableViewCell(
@@ -129,7 +139,10 @@ class _PetrolAndDisealListPageState extends State<PetrolAndDisealListPage> {
                                   children: [
                                     Text(
                                       controller.petrolAndDisealList[j].buyPrice.toString(),
-                                      style: Theme.of(context).textTheme.bodyMedium,
+                                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                                            fontSize: textScaler.scale(
+                                                Theme.of(context).textTheme.bodyMedium?.fontSize ?? 14),
+                                          ),
                                     ),
                                     controller.petrolAndDisealList[j].status == Status.UP
                                         ? const Icon(Icons.arrow_upward,
@@ -145,7 +158,10 @@ class _PetrolAndDisealListPageState extends State<PetrolAndDisealListPage> {
                                   children: [
                                     Text(
                                       controller.petrolAndDisealList[j].sellPrice.toString(),
-                                      style: Theme.of(context).textTheme.bodyMedium,
+                                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                                            fontSize: textScaler.scale(
+                                                Theme.of(context).textTheme.bodyMedium?.fontSize ?? 14),
+                                          ),
                                     ),
                                     controller.petrolAndDisealList[j].status == Status.UP
                                         ? const Icon(Icons.arrow_upward,

@@ -12,6 +12,7 @@ import 'package:myanmarmarketprice/constants/color_constant.dart';
 
 import '../../../controllers/vegetable_controller.dart';
 import '../../../constants/ad_helper.dart'; // <-- Added for ad unit ID
+// ... (imports remain unchanged)
 
 class VegetableHistoryPage extends StatefulWidget {
   const VegetableHistoryPage({super.key});
@@ -29,13 +30,13 @@ class _VegetableHistoryPageState extends State<VegetableHistoryPage> {
   @override
   void initState() {
     scrollController.addListener(onScroll);
-    _loadBannerAd(); // <-- Load banner ad
+    _loadBannerAd();
     super.initState();
   }
 
   void _loadBannerAd() {
     _bannerAd = BannerAd(
-      adUnitId: AdHelper.banner2Id, // <-- Your ad unit ID
+      adUnitId: AdHelper.banner2Id,
       size: AdSize.banner,
       request: const AdRequest(),
       listener: BannerAdListener(
@@ -74,12 +75,13 @@ class _VegetableHistoryPageState extends State<VegetableHistoryPage> {
   void dispose() {
     scrollController.dispose();
     debounce?.cancel();
-    _bannerAd?.dispose(); // <-- Dispose ad
+    _bannerAd?.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
+    final textScaler = MediaQuery.textScalerOf(context);
     final Map arguments =
         ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>;
     final VegetableController vegetableController =
@@ -133,8 +135,8 @@ class _VegetableHistoryPageState extends State<VegetableHistoryPage> {
                                 mainAxisAlignment: MainAxisAlignment.start,
                                 children: [
                                   Chip(
-                                    color:
-                                        const MaterialStatePropertyAll(Colors.white70),
+                                    color: const MaterialStatePropertyAll(
+                                        Colors.white70),
                                     label: Row(
                                       children: [
                                         CircleAvatar(
@@ -146,7 +148,16 @@ class _VegetableHistoryPageState extends State<VegetableHistoryPage> {
                                                 .vegetablePriceHistoryList[j].name,
                                             style: Theme.of(context)
                                                 .textTheme
-                                                .titleLarge,
+                                                .titleLarge
+                                                ?.copyWith(
+                                                  fontSize: textScaler.scale(
+                                                    Theme.of(context)
+                                                            .textTheme
+                                                            .titleLarge
+                                                            ?.fontSize ??
+                                                        20,
+                                                  ),
+                                                ),
                                           ),
                                         ),
                                         const SizedBox(width: 10),
@@ -158,7 +169,16 @@ class _VegetableHistoryPageState extends State<VegetableHistoryPage> {
                                           ),
                                           style: Theme.of(context)
                                               .textTheme
-                                              .titleMedium,
+                                              .titleMedium
+                                              ?.copyWith(
+                                                fontSize: textScaler.scale(
+                                                  Theme.of(context)
+                                                          .textTheme
+                                                          .titleMedium
+                                                          ?.fontSize ??
+                                                      18,
+                                                ),
+                                              ),
                                         ),
                                       ],
                                     ),
@@ -179,9 +199,10 @@ class _VegetableHistoryPageState extends State<VegetableHistoryPage> {
                       ),
                       if (controller.isLoading.value)
                         Positioned(
-                            left: context.screenWidth * 0.42,
-                            bottom: 0,
-                            child: const CustomLoading())
+                          left: context.screenWidth * 0.42,
+                          bottom: 0,
+                          child: const CustomLoading(),
+                        )
                     ],
                   ),
                 );

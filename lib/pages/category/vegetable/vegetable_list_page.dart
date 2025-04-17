@@ -12,6 +12,8 @@ import '../../../common/routes/route_names.dart';
 import '../../../constants/ad_helper.dart';
 import '../../../controllers/vegetable_controller.dart';
 
+// ... (imports remain unchanged)
+
 class VegetableListPage extends StatefulWidget {
   const VegetableListPage({super.key});
 
@@ -52,6 +54,7 @@ class _VegetableListPageState extends State<VegetableListPage> {
 
   @override
   Widget build(BuildContext context) {
+    final textScaler = MediaQuery.textScalerOf(context);
     final String marketId =
         ModalRoute.of(context)!.settings.arguments as String;
 
@@ -85,8 +88,10 @@ class _VegetableListPageState extends State<VegetableListPage> {
                         var widget = TableViewHeader(
                           width: context.screenWidth *
                               CategoryConstant.goldHeaderWidth[i],
-                          textStyle: const TextStyle(
-                              color: Colors.white, fontSize: 18),
+                          textStyle: TextStyle(
+                            color: Colors.white,
+                            fontSize: textScaler.scale(18),
+                          ),
                           label: label,
                         );
                         i++;
@@ -117,15 +122,35 @@ class _VegetableListPageState extends State<VegetableListPage> {
                               TableViewCell(
                                 child: Text(
                                   goldController.vegetableList[j].name,
-                                  style:
-                                      Theme.of(context).textTheme.bodyMedium,
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .bodyMedium
+                                      ?.copyWith(
+                                        fontSize: textScaler.scale(
+                                          Theme.of(context)
+                                                  .textTheme
+                                                  .bodyMedium
+                                                  ?.fontSize ??
+                                              14,
+                                        ),
+                                      ),
                                 ),
                               ),
                               TableViewCell(
                                 child: Text(
                                   goldController.vegetableList[j].unit,
-                                  style:
-                                      Theme.of(context).textTheme.bodyMedium,
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .bodyMedium
+                                      ?.copyWith(
+                                        fontSize: textScaler.scale(
+                                          Theme.of(context)
+                                                  .textTheme
+                                                  .bodyMedium
+                                                  ?.fontSize ??
+                                              14,
+                                        ),
+                                      ),
                                 ),
                               ),
                               TableViewCell(
@@ -137,7 +162,16 @@ class _VegetableListPageState extends State<VegetableListPage> {
                                           .toString(),
                                       style: Theme.of(context)
                                           .textTheme
-                                          .bodyMedium,
+                                          .bodyMedium
+                                          ?.copyWith(
+                                            fontSize: textScaler.scale(
+                                              Theme.of(context)
+                                                      .textTheme
+                                                      .bodyMedium
+                                                      ?.fontSize ??
+                                                  14,
+                                            ),
+                                          ),
                                     ),
                                     goldController.vegetableList[j].status ==
                                             Status.UP
@@ -163,7 +197,16 @@ class _VegetableListPageState extends State<VegetableListPage> {
                                           .toString(),
                                       style: Theme.of(context)
                                           .textTheme
-                                          .bodyMedium,
+                                          .bodyMedium
+                                          ?.copyWith(
+                                            fontSize: textScaler.scale(
+                                              Theme.of(context)
+                                                      .textTheme
+                                                      .bodyMedium
+                                                      ?.fontSize ??
+                                                  14,
+                                            ),
+                                          ),
                                     ),
                                     goldController.vegetableList[j].status ==
                                             Status.UP

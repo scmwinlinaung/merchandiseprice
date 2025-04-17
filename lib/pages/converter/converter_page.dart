@@ -72,14 +72,16 @@ class _ConverterPageState extends State<ConverterPage> {
 
   @override
   Widget build(BuildContext context) {
-    final width = MediaQuery.of(context).size.width;
-    final height = MediaQuery.of(context).size.height;
-    final spacing = SizedBox(height: width * 0.05);
-    final double dropdownFontSize = width * 0.045;
-    final double inputFontSize = width * 0.045;
-    final double resultFontSize = width * 0.055;
-    final double errorFontSize = width * 0.04;
+final width = MediaQuery.of(context).size.width;
+  final height = MediaQuery.of(context).size.height;
+  final spacing = SizedBox(height: width * 0.05);
+  final textScaler = MediaQuery.textScalerOf(context);
 
+  final double dropdownFontSize = textScaler.scale(width * 0.045);
+  final double inputFontSize = textScaler.scale(width * 0.045);
+  final double resultFontSize = textScaler.scale(width * 0.055);
+  final double errorFontSize = textScaler.scale(width * 0.04);
+  
     return Scaffold(
       body: Obx(() {
         if (controller.items.isEmpty ||
@@ -95,7 +97,10 @@ class _ConverterPageState extends State<ConverterPage> {
               SizedBox(
                 width: _topBanner.size.width.toDouble(),
                 height: _topBanner.size.height.toDouble(),
-                child: AdWidget(ad: _topBanner),
+                child: AdWidget(ad: _topBanner)
+                    .animate()
+                    .fadeIn(duration: 600.ms)
+                    .slideY(begin: -0.3),
               ),
 
             Expanded(
@@ -167,7 +172,10 @@ class _ConverterPageState extends State<ConverterPage> {
               SizedBox(
                 width: _bottomBanner.size.width.toDouble(),
                 height: _bottomBanner.size.height.toDouble(),
-                child: AdWidget(ad: _bottomBanner),
+                child: AdWidget(ad: _bottomBanner)
+                    .animate()
+                    .fadeIn(duration: 600.ms)
+                    .slideY(begin: 0.3),
               ),
           ],
         );
@@ -218,7 +226,7 @@ class _ConverterPageState extends State<ConverterPage> {
                       controller: controller,
                       keyboardType: TextInputType.numberWithOptions(decimal: true),
                       inputFormatters: [
-                        FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d*$')),
+                        FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d*\$')),
                       ],
                       decoration: InputDecoration(
                         labelText: "Enter amount",
@@ -275,4 +283,4 @@ class _ConverterPageState extends State<ConverterPage> {
 
     return result.toStringAsFixed(2);
   }
-}
+} 

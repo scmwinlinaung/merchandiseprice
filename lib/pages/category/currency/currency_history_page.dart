@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:google_mobile_ads/google_mobile_ads.dart'; // ✅ Add this line
+import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:myanmarmarketprice/common/extensions/context_extension.dart';
 import 'package:myanmarmarketprice/common/utils/date_formation.dart';
 import 'package:myanmarmarketprice/common/widgets/custom_data_table.dart';
@@ -24,16 +24,14 @@ class _CurrencyHistoryPageState extends State<CurrencyHistoryPage> {
   final scrollController = ScrollController();
   Timer? debounce;
 
-  // ✅ BannerAd instance
   late final BannerAd topBanner;
 
   @override
   void initState() {
     scrollController.addListener(onScroll);
 
-    // ✅ Initialize banner ad
     topBanner = BannerAd(
-      adUnitId: AdHelper.banner2Id, // test ad unit ID
+      adUnitId: AdHelper.banner2Id,
       size: AdSize.banner,
       request: const AdRequest(),
       listener: const BannerAdListener(),
@@ -70,7 +68,7 @@ class _CurrencyHistoryPageState extends State<CurrencyHistoryPage> {
   void dispose() {
     scrollController.dispose();
     debounce?.cancel();
-    topBanner.dispose(); // ✅ Dispose the banner
+    topBanner.dispose();
     super.dispose();
   }
 
@@ -108,14 +106,11 @@ class _CurrencyHistoryPageState extends State<CurrencyHistoryPage> {
               children: [
                 Column(
                   children: [
-                    // ✅ Top Ad
                     SizedBox(
                       width: topBanner.size.width.toDouble(),
                       height: topBanner.size.height.toDouble(),
                       child: AdWidget(ad: topBanner),
                     ),
-
-                    // ✅ The rest of your UI
                     Expanded(
                       child: ListView.builder(
                         controller: scrollController,
@@ -144,7 +139,12 @@ class _CurrencyHistoryPageState extends State<CurrencyHistoryPage> {
                                                 .name,
                                             style: Theme.of(context)
                                                 .textTheme
-                                                .titleLarge,
+                                                .titleLarge
+                                                ?.copyWith(
+                                                  fontSize: MediaQuery.textScalerOf(context).scale(
+                                                    Theme.of(context).textTheme.titleLarge?.fontSize ?? 20,
+                                                  ),
+                                                ),
                                           ),
                                         ),
                                         const SizedBox(width: 10),
@@ -157,7 +157,12 @@ class _CurrencyHistoryPageState extends State<CurrencyHistoryPage> {
                                           ),
                                           style: Theme.of(context)
                                               .textTheme
-                                              .titleMedium,
+                                              .titleMedium
+                                              ?.copyWith(
+                                                fontSize: MediaQuery.textScalerOf(context).scale(
+                                                  Theme.of(context).textTheme.titleMedium?.fontSize ?? 18,
+                                                ),
+                                              ),
                                         ),
                                       ],
                                     ),

@@ -2,14 +2,14 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:google_mobile_ads/google_mobile_ads.dart'; // ✅ Add this
+import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:myanmarmarketprice/common/extensions/context_extension.dart';
 import 'package:myanmarmarketprice/common/utils/date_formation.dart';
 import 'package:myanmarmarketprice/common/widgets/custom_data_table.dart';
 import 'package:myanmarmarketprice/common/widgets/custom_loading.dart';
 import 'package:myanmarmarketprice/constants/category_constant.dart';
 import 'package:myanmarmarketprice/constants/color_constant.dart';
-import 'package:myanmarmarketprice/constants/ad_helper.dart'; // ✅ Add this if not already
+import 'package:myanmarmarketprice/constants/ad_helper.dart';
 
 import '../../../controllers/gold_controller.dart';
 
@@ -31,9 +31,8 @@ class _GoldHistoryPageState extends State<GoldHistoryPage> {
     super.initState();
     scrollController.addListener(onScroll);
 
-    // ✅ Load banner ad
     _topBanner = BannerAd(
-      adUnitId: AdHelper.banner1Id, // Replace with your actual ad unit ID
+      adUnitId: AdHelper.banner1Id,
       size: AdSize.banner,
       request: const AdRequest(),
       listener: const BannerAdListener(),
@@ -66,12 +65,13 @@ class _GoldHistoryPageState extends State<GoldHistoryPage> {
   void dispose() {
     scrollController.dispose();
     debounce?.cancel();
-    _topBanner.dispose(); // ✅ Dispose banner ad
+    _topBanner.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
+    final textScaler = MediaQuery.textScalerOf(context);
     final Map arguments =
         ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>;
     final GoldController goldController = Get.put(GoldController());
@@ -101,15 +101,12 @@ class _GoldHistoryPageState extends State<GoldHistoryPage> {
         builder: (controller) {
           return Obx(() => Column(
                 children: [
-                  // ✅ Top banner ad
                   Container(
                     width: _topBanner.size.width.toDouble(),
                     height: _topBanner.size.height.toDouble(),
                     alignment: Alignment.center,
                     child: AdWidget(ad: _topBanner),
                   ),
-
-                  // ✅ Main content
                   Expanded(
                     child: Stack(
                       children: [
@@ -131,30 +128,37 @@ class _GoldHistoryPageState extends State<GoldHistoryPage> {
                                         children: [
                                           CircleAvatar(
                                             minRadius: context.screenWidth * 0.08,
-                                            backgroundColor: ColorConstant.primary.withOpacity(0.5),
+                                            backgroundColor:
+                                                ColorConstant.primary.withOpacity(0.5),
                                             child: Text(
-                                              goldController
-                                                  .goldPriceHistoryList[j].name,
+                                              goldController.goldPriceHistoryList[j].name,
                                               style: Theme.of(context)
                                                   .textTheme
                                                   .titleLarge!
                                                   .copyWith(
-                                                    fontSize: context.textScaleFactor * 18,
+                                                    fontSize:
+                                                        textScaler.scale(18),
                                                   ),
                                             ),
                                           ),
-                                          SizedBox(width: context.screenWidth * 0.03),
+                                          SizedBox(
+                                              width:
+                                                  context.screenWidth * 0.03),
                                           Flexible(
                                             child: Text(
-                                              DateFormation().convertDateToYYYYMMDDString(
-                                                goldController.goldPriceHistoryList[j].date,
+                                              DateFormation()
+                                                  .convertDateToYYYYMMDDString(
+                                                goldController
+                                                    .goldPriceHistoryList[j]
+                                                    .date,
                                               ),
                                               overflow: TextOverflow.ellipsis,
                                               style: Theme.of(context)
                                                   .textTheme
                                                   .titleMedium!
                                                   .copyWith(
-                                                    fontSize: context.textScaleFactor * 16,
+                                                    fontSize:
+                                                        textScaler.scale(16),
                                                   ),
                                             ),
                                           ),
@@ -162,9 +166,11 @@ class _GoldHistoryPageState extends State<GoldHistoryPage> {
                                       ),
                                     ),
                                     CustomDataTable(
-                                      headers: CategoryConstant.goldHistoryHeader,
+                                      headers:
+                                          CategoryConstant.goldHistoryHeader,
                                       items: goldController
-                                          .goldPriceHistoryList[j].priceHistory,
+                                          .goldPriceHistoryList[j]
+                                          .priceHistory,
                                       unit: goldController
                                           .goldPriceHistoryList[j].unit,
                                     ),
