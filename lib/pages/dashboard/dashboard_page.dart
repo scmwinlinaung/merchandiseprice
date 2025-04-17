@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:internet_connection_checker_plus/internet_connection_checker_plus.dart';
 import 'package:myanmarmarketprice/common/extensions/context_extension.dart';
+import 'package:myanmarmarketprice/pages/admin/admin_page.dart';
 import 'package:myanmarmarketprice/pages/category/category_page.dart';
 //import 'package:myanmarmarketprice/pages/chart/chart_page.dart';
 import 'package:myanmarmarketprice/pages/converter/converter_page.dart';
@@ -23,7 +24,8 @@ class DashboardState extends State<Dashboard> {
   List<dynamic> children = [
     //const ChartPage(),
     const CategoryPage(),
-    const ConverterPage()
+    const ConverterPage(),
+    const AdminPage()
   ];
   int index = 0;
   late StreamSubscription<InternetStatus> listener;
@@ -92,11 +94,15 @@ class DashboardState extends State<Dashboard> {
         //    color: ColorConstant.primary),
         CustomBottomNavigationItem(
             icon: Icons.auto_awesome_mosaic_outlined,
-            label: 'Menu',
+            label: 'Category',
             color: ColorConstant.primary),
         CustomBottomNavigationItem(
             icon: Icons.swap_horiz_outlined,
-            label: 'Exchange',
+            label: 'Converter',
+            color: ColorConstant.primary),
+            CustomBottomNavigationItem(
+            icon: Icons.admin_panel_settings,
+            label: 'Admin',
             color: ColorConstant.primary)
       ];
     });
