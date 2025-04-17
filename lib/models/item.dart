@@ -1,7 +1,7 @@
 import 'package:myanmarmarketprice/common/utils/date_formation.dart';
 import 'package:myanmarmarketprice/models/base_model.dart';
 
-enum Status { UP, DOWN }
+enum Status { UP, DOWN, UNCHANGE }
 
 class Item extends BaseModel {
   final String name;
@@ -83,7 +83,7 @@ factory Item.MMK() {
             double.parse((json["buyPriceChanges"] ?? 0).toString()),
         sellPriceChanges:
             double.parse((json["sellPriceChanges"] ?? 0).toString()),
-        status: Status.values.byName(json["status"] ?? ""),
+        status: Status.values.byName(json["status"] ?? "UNCHANGE"),
         time: DateFormation().convertStringToYYYYMMDDHHMMSS(json["time"] ?? ""),
         createdDatetime: DateFormation()
             .convertStringToYYYYMMDDHHMMSS(json["createdDatetime"] ?? ""),

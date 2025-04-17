@@ -12,8 +12,6 @@ import '../../../common/routes/route_names.dart';
 import '../../../constants/ad_helper.dart';
 import '../../../controllers/vegetable_controller.dart';
 
-// ... (imports remain unchanged)
-
 class VegetableListPage extends StatefulWidget {
   const VegetableListPage({super.key});
 
@@ -180,11 +178,17 @@ class _VegetableListPageState extends State<VegetableListPage> {
                                             color: ColorConstant.primary,
                                             size: 25,
                                           )
-                                        : const Icon(
-                                            Icons.arrow_downward,
-                                            color: ColorConstant.danger,
-                                            size: 25,
-                                          )
+                                        : goldController.vegetableList[j].status == Status.DOWN
+                                            ? const Icon(
+                                                Icons.arrow_downward,
+                                                color: ColorConstant.danger,
+                                                size: 25,
+                                              )
+                                            : const Icon(
+                                                Icons.remove_circle,
+                                                color: Colors.grey,
+                                                size: 25,
+                                              )
                                   ],
                                 ),
                               ),
@@ -215,11 +219,17 @@ class _VegetableListPageState extends State<VegetableListPage> {
                                             color: ColorConstant.primary,
                                             size: 25,
                                           )
-                                        : const Icon(
-                                            Icons.arrow_downward,
-                                            color: ColorConstant.danger,
-                                            size: 25,
-                                          )
+                                        : goldController.vegetableList[j].status == Status.DOWN
+                                            ? const Icon(
+                                                Icons.arrow_downward,
+                                                color: ColorConstant.danger,
+                                                size: 25,
+                                              )
+                                            : const Icon(
+                                                Icons.remove_circle,
+                                                color: Colors.grey,
+                                                size: 25,
+                                              )
                                   ],
                                 ),
                               )

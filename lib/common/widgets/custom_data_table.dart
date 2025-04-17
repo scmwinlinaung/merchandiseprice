@@ -95,14 +95,24 @@ class CustomDataTable extends StatelessWidget {
                               .bodyMedium!
                               .copyWith(fontSize: context.textScaleFactor * 14),
                         ),
-                        items[j].status == Status.UP
-                            ? const Icon(
-                                Icons.arrow_upward,
-                                color: ColorConstant.primary,
-                                size: 25,
-                              )
-                            : const Icon(Icons.arrow_downward,
-                                color: ColorConstant.danger, size: 25)
+                        if (items[j].status == Status.UP)
+                          const Icon(
+                            Icons.arrow_upward,
+                            color: ColorConstant.primary,
+                            size: 25,
+                          )
+                        else if (items[j].status == Status.DOWN)
+                          const Icon(
+                            Icons.arrow_downward,
+                            color: ColorConstant.danger,
+                            size: 25,
+                          )
+                        else
+                          const Icon(
+                            Icons.remove_circle,
+                            color: Colors.grey,
+                            size: 25,
+                          )
                       ],
                     ),
                   ),
@@ -118,14 +128,24 @@ class CustomDataTable extends StatelessWidget {
                               .bodyMedium!
                               .copyWith(fontSize: context.textScaleFactor * 14),
                         ),
-                        items[j].status == Status.UP
-                            ? const Icon(
-                                Icons.arrow_upward,
-                                color: ColorConstant.primary,
-                                size: 25,
-                              )
-                            : const Icon(Icons.arrow_downward,
-                                color: ColorConstant.danger, size: 25)
+                        if (items[j].status == Status.UP)
+                          const Icon(
+                            Icons.arrow_upward,
+                            color: ColorConstant.primary,
+                            size: 25,
+                          )
+                        else if (items[j].status == Status.DOWN)
+                          const Icon(
+                            Icons.arrow_downward,
+                            color: ColorConstant.danger,
+                            size: 25,
+                          )
+                        else
+                          const Icon(
+                            Icons.remove_circle,
+                            color: Colors.grey,
+                            size: 25,
+                          )
                       ],
                     ),
                   ),

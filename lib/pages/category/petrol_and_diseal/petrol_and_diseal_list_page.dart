@@ -147,8 +147,11 @@ class _PetrolAndDisealListPageState extends State<PetrolAndDisealListPage> {
                                     controller.petrolAndDisealList[j].status == Status.UP
                                         ? const Icon(Icons.arrow_upward,
                                             color: ColorConstant.primary, size: 25)
-                                        : const Icon(Icons.arrow_downward,
-                                            color: ColorConstant.danger, size: 25),
+                                        : controller.petrolAndDisealList[j].status == Status.DOWN
+                                            ? const Icon(Icons.arrow_downward,
+                                                color: ColorConstant.danger, size: 25)
+                                            : const Icon(Icons.remove_circle,
+                                                color: Colors.grey, size: 25),
                                   ],
                                 ),
                               ),
@@ -166,8 +169,11 @@ class _PetrolAndDisealListPageState extends State<PetrolAndDisealListPage> {
                                     controller.petrolAndDisealList[j].status == Status.UP
                                         ? const Icon(Icons.arrow_upward,
                                             color: ColorConstant.primary, size: 25)
-                                        : const Icon(Icons.arrow_downward,
-                                            color: ColorConstant.danger, size: 25),
+                                        : controller.petrolAndDisealList[j].status == Status.DOWN
+                                            ? const Icon(Icons.arrow_downward,
+                                                color: ColorConstant.danger, size: 25)
+                                            : const Icon(Icons.remove_circle,
+                                                color: Colors.grey, size: 25),
                                   ],
                                 ),
                               ),

@@ -101,6 +101,21 @@ class _CurrencyListPageState extends State<CurrencyListPage> {
                           final currency = currencyController.currencyList[j];
                           final isSelected = j == controller.selectedRowIndex.value;
 
+                          Icon arrowIcon;
+                          Color arrowColor;
+
+                          if (currency.status == Status.UNCHANGE) {
+                            arrowIcon = const Icon(Icons.remove_circle, color: Colors.grey);
+                            arrowColor = Colors.grey;
+                          } else {
+                            arrowIcon = Icon(
+                              currency.status == Status.UP ? Icons.arrow_upward : Icons.arrow_downward,
+                              color: currency.status == Status.UP ? ColorConstant.primary : ColorConstant.danger,
+                              size: iconSize,
+                            );
+                            arrowColor = currency.status == Status.UP ? ColorConstant.primary : ColorConstant.danger;
+                          }
+
                           return TableViewRow(
                             onTap: () {
                               controller.selectRow(j);
@@ -150,15 +165,7 @@ class _CurrencyListPageState extends State<CurrencyListPage> {
                                         fontSize: MediaQuery.textScalerOf(context).scale(fontSize),
                                       ),
                                     ),
-                                    Icon(
-                                      currency.status == Status.UP
-                                          ? Icons.arrow_upward
-                                          : Icons.arrow_downward,
-                                      color: currency.status == Status.UP
-                                          ? ColorConstant.primary
-                                          : ColorConstant.danger,
-                                      size: iconSize,
-                                    ),
+                                    arrowIcon,
                                   ],
                                 )
                                     .animate()
@@ -175,15 +182,7 @@ class _CurrencyListPageState extends State<CurrencyListPage> {
                                         fontSize: MediaQuery.textScalerOf(context).scale(fontSize),
                                       ),
                                     ),
-                                    Icon(
-                                      currency.status == Status.UP
-                                          ? Icons.arrow_upward
-                                          : Icons.arrow_downward,
-                                      color: currency.status == Status.UP
-                                          ? ColorConstant.primary
-                                          : ColorConstant.danger,
-                                      size: iconSize,
-                                    ),
+                                    arrowIcon,
                                   ],
                                 )
                                     .animate()

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_animate/flutter_animate.dart';
 import 'package:get/get.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:myanmarmarketprice/common/extensions/context_extension.dart';
@@ -9,6 +8,7 @@ import 'package:myanmarmarketprice/constants/color_constant.dart';
 import 'package:myanmarmarketprice/constants/ad_helper.dart';
 import 'package:myanmarmarketprice/models/item.dart';
 import 'package:scrollable_table_view/scrollable_table_view.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 
 import '../../../common/routes/route_names.dart';
 import '../../../controllers/gold_controller.dart';
@@ -108,12 +108,23 @@ class _GoldListPageState extends State<GoldListPage> {
                             goldController.goldList.length,
                             (j) {
                               final item = goldController.goldList[j];
-                              final isUp = item.status == Status.UP;
-                              final statusIcon = Icon(
-                                isUp ? Icons.arrow_upward : Icons.arrow_downward,
-                                color: isUp ? ColorConstant.primary : ColorConstant.danger,
-                                size: iconSize,
-                              );
+                              final isSelected = j == controller.selectedRowIndex.value;
+
+                              Icon statusIcon;
+                              if (item.status == Status.UNCHANGE) {
+                                statusIcon = Icon(
+                                  Icons.remove_circle,
+                                  color: Colors.grey,
+                                  size: iconSize,
+                                );
+                              } else {
+                                final isUp = item.status == Status.UP;
+                                statusIcon = Icon(
+                                  isUp ? Icons.arrow_upward : Icons.arrow_downward,
+                                  color: isUp ? ColorConstant.primary : ColorConstant.danger,
+                                  size: iconSize,
+                                );
+                              }
 
                               return TableViewRow(
                                 onTap: () {
@@ -127,7 +138,7 @@ class _GoldListPageState extends State<GoldListPage> {
                                     },
                                   );
                                 },
-                                backgroundColor: j == controller.selectedRowIndex.value
+                                backgroundColor: isSelected
                                     ? ColorConstant.primary.withOpacity(0.2)
                                     : Colors.transparent,
                                 height: screenHeight / 16,
