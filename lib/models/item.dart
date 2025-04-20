@@ -83,7 +83,7 @@ factory Item.MMK() {
             double.parse((json["buyPriceChanges"] ?? 0).toString()),
         sellPriceChanges:
             double.parse((json["sellPriceChanges"] ?? 0).toString()),
-        status: Status.values.byName(json["status"] ?? ""),
+        status: Status.values.byName(json["status"] ?? "UNCHANGE"),
         time: DateFormation().convertStringToYYYYMMDDHHMMSS(json["time"] ?? ""),
         createdDatetime: DateFormation()
             .convertStringToYYYYMMDDHHMMSS(json["createdDatetime"] ?? ""),
