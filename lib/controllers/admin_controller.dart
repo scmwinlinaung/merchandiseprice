@@ -20,22 +20,10 @@ class AdminController extends GetxController {
 
   // Loading state
   final isLoading = false.obs;
-
-  @override
-  void onInit() {
-    super.onInit();
-    fetchAllDropdownData();
-  }
-
-  void fetchAllDropdownData() {
-    fetchItems();
-    fetchMarkets();
-    fetchLocations();
-  }
-
-  Future<void> fetchItems() async {
+  
+  Future<void> fetchItems(String marketId) async {
     isLoading.value = true;
-    final items = await _adminService.retrieveItems();
+    final items = await _adminService.retrieveItems(marketId);
     itemList.assignAll(items);
     if (items.isNotEmpty) selectedItem.value = items.first;
     isLoading.value = false;

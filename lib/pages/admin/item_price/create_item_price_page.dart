@@ -28,43 +28,41 @@ class _CreateItemPricePageState extends State<CreateItemPricePage> {
     super.initState();
     adminController.fetchMarkets();
     adminController.fetchLocations();
-    adminController.fetchItems();
+    // No fetchItems() here — we'll call it after a market is selected
   }
 
- void _submit() async {
-  if (_formKey.currentState?.validate() ?? false) {
-    final itemPrice = ItemPrice(
-      locationId: adminController.selectedLocation.value?.id ?? '',
-      itemId: adminController.selectedItem.value?.id ?? '',
-      buyPrice: double.parse(_buyPriceController.text),
-      sellPrice: double.parse(_sellPriceController.text),
-      buyPriceChanges: double.parse(_buyChangeController.text),
-      sellPriceChanges: double.parse(_sellChangeController.text),
-      status: _selectedStatus.value,
-      createdDatetime: DateTime.now(),
-      modifiedDatetime: DateTime.now(),
-      id: '',
-    );
-
-    await adminController.createItemPrice(itemPrice);
-
-    // ✅ Show snackbar while staying on the screen
-    if (mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: const Text('Item Price Created ✅'),
-          backgroundColor: Colors.green,
-          duration: const Duration(seconds: 2),
-        ),
+  void _submit() async {
+    if (_formKey.currentState?.validate() ?? false) {
+      final itemPrice = ItemPrice(
+        locationId: adminController.selectedLocation.value?.id ?? '',
+        itemId: adminController.selectedItem.value?.id ?? '',
+        buyPrice: double.parse(_buyPriceController.text),
+        sellPrice: double.parse(_sellPriceController.text),
+        buyPriceChanges: double.parse(_buyChangeController.text),
+        sellPriceChanges: double.parse(_sellChangeController.text),
+        status: _selectedStatus.value,
+        createdDatetime: DateTime.now(),
+        modifiedDatetime: DateTime.now(),
+        id: '',
       );
 
-      // ✅ Delay navigation to ensure snackbar appears
-      Future.delayed(const Duration(milliseconds: 1500), () {
-        if (mounted) Get.back();
-      });
+      await adminController.createItemPrice(itemPrice);
+
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+         const SnackBar(
+            content:  Text('Item Price Created ✅'),
+            backgroundColor: Colors.green,
+            duration:  Duration(seconds: 2),
+          ),
+        );
+
+        Future.delayed(const Duration(milliseconds: 1500), () {
+          if (mounted) Get.back();
+        });
+      }
     }
   }
-}
 
   @override
   Widget build(BuildContext context) {
@@ -90,7 +88,12 @@ class _CreateItemPricePageState extends State<CreateItemPricePage> {
                   label: 'Market',
                   value: adminController.selectedMarket.value,
                   items: adminController.marketList,
-                  onChanged: (val) => adminController.selectedMarket.value = val,
+                  onChanged: (val) {
+                    adminController.selectedMarket.value = val;
+                    if (val != null) {
+                      adminController.fetchItems(val.id);
+                    }
+                  },
                   getLabel: (m) => m.name,
                   fontSize: fontSize,
                 ),
@@ -104,14 +107,15 @@ class _CreateItemPricePageState extends State<CreateItemPricePage> {
                   fontSize: fontSize,
                 ),
                 const SizedBox(height: 12),
-                _buildDropdown(
-                  label: 'Item',
-                  value: adminController.selectedItem.value,
-                  items: adminController.itemList,
-                  onChanged: (val) => adminController.selectedItem.value = val,
-                  getLabel: (i) => i.name,
-                  fontSize: fontSize,
-                ),
+                if (adminController.itemList.isNotEmpty)
+                  _buildDropdown(
+                    label: 'Item',
+                    value: adminController.selectedItem.value,
+                    items: adminController.itemList,
+                    onChanged: (val) => adminController.selectedItem.value = val,
+                    getLabel: (i) => i.name,
+                    fontSize: fontSize,
+                  ),
                 const SizedBox(height: 12),
                 _buildTextField('Buy Price', _buyPriceController, fontSize),
                 _buildTextField('Sell Price', _sellPriceController, fontSize),
