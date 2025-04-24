@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 import 'package:myanmarmarketprice/models/item.dart';
+import 'package:myanmarmarketprice/models/location.dart';
 
 import '../models/summary_of_item.dart';
 import '../services/petrol_and_diseal_service.dart';
@@ -10,6 +11,7 @@ class PetrolAndDisealController extends GetxController {
   var itemId = "".obs;
   var locationId = "".obs;
   var petrolAndDisealList = <Item>[].obs;
+  var locationList = <Location>[].obs;
   var isLoading = false.obs;
   var petrolAndDisealPriceHistoryList = <SummaryOfItem>[].obs;
   var selectedRowIndex = (-1).obs;
@@ -38,10 +40,10 @@ class PetrolAndDisealController extends GetxController {
     isLoading.value = load;
   }
 
-  Future<void> retrievePetrolAndDiseal(String marketId) async {
+  Future<void> retrievePetrolAndDiseal(String marketId, String locationId) async {
     final petrolAndDisealService = PetrolAndDisealService();
     petrolAndDisealList.value =
-        await petrolAndDisealService.retrievePetrolAndDiseal(marketId);
+        await petrolAndDisealService.retrievePetrolAndDiseal(marketId, locationId);
     update();
   }
 
@@ -53,4 +55,10 @@ class PetrolAndDisealController extends GetxController {
     petrolAndDisealPriceHistoryList += summaryOfPriceHistory;
     update();
   }
+  Future<void> retrieveLocation()async {
+    final petrolAndDisealService = PetrolAndDisealService();
+    locationList.value = await petrolAndDisealService.retrieveLocation();
+    setLocationId( locationList.first.id);
+    update();
+}
 }

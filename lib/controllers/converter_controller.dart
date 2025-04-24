@@ -4,9 +4,9 @@ import 'package:myanmarmarketprice/services/converter_service.dart';
 class ConverterController extends GetxController {
   var items = <Item>[].obs;
 
-  Future<void> retrieveItems() async {
+  Future<void> retrieveItems(String marketId, String locationId) async {
     final converterService = ConverterService();
-    items.value = await converterService.retrieveItem("");
+    items.value = await converterService.retrieveItem(marketId, locationId);
     items.insert(0, Item.MMK());
     update();
   }

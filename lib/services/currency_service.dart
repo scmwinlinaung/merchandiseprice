@@ -4,10 +4,14 @@ import 'package:myanmarmarketprice/services/api_service.dart';
 import '../common/utils/app_config.dart';
 
 class CurrencyService extends ApiService {
-  Future<List<Item>> retrieveCurrency(String marketId) async {
+  Future<List<Item>> retrieveCurrency(String marketId, String locationId) async {
     try {
       final result = await dio.get(
-        "${AppConfig.shared.apiHttp}/allItemWithLatestPrice/$marketId",
+        "${AppConfig.shared.apiHttp}/allItemWithLatestPrice",
+        queryParameters: {
+          "marketId": marketId,
+          "locationId": locationId,
+        },
       );
       return (result.data as Iterable).map((e) => Item.fromJson(e)).toList();
     } catch (e, stackTrace) {
@@ -43,9 +47,13 @@ class CurrencyService extends ApiService {
       return [];
     }
   }
-   Future<List<Item>> retrieveItem(String marketId) async {
+   Future<List<Item>> retrieveItem(String marketId, String locationId) async {
     final result = await dio
-        .get("${AppConfig.shared.apiHttp}/allItemWithLatestPrice/$marketId");
+        .get("${AppConfig.shared.apiHttp}/allItemWithLatestPrice",
+        queryParameters: {
+          "marketId": marketId,
+          "locationId": locationId
+        });
 
     return (result.data as Iterable).map((e) => Item.fromJson(e)).toList();
   }

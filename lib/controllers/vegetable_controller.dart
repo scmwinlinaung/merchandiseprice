@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 import 'package:myanmarmarketprice/models/item.dart';
+import 'package:myanmarmarketprice/models/location.dart';
 
 import '../models/summary_of_item.dart';
 import '../services/vegetable_service.dart';
@@ -10,6 +11,7 @@ class VegetableController extends GetxController {
   var itemId = "".obs;
   var locationId = "".obs;
   var vegetableList = <Item>[].obs;
+    var locationList = <Location>[].obs;
   var isLoading = false.obs;
   var vegetablePriceHistoryList = <SummaryOfItem>[].obs;
   var selectedRowIndex = (-1).obs;
@@ -38,9 +40,16 @@ class VegetableController extends GetxController {
     isLoading.value = load;
   }
 
-  Future<void> retrieveVegetable(String marketId) async {
+  Future<void> retrieveLocation()async {
     final vegetableService = VegetableService();
-    vegetableList.value = await vegetableService.retrieveVegetable(marketId);
+    locationList.value = await vegetableService.retrieveLocation();
+    setLocationId(locationList.first.id);
+    update();
+}
+
+  Future<void> retrieveVegetable(String marketId, String locationId) async {
+    final vegetableService = VegetableService();
+    vegetableList.value = await vegetableService.retrieveVegetable(marketId, locationId);
     update();
   }
 

@@ -57,7 +57,7 @@ class _CurrencyListPageState extends State<CurrencyListPage> {
         initState: (state) {
           WidgetsBinding.instance.addPostFrameCallback((_) async {
             state.controller?.selectRow(-1);
-            await state.controller?.retrieveCurrency(marketId);
+            await state.controller?.retrieveCurrency(marketId, "");
           });
         },
         builder: (controller) {
@@ -102,18 +102,16 @@ class _CurrencyListPageState extends State<CurrencyListPage> {
                           final isSelected = j == controller.selectedRowIndex.value;
 
                           Icon arrowIcon;
-                          Color arrowColor;
 
                           if (currency.status == Status.UNCHANGE) {
                             arrowIcon = const Icon(Icons.remove_circle, color: Colors.grey);
-                            arrowColor = Colors.grey;
                           } else {
                             arrowIcon = Icon(
                               currency.status == Status.UP ? Icons.arrow_upward : Icons.arrow_downward,
                               color: currency.status == Status.UP ? ColorConstant.primary : ColorConstant.danger,
                               size: iconSize,
                             );
-                            arrowColor = currency.status == Status.UP ? ColorConstant.primary : ColorConstant.danger;
+                         
                           }
 
                           return TableViewRow(

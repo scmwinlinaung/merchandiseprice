@@ -31,7 +31,7 @@ class _ConverterPageState extends State<ConverterPage> {
   @override
   void initState() {
     super.initState();
-    controller.retrieveItems().then((_) {
+    controller.retrieveItems("", "").then((_) {
       setState(() {
         fromItemName = controller.currencyItems.firstOrNull?.name;
         toCurrencyItemName = controller.currencyItems.lastOrNull?.name;

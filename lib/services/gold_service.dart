@@ -5,9 +5,13 @@ import 'package:myanmarmarketprice/services/api_service.dart';
 import '../common/utils/app_config.dart';
 
 class GoldService extends ApiService {
-  Future<List<Item>> retrieveGold(String marketId) async {
+  Future<List<Item>> retrieveGold(String marketId, String locationId) async {
     final result = await dio
-        .get("${AppConfig.shared.apiHttp}/allItemWithLatestPrice/$marketId");
+        .get("${AppConfig.shared.apiHttp}/allItemWithLatestPrice",
+        queryParameters: {
+          "marketId": marketId,
+          "locationId": locationId,
+        });
 
     return (result.data as Iterable).map((e) => Item.fromJson(e)).toList();
   }

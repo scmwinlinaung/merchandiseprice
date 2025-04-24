@@ -69,7 +69,7 @@ class _GoldListPageState extends State<GoldListPage> {
         initState: (state) async {
           WidgetsBinding.instance.addPostFrameCallback((_) async {
             state.controller?.selectRow(-1);
-            await state.controller?.retrieveGold(marketId);
+            await state.controller?.retrieveGold(marketId, "");
           });
         },
         builder: (controller) {
@@ -141,9 +141,10 @@ class _GoldListPageState extends State<GoldListPage> {
                                 backgroundColor: isSelected
                                     ? ColorConstant.primary.withOpacity(0.2)
                                     : Colors.transparent,
-                                height: screenHeight / 16,
+                                height: screenHeight / 14,
                                 cells: [
                                   TableViewCell(
+
                                     child: Text(
                                       item.name,
                                       style: TextStyle(fontSize: cellFontSize),
