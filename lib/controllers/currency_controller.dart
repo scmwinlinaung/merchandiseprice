@@ -37,9 +37,9 @@ class CurrencyController extends GetxController {
     isLoading.value = load;
   }
 
-  Future<void> retrieveCurrency(String marketId) async {
+  Future<void> retrieveCurrency(String marketId, String locationId) async {
     final currencyService = CurrencyService();
-    currencyList.value = await currencyService.retrieveCurrency(marketId);
+    currencyList.value = await currencyService.retrieveCurrency(marketId, locationId);
     update();
   }
 

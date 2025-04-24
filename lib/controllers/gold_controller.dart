@@ -38,9 +38,9 @@ class GoldController extends GetxController {
     isLoading.value = load;
   }
 
-  Future<void> retrieveGold(String marketId) async {
+  Future<void> retrieveGold(String marketId, String locationId) async {
     final goldService = GoldService();
-    goldList.value = await goldService.retrieveGold(marketId);
+    goldList.value = await goldService.retrieveGold(marketId, locationId);
     update();
   }
 
