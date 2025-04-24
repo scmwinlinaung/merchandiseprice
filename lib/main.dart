@@ -1,17 +1,13 @@
 import 'dart:async';
 import 'dart:io';
-
 import 'package:flutter/material.dart';
-import 'package:google_mobile_ads/google_mobile_ads.dart';
 //import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:hive/hive.dart';
 import 'package:myanmarmarketprice/common/routes/route_names.dart';
 import 'package:myanmarmarketprice/common/utils/app_config.dart';
 import 'package:myanmarmarketprice/constants/app_constant.dart';
 import 'package:myanmarmarketprice/services/app_service.dart';
-
 import 'package:path_provider/path_provider.dart' as path_provider;
-
 import 'common/routes/route.dart';
 import 'constants/theme.dart';
 

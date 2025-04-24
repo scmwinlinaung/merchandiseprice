@@ -224,7 +224,7 @@ final width = MediaQuery.of(context).size.width;
               child: controller != null
                   ? TextField(
                       controller: controller,
-                      keyboardType: TextInputType.numberWithOptions(decimal: true),
+                      keyboardType: const TextInputType.numberWithOptions(decimal: true),
                       inputFormatters: [
                         FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d*\$')),
                       ],

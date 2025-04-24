@@ -21,9 +21,9 @@ class AdminController extends GetxController {
   // Loading state
   final isLoading = false.obs;
   
-  Future<void> fetchItems(String marketId) async {
+  Future<void> fetchItems(String marketId, String locationId) async {
     isLoading.value = true;
-    final items = await _adminService.retrieveItems(marketId);
+    final items = await _adminService.retrieveItems(marketId, locationId);
     itemList.assignAll(items);
     if (items.isNotEmpty) selectedItem.value = items.first;
     isLoading.value = false;

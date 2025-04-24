@@ -33,7 +33,6 @@ class DashboardState extends State<Dashboard> {
   @override
   void initState() {
     super.initState();
-
     listener =
         InternetConnection().onStatusChange.listen((InternetStatus status) {
       switch (status) {
@@ -114,7 +113,7 @@ class DashboardState extends State<Dashboard> {
     super.dispose();
   }
 
-  @override
+@override
 Widget build(BuildContext context) {
   final screenHeight = context.screenHeight;
   final screenWidth = context.screenWidth;

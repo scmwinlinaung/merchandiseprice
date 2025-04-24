@@ -28,6 +28,7 @@ class _CreateItemPricePageState extends State<CreateItemPricePage> {
     super.initState();
     adminController.fetchMarkets();
     adminController.fetchLocations();
+    adminController.fetchItems(adminController.selectedMarket.value!.id,""); // Fetch items for the first market by default
     // No fetchItems() here — we'll call it after a market is selected
   }
 
@@ -91,7 +92,8 @@ class _CreateItemPricePageState extends State<CreateItemPricePage> {
                   onChanged: (val) {
                     adminController.selectedMarket.value = val;
                     if (val != null) {
-                      adminController.fetchItems(val.id);
+                      print("selected market: ${val.id}");
+                      adminController.fetchItems(val.id, "");
                     }
                   },
                   getLabel: (m) => m.name,
