@@ -28,6 +28,7 @@ class AdminCard extends StatelessWidget {
              case "Location":
                break;
              case "Item":
+               Navigator.pushNamed(context, MerchandisePriceRoute.createItem);
                break;
               case "Item Price":
                Navigator.pushNamed(context, MerchandisePriceRoute.createItemPrice);

@@ -76,7 +76,7 @@ factory Item.MMK() {
         name: json["name"] ?? "",
         marketId: json["marketId"] ?? "",
         unit: json["unit"] ?? "",
-		marketName: json["marketName"] ?? "",
+		    marketName: json["marketName"] ?? "",
         buyPrice: double.parse((json["buyPrice"] ?? 0).toString()),
         sellPrice: double.parse((json["sellPrice"] ?? 0).toString()),
         buyPriceChanges:
@@ -90,4 +90,12 @@ factory Item.MMK() {
         modifiedDatetime: DateFormation()
             .convertStringToYYYYMMDDHHMMSS(json["modifiedDatetime"] ?? ""));
   }
+    Map<String, dynamic> toJson() {
+    return {
+      "name": name,
+      "marketId": marketId,
+      "unit": unit,
+    
+  };
+}
 }

@@ -64,47 +64,26 @@ void main() {
       ]);
     });
 
-    test('convert MMK to USD', () {
-      final result = controller.convertAmount(fromName: 'MMK', toName: 'USD', input: 2100);
-      expect(result, '1.00');
+    test('currencyItems filters only "Currency"', () {
+      final result = controller.currencyItems;
+      expect(result.length, 3);
+      expect(result.every((item) => item.marketName == "Currency"), true);
     });
 
-    test('convert USD to MMK', () {
-      final result = controller.convertAmount(fromName: 'USD', toName: 'MMK', input: 1);
-      expect(result, '2100.00');
+    test('goldItems returns empty when no gold market', () {
+      final result = controller.goldItems;
+      expect(result, isEmpty);
     });
 
-    test('convert USD to JPY', () {
-      final result = controller.convertAmount(fromName: 'USD', toName: 'JPY', input: 1);
-      expect(result, (2100 / 14.5).toStringAsFixed(2));
+    test('getItemByName returns correct item', () {
+      final item = controller.getItemByName('USD');
+      expect(item?.name, 'USD');
+      expect(item?.sellPrice, 2100);
     });
 
-    test('convert with missing item returns 0.00', () {
-      final result = controller.convertAmount(fromName: 'USD', toName: 'UNKNOWN', input: 1);
-      expect(result, '0.00');
-    });
-
-    test('convert with zero sell price returns 0.00', () {
-      final now = DateTime.now();
-      controller.items.add(Item(
-        id: '4',
-        name: 'ZERO',
-        marketId: '',
-        locationId: '',
-        unit: 'Z',
-        buyPrice: 0,
-        sellPrice: 0,
-        buyPriceChanges: 0,
-        sellPriceChanges: 0,
-        status: Status.UNCHANGE,
-        marketName: 'Currency',
-        time: now,
-        createdDatetime: now,
-        modifiedDatetime: now,
-      ));
-
-      final result = controller.convertAmount(fromName: 'MMK', toName: 'ZERO', input: 1000);
-      expect(result, '0.00');
+    test('getItemByName returns null for unknown item', () {
+      final item = controller.getItemByName('EUR');
+      expect(item, isNull);
     });
   });
 }

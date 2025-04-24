@@ -21,9 +21,9 @@ class AdminController extends GetxController {
   // Loading state
   final isLoading = false.obs;
   
-  Future<void> fetchItems(String marketId, String locationId) async {
+  Future<void> fetchItems(String marketId) async {
     isLoading.value = true;
-    final items = await _adminService.retrieveItems(marketId, locationId);
+    final items = await _adminService.retrieveItems(marketId);
     itemList.assignAll(items);
     if (items.isNotEmpty) selectedItem.value = items.first;
     isLoading.value = false;
@@ -48,6 +48,12 @@ class AdminController extends GetxController {
   Future<void> createItemPrice(ItemPrice itemPrice) async {
     await _adminService.createItemPrice(itemPrice);
     Get.snackbar("Success", "✅ Item price created");
+    update();
+  }
+
+  Future<void> createItem(Item item) async {
+    await _adminService.createItem(item);
+    Get.snackbar("Success", "✅ Item created");
     update();
   }
 }

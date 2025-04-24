@@ -12,17 +12,21 @@ class AdminService extends ApiService{
     } else {
     }
   }
+
+  Future<void> createItem(Item item) async {
+    final response = await dio.post("${AppConfig.shared.apiHttp}/item", data: item.toJson());
+    if (response.statusCode == 200) {
+    } else {
+    }
+  } 
   Future<List<Market>> retrieveMarkets() async {
       final result = await dio.get("${AppConfig.shared.apiHttp}/market");
 
     return (result.data as Iterable).map((e) => Market.fromJson(e)).toList();
   }
-  Future<List<Item>> retrieveItems(String marketId, String locationId) async {
-    final result = await dio.get("${AppConfig.shared.apiHttp}/allItemWithLatestPrice",
-    queryParameters: {
-      "marketId": marketId,
-       "locationId": locationId
-    });
+  Future<List<Item>> retrieveItems(String marketId) async {
+    final result = await dio.get("${AppConfig.shared.apiHttp}/itemByMarketId/${marketId.trim()}");
+    print("result ==== ${result.data}");
     return (result.data as Iterable).map((e) => Item.fromJson(e)).toList();
   }
 

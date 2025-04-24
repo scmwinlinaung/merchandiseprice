@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:myanmarmarketprice/common/routes/route_names.dart';
+import 'package:myanmarmarketprice/pages/admin/item/create_item_page.dart';
 import 'package:myanmarmarketprice/pages/admin/item_price/create_item_price_page.dart';
 import 'package:myanmarmarketprice/pages/category/currency/currency_history_page.dart';
 import 'package:myanmarmarketprice/pages/category/currency/currency_list_page.dart';
@@ -32,5 +33,6 @@ class RoutePage {
     MerchandisePriceRoute.petrolAndDisealHistory: (context) =>
         const PetrolAndDisealHistoryPage(),
     MerchandisePriceRoute.createItemPrice:(context) => const CreateItemPricePage(),
+    MerchandisePriceRoute.createItem:(context) => const CreateItemPage(),
   };
 }

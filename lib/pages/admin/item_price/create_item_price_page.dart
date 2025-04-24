@@ -23,14 +23,22 @@ class _CreateItemPricePageState extends State<CreateItemPricePage> {
   final List<String> _statuses = ['UP', 'DOWN', 'UNCHANGE'];
   final RxString _selectedStatus = 'UNCHANGE'.obs;
 
-  @override
-  void initState() {
-    super.initState();
-    adminController.fetchMarkets();
-    adminController.fetchLocations();
-    adminController.fetchItems(adminController.selectedMarket.value!.id,""); // Fetch items for the first market by default
-    // No fetchItems() here — we'll call it after a market is selected
-  }
+@override
+void initState() {
+  super.initState();
+
+  // Wait for market and location data to load first
+  WidgetsBinding.instance.addPostFrameCallback((_) async {
+    await adminController.fetchMarkets();
+    await adminController.fetchLocations();
+
+    // ✅ Fetch items after market is loaded
+    final selectedMarket = adminController.selectedMarket.value;
+    if (selectedMarket != null) {
+      await adminController.fetchItems(selectedMarket.id);
+    }
+  });
+}
 
   void _submit() async {
     if (_formKey.currentState?.validate() ?? false) {
@@ -93,7 +101,7 @@ class _CreateItemPricePageState extends State<CreateItemPricePage> {
                     adminController.selectedMarket.value = val;
                     if (val != null) {
                       print("selected market: ${val.id}");
-                      adminController.fetchItems(val.id, "");
+                      adminController.fetchItems(val.id);
                     }
                   },
                   getLabel: (m) => m.name,
