@@ -3,15 +3,12 @@ import 'package:get/get.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:myanmarmarketprice/common/extensions/context_extension.dart';
 import 'package:myanmarmarketprice/common/widgets/empty_image.dart';
-import 'package:myanmarmarketprice/constants/category_constant.dart';
 import 'package:myanmarmarketprice/constants/color_constant.dart';
 import 'package:myanmarmarketprice/constants/ad_helper.dart';
+import 'package:myanmarmarketprice/controllers/gold_controller.dart';
 import 'package:myanmarmarketprice/models/item.dart';
-import 'package:scrollable_table_view/scrollable_table_view.dart';
 import 'package:flutter_animate/flutter_animate.dart';
-
 import '../../../common/routes/route_names.dart';
-import '../../../controllers/gold_controller.dart';
 
 class GoldListPage extends StatefulWidget {
   const GoldListPage({super.key});
@@ -26,7 +23,6 @@ class _GoldListPageState extends State<GoldListPage> {
   @override
   void initState() {
     super.initState();
-
     _topBanner = BannerAd(
       adUnitId: AdHelper.banner1Id,
       size: AdSize.banner,
@@ -45,13 +41,14 @@ class _GoldListPageState extends State<GoldListPage> {
   Widget build(BuildContext context) {
     final String marketId = ModalRoute.of(context)!.settings.arguments as String;
     final GoldController goldController = Get.put(GoldController());
+
     final screenWidth = context.screenWidth;
     final screenHeight = context.screenHeight;
-
     final textScaler = MediaQuery.textScalerOf(context);
-    final double headerFontSize = textScaler.scale(screenWidth * 0.045);
-    final double cellFontSize = textScaler.scale(screenWidth * 0.040);
+    final double fontSize = textScaler.scale(15);
+    final double headerFontSize = textScaler.scale(16);
     final double iconSize = screenWidth * 0.06;
+    final date = DateTime.now().toIso8601String().split('T').first;
 
     return Scaffold(
       appBar: AppBar(
@@ -63,6 +60,7 @@ class _GoldListPageState extends State<GoldListPage> {
             color: Colors.white,
           ),
         ),
+        backgroundColor: ColorConstant.primary,
       ),
       body: GetBuilder<GoldController>(
         init: goldController,
@@ -74,123 +72,139 @@ class _GoldListPageState extends State<GoldListPage> {
         },
         builder: (controller) {
           return Obx(() {
-            var i = 0;
+            final list = controller.goldList;
+
             return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Banner Ad
-                Container(
+                SizedBox(
                   width: _topBanner.size.width.toDouble(),
                   height: _topBanner.size.height.toDouble(),
-                  alignment: Alignment.center,
                   child: AdWidget(ad: _topBanner),
                 ),
+                Container(
+                  margin: const EdgeInsets.only(left: 10, top: 12),
+                  padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
+                  decoration: BoxDecoration(
+                    color: Colors.grey.shade200,
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(color: Colors.grey.shade400),
+                  ),
+                  child: Text(
+                    date,
+                    style: TextStyle(
+                      fontSize: headerFontSize,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.black87,
+                    ),
+                  ),
+                ),
+                _buildTableHeader(fontSize),
+                if (list.isEmpty)
+                  const Expanded(child: Center(child: EmptyImage()))
+                else
+                  Expanded(
+                    child: ListView.separated(
+                      padding: const EdgeInsets.symmetric(horizontal: 12),
+                      separatorBuilder: (_, __) => const SizedBox(height: 8),
+                      itemCount: list.length,
+                      itemBuilder: (_, index) {
+                        final item = list[index];
+                        final isSelected = index == controller.selectedRowIndex.value;
 
-                // Table
-                Expanded(
-                  child: controller.goldList.isNotEmpty
-                      ? ScrollableTableView(
-                          headerBackgroundColor: Colors.grey.withOpacity(0.7),
-                          headers: CategoryConstant.goldHeader.map((label) {
-                            var widget = TableViewHeader(
-                              width: screenWidth * CategoryConstant.goldHeaderWidth[i],
-                              textStyle: TextStyle(
-                                color: Colors.white,
-                                fontSize: headerFontSize,
-                                fontWeight: FontWeight.bold,
-                              ),
-                              label: label,
-                            );
-                            i++;
-                            return widget;
-                          }).toList(),
-                          headerHeight: screenHeight * 0.06,
-                          rows: List.generate(
-                            goldController.goldList.length,
-                            (j) {
-                              final item = goldController.goldList[j];
-                              final isSelected = j == controller.selectedRowIndex.value;
+                        final statusIcon = item.status == Status.UNCHANGE
+                            ? Icon(Icons.remove_circle, color: Colors.grey, size: iconSize)
+                            : Icon(
+                                item.status == Status.UP ? Icons.arrow_upward : Icons.arrow_downward,
+                                color: item.status == Status.UP ? ColorConstant.primary : ColorConstant.danger,
+                                size: iconSize,
+                              );
 
-                              Icon statusIcon;
-                              if (item.status == Status.UNCHANGE) {
-                                statusIcon = Icon(
-                                  Icons.remove_circle,
-                                  color: Colors.grey,
-                                  size: iconSize,
-                                );
-                              } else {
-                                final isUp = item.status == Status.UP;
-                                statusIcon = Icon(
-                                  isUp ? Icons.arrow_upward : Icons.arrow_downward,
-                                  color: isUp ? ColorConstant.primary : ColorConstant.danger,
-                                  size: iconSize,
-                                );
-                              }
-
-                              return TableViewRow(
-                                onTap: () {
-                                  controller.selectRow(j);
-                                  Navigator.pushNamed(
-                                    context,
-                                    MerchandisePriceRoute.goldHistory,
-                                    arguments: {
-                                      "itemId": item.id,
-                                      "locationId": item.locationId
-                                    },
-                                  );
+                        return Animate(
+                          effects: [FadeEffect(duration: 300.ms), SlideEffect(begin: const Offset(0.2, 0))],
+                          child: InkWell(
+                            onTap: () {
+                              controller.selectRow(index);
+                              Navigator.pushNamed(
+                                context,
+                                MerchandisePriceRoute.goldHistory,
+                                arguments: {
+                                  "itemId": item.id,
+                                  "locationId": item.locationId,
                                 },
-                                backgroundColor: isSelected
-                                    ? ColorConstant.primary.withOpacity(0.2)
-                                    : Colors.transparent,
-                                height: screenHeight / 14,
-                                cells: [
-                                  TableViewCell(
-
-                                    child: Text(
-                                      item.name,
-                                      style: TextStyle(fontSize: cellFontSize),
-                                    ).animate().fadeIn(duration: 500.ms).slideX(begin: -0.3),
-                                  ),
-                                  TableViewCell(
+                              );
+                            },
+                            borderRadius: BorderRadius.circular(12),
+                            splashColor: ColorConstant.primary.withOpacity(0.1),
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 12),
+                              decoration: BoxDecoration(
+                                color: Colors.white,
+                                border: Border.all(color: Colors.grey.shade300),
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Expanded(child: Text(item.name, style: TextStyle(fontSize: fontSize))),
+                                  Expanded(
                                     child: Text(
                                       item.unit,
-                                      style: TextStyle(fontSize: cellFontSize),
-                                    ).animate().fadeIn(duration: 500.ms).slideX(begin: -0.3),
+                                      style: TextStyle(fontSize: fontSize),
+                                      textAlign: TextAlign.center,
+                                    ),
                                   ),
-                                  TableViewCell(
-                                    child: Row(
-                                      mainAxisAlignment: MainAxisAlignment.center,
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment: CrossAxisAlignment.center,
                                       children: [
-                                        Text(
-                                          item.buyPrice.toString(),
-                                          style: TextStyle(fontSize: cellFontSize),
-                                        ).animate().fadeIn(duration: 500.ms).slideX(begin: -0.3),
+                                        Text(item.buyPrice.toStringAsFixed(2), style: TextStyle(fontSize: fontSize)),
                                         statusIcon,
                                       ],
                                     ),
                                   ),
-                                  TableViewCell(
-                                    child: Row(
-                                      mainAxisAlignment: MainAxisAlignment.center,
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment: CrossAxisAlignment.center,
                                       children: [
-                                        Text(
-                                          item.sellPrice.toString(),
-                                          style: TextStyle(fontSize: cellFontSize),
-                                        ).animate().fadeIn(duration: 500.ms).slideX(begin: -0.3),
+                                        Text(item.sellPrice.toStringAsFixed(2), style: TextStyle(fontSize: fontSize)),
                                         statusIcon,
                                       ],
                                     ),
                                   ),
                                 ],
-                              );
-                            },
+                              ),
+                            ),
                           ),
-                        )
-                      : const EmptyImage(),
-                ),
+                        );
+                      },
+                    ),
+                  ),
               ],
             );
           });
         },
+      ),
+    );
+  }
+
+  Widget _buildTableHeader(double fontSize) {
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 12),
+      decoration: BoxDecoration(
+        color: Colors.grey.shade300,
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Expanded(child: Text("GOLD", style: TextStyle(fontSize: fontSize, fontWeight: FontWeight.bold))),
+          Expanded(child: Text("UNIT", style: TextStyle(fontSize: fontSize, fontWeight: FontWeight.bold), textAlign: TextAlign.center)),
+          Expanded(child: Text("BUY", style: TextStyle(fontSize: fontSize, fontWeight: FontWeight.bold), textAlign: TextAlign.center)),
+          Expanded(child: Text("SELL", style: TextStyle(fontSize: fontSize, fontWeight: FontWeight.bold), textAlign: TextAlign.center)),
+        ],
       ),
     );
   }
