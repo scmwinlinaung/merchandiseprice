@@ -106,7 +106,7 @@ class _VegetableListPageState extends State<VegetableListPage> {
 
           // Date
           Container(
-            margin: const EdgeInsets.only(left: 12, bottom: 10),
+            margin: const EdgeInsets.only(left: 12),
             padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
             decoration: BoxDecoration(
               color: Colors.grey.shade200,
@@ -134,7 +134,7 @@ class _VegetableListPageState extends State<VegetableListPage> {
               if (list.isEmpty) return const EmptyImage();
 
               return ListView.separated(
-                padding: const EdgeInsets.symmetric(horizontal: 12),
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
                 separatorBuilder: (_, __) => const SizedBox(height: 8),
                 itemCount: list.length,
                 itemBuilder: (_, index) {
@@ -210,7 +210,7 @@ class _VegetableListPageState extends State<VegetableListPage> {
 
   Widget _buildTableHeader(double fontSize) {
     return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      margin: const EdgeInsets.only(left: 12, top: 10, right: 12),
       padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 12),
       decoration: BoxDecoration(
         color: Colors.grey.shade300,
