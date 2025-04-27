@@ -3,15 +3,12 @@ import 'package:get/get.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:myanmarmarketprice/common/extensions/context_extension.dart';
 import 'package:myanmarmarketprice/common/widgets/empty_image.dart';
-import 'package:myanmarmarketprice/constants/category_constant.dart';
 import 'package:myanmarmarketprice/constants/color_constant.dart';
 import 'package:myanmarmarketprice/models/item.dart';
-import 'package:scrollable_table_view/scrollable_table_view.dart';
+import 'package:myanmarmarketprice/models/location.dart';
 import '../../../common/routes/route_names.dart';
 import '../../../constants/ad_helper.dart';
 import '../../../controllers/petrol_and_diseal_controller.dart';
-// ... all existing imports
-import 'package:myanmarmarketprice/models/location.dart';
 
 class PetrolAndDisealListPage extends StatefulWidget {
   const PetrolAndDisealListPage({super.key});
@@ -53,14 +50,22 @@ class _PetrolAndDisealListPageState extends State<PetrolAndDisealListPage> {
 
   @override
   Widget build(BuildContext context) {
-    final textScaler = MediaQuery.textScalerOf(context);
     final String marketId = ModalRoute.of(context)!.settings.arguments as String;
+    final controller = Get.put(PetrolAndDisealController());
 
-    final PetrolAndDisealController controller = Get.put(PetrolAndDisealController());
+    final screenWidth = context.screenWidth;
+    final textScaler = MediaQuery.textScalerOf(context);
+    final fontSize = textScaler.scale(15);
+    final headerFontSize = textScaler.scale(16);
+    final date = DateTime.now().toIso8601String().split('T').first;
 
     return Scaffold(
-      appBar: AppBar(),
+      appBar: AppBar(
+        title: const Text('Petrol and Diesel Prices', style: TextStyle(color: Colors.white)),
+        backgroundColor: ColorConstant.primary,
+      ),
       body: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           if (_bannerAd != null)
             SizedBox(
@@ -76,7 +81,7 @@ class _PetrolAndDisealListPageState extends State<PetrolAndDisealListPage> {
                 await state.controller?.retrievePetrolAndDiseal(marketId, state.controller!.locationId.value);
               });
             },
-            builder: (controller) {
+            builder: (_) {
               return Padding(
                 padding: const EdgeInsets.all(12.0),
                 child: Obx(() {
@@ -100,120 +105,125 @@ class _PetrolAndDisealListPageState extends State<PetrolAndDisealListPage> {
               );
             },
           ),
+
+          // Date Display
+          Container(
+            margin: const EdgeInsets.only(left: 12, bottom: 10),
+            padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
+            decoration: BoxDecoration(
+              color: Colors.grey.shade200,
+              border: Border.all(color: Colors.grey.shade400),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Text(
+              date,
+              style: TextStyle(
+                fontSize: headerFontSize,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ),
+
+          _buildTableHeader(fontSize),
+
           Expanded(
             child: Obx(() {
               final filteredList = controller.petrolAndDisealList
                   .where((e) => controller.locationId.value.isEmpty || e.locationId == controller.locationId.value)
                   .toList();
 
-              if (filteredList.isNotEmpty) {
-                var i = 0;
-                return ScrollableTableView(
-                  headerBackgroundColor: Colors.grey.withOpacity(0.7),
-                  headers: CategoryConstant.petrolAndDisealHeader.map((label) {
-                    final widget = TableViewHeader(
-                      width: context.screenWidth * CategoryConstant.petrolAndDisealHeaderWidth[i],
-                      textStyle: TextStyle(
-                        color: Colors.white,
-                        fontSize: textScaler.scale(18),
-                      ),
-                      label: label,
-                    );
-                    i++;
-                    return widget;
-                  }).toList(),
-                  headerHeight: context.screenHeight * 0.06,
-                  rows: [
-                    for (var j = 0; j < filteredList.length; j++) ...[
-                      TableViewRow(
-                        onTap: () {
-                          controller.selectRow(j);
-                          Navigator.pushNamed(
-                            context,
-                            MerchandisePriceRoute.petrolAndDisealHistory,
-                            arguments: {
-                              "itemId": filteredList[j].id,
-                              "locationId": filteredList[j].locationId,
-                            },
-                          );
+              if (filteredList.isEmpty) return const EmptyImage();
+
+              return ListView.separated(
+                padding: const EdgeInsets.symmetric(horizontal: 12),
+                separatorBuilder: (_, __) => const SizedBox(height: 8),
+                itemCount: filteredList.length,
+                itemBuilder: (_, index) {
+                  final item = filteredList[index];
+
+                  Icon statusIcon;
+                  if (item.status == Status.UP) {
+                    statusIcon = const Icon(Icons.arrow_upward, color: ColorConstant.primary, size: 20);
+                  } else if (item.status == Status.DOWN) {
+                    statusIcon = const Icon(Icons.arrow_downward, color: ColorConstant.danger, size: 20);
+                  } else {
+                    statusIcon = const Icon(Icons.remove_circle, color: Colors.grey, size: 20);
+                  }
+
+                  return InkWell(
+                    onTap: () {
+                      controller.selectRow(index);
+                      Navigator.pushNamed(
+                        context,
+                        MerchandisePriceRoute.petrolAndDisealHistory,
+                        arguments: {
+                          "itemId": item.id,
+                          "locationId": item.locationId,
                         },
-                        backgroundColor: j == controller.selectedRowIndex.value
-                            ? ColorConstant.primary.withOpacity(0.2)
-                            : Colors.transparent,
-                        height: context.screenHeight / 16,
-                        cells: [
-                          TableViewCell(
-                            child: Text(
-                              filteredList[j].name,
-                              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                                    fontSize: textScaler.scale(
-                                        Theme.of(context).textTheme.bodyMedium?.fontSize ?? 14),
-                                  ),
-                            ),
-                          ),
-                          TableViewCell(
-                            child: Text(
-                              filteredList[j].unit,
-                              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                                    fontSize: textScaler.scale(
-                                        Theme.of(context).textTheme.bodyMedium?.fontSize ?? 14),
-                                  ),
-                            ),
-                          ),
-                          TableViewCell(
+                      );
+                    },
+                    borderRadius: BorderRadius.circular(12),
+                    splashColor: ColorConstant.primary.withOpacity(0.1),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 12),
+                      decoration: BoxDecoration(
+                        border: Border.all(color: Colors.grey.shade300),
+                        borderRadius: BorderRadius.circular(12),
+                        color: Colors.white,
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Expanded(child: Text(item.name, style: TextStyle(fontSize: fontSize))),
+                          Expanded(child: Text(item.unit, style: TextStyle(fontSize: fontSize), textAlign: TextAlign.center)),
+                          Expanded(
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                Text(
-                                  filteredList[j].buyPrice.toString(),
-                                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                                        fontSize: textScaler.scale(
-                                            Theme.of(context).textTheme.bodyMedium?.fontSize ?? 14),
-                                      ),
-                                ),
-                                filteredList[j].status == Status.UP
-                                    ? const Icon(Icons.arrow_upward,
-                                        color: ColorConstant.primary, size: 25)
-                                    : filteredList[j].status == Status.DOWN
-                                        ? const Icon(Icons.arrow_downward,
-                                            color: ColorConstant.danger, size: 25)
-                                        : const Icon(Icons.remove_circle,
-                                            color: Colors.grey, size: 25),
+                                Text(item.buyPrice.toStringAsFixed(2), style: TextStyle(fontSize: fontSize)),
+                                const SizedBox(width: 4),
+                                statusIcon,
                               ],
                             ),
                           ),
-                          TableViewCell(
+                          Expanded(
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                Text(
-                                  filteredList[j].sellPrice.toString(),
-                                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                                        fontSize: textScaler.scale(
-                                            Theme.of(context).textTheme.bodyMedium?.fontSize ?? 14),
-                                      ),
-                                ),
-                                filteredList[j].status == Status.UP
-                                    ? const Icon(Icons.arrow_upward,
-                                        color: ColorConstant.primary, size: 25)
-                                    : filteredList[j].status == Status.DOWN
-                                        ? const Icon(Icons.arrow_downward,
-                                            color: ColorConstant.danger, size: 25)
-                                        : const Icon(Icons.remove_circle,
-                                            color: Colors.grey, size: 25),
+                                Text(item.sellPrice.toStringAsFixed(2), style: TextStyle(fontSize: fontSize)),
+                                const SizedBox(width: 4),
+                                statusIcon,
                               ],
                             ),
                           ),
                         ],
                       ),
-                    ],
-                  ],
-                );
-              } else {
-                return const EmptyImage();
-              }
+                    ),
+                  );
+                },
+              );
             }),
           ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildTableHeader(double fontSize) {
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 12),
+      decoration: BoxDecoration(
+        color: Colors.grey.shade300,
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Expanded(child: Text("FUEL", style: TextStyle(fontSize: fontSize, fontWeight: FontWeight.bold))),
+          Expanded(child: Text("UNIT", style: TextStyle(fontSize: fontSize, fontWeight: FontWeight.bold), textAlign: TextAlign.center)),
+          Expanded(child: Text("BUY", style: TextStyle(fontSize: fontSize, fontWeight: FontWeight.bold), textAlign: TextAlign.center)),
+          Expanded(child: Text("SELL", style: TextStyle(fontSize: fontSize, fontWeight: FontWeight.bold), textAlign: TextAlign.center)),
         ],
       ),
     );

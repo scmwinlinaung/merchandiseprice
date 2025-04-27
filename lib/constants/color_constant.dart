@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 class ColorConstant {
   /// Light Theme Colors
   // static const Color primary = Color(0xFF303F9F);
-  static const Color primary = Color(0xFF00b14f);
+  static const Color primary = Color(0xFF1fdebf);
   static const Color primaryContainer = Color.fromARGB(131, 196, 164, 132);
   static const Color primaryVariant = Color(0xFF1A237E);
   static const Color secondary = Color(0xFF512DA8);

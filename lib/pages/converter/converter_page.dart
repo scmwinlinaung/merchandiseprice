@@ -81,17 +81,14 @@ final width = MediaQuery.of(context).size.width;
   final double inputFontSize = textScaler.scale(width * 0.045);
   final double resultFontSize = textScaler.scale(width * 0.055);
   final double errorFontSize = textScaler.scale(width * 0.04);
-  
-    return Scaffold(
-      body: Obx(() {
-        if (controller.items.isEmpty ||
+   if (controller.items.isEmpty ||
             fromItemName == null ||
             toCurrencyItemName == null ||
             (controller.goldItems.isNotEmpty && toGoldItemName == null)) {
           return const Center(child: CircularProgressIndicator());
-        }
-
-        return Column(
+            }
+   else {
+    return Column(
           children: [
             if (_isTopBannerLoaded)
               SizedBox(
@@ -179,8 +176,8 @@ final width = MediaQuery.of(context).size.width;
               ),
           ],
         );
-      }),
-    );
+   }
+      
   }
 
   Widget _buildConverterCard({
@@ -224,10 +221,11 @@ final width = MediaQuery.of(context).size.width;
               child: controller != null
                   ? TextField(
                       controller: controller,
-                      keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                      inputFormatters: [
-                        FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d*\$')),
-                      ],
+                      keyboardType:const TextInputType.numberWithOptions(decimal: true),
+                    inputFormatters: [
+  FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d{0,4}')),
+],
+
                       decoration: InputDecoration(
                         labelText: "Enter amount",
                         labelStyle: TextStyle(fontSize: inputFontSize * 0.9),
