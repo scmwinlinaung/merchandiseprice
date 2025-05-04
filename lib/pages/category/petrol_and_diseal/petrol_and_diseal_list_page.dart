@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:myanmarmarketprice/common/extensions/context_extension.dart';
-import 'package:myanmarmarketprice/common/widgets/empty_image.dart';
 import 'package:myanmarmarketprice/constants/color_constant.dart';
 import 'package:myanmarmarketprice/models/item.dart';
 import 'package:myanmarmarketprice/models/location.dart';
@@ -132,7 +131,7 @@ class _PetrolAndDisealListPageState extends State<PetrolAndDisealListPage> {
                   .where((e) => controller.locationId.value.isEmpty || e.locationId == controller.locationId.value)
                   .toList();
 
-              if (filteredList.isEmpty) return const EmptyImage();
+              if (filteredList.isEmpty)  return  const Expanded(child: Center(child: Text("No petrol and diseal data found.")));
 
               return ListView.separated(
                 padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),

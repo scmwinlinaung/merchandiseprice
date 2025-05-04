@@ -101,7 +101,7 @@ class _GoldListPageState extends State<GoldListPage> {
                 ),
                 _buildTableHeader(fontSize),
                 if (list.isEmpty)
-                  const Expanded(child: Center(child: EmptyImage()))
+                     const Expanded(child: Center(child: Text("No gold data found.")))
                 else
                   Expanded(
                     child: ListView.separated(
