@@ -8,7 +8,7 @@
 PRODUCT_NAME = merchandiseprice_new
 
 // The application's bundle identifier
-PRODUCT_BUNDLE_IDENTIFIER = com.example.merchandisepriceNew
+PRODUCT_BUNDLE_IDENTIFIER = com.booleantech.merchandisepriceNew
 
 // The copyright displayed in application information
-PRODUCT_COPYRIGHT = Copyright © 2025 com.example. All rights reserved.
+PRODUCT_COPYRIGHT = Copyright © 2025 com.booleantech. All rights reserved.
