@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:myanmarmarketprice/common/extensions/context_extension.dart';
-import 'package:myanmarmarketprice/common/widgets/empty_image.dart';
 import 'package:myanmarmarketprice/constants/color_constant.dart';
 import 'package:myanmarmarketprice/models/item.dart';
 import 'package:myanmarmarketprice/models/location.dart';
@@ -108,7 +107,7 @@ class _PetrolAndDisealListPageState extends State<PetrolAndDisealListPage> {
 
           // Date Display
           Container(
-            margin: const EdgeInsets.only(left: 12, bottom: 10),
+            margin: const EdgeInsets.only(left: 12),
             padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
             decoration: BoxDecoration(
               color: Colors.grey.shade200,
@@ -132,10 +131,10 @@ class _PetrolAndDisealListPageState extends State<PetrolAndDisealListPage> {
                   .where((e) => controller.locationId.value.isEmpty || e.locationId == controller.locationId.value)
                   .toList();
 
-              if (filteredList.isEmpty) return const EmptyImage();
+              if (filteredList.isEmpty)  return  const Expanded(child: Center(child: Text("No petrol and diseal data found.")));
 
               return ListView.separated(
-                padding: const EdgeInsets.symmetric(horizontal: 12),
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
                 separatorBuilder: (_, __) => const SizedBox(height: 8),
                 itemCount: filteredList.length,
                 itemBuilder: (_, index) {
@@ -211,7 +210,7 @@ class _PetrolAndDisealListPageState extends State<PetrolAndDisealListPage> {
 
   Widget _buildTableHeader(double fontSize) {
     return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      margin: const EdgeInsets.only(left: 12, top: 10, right: 12),
       padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 12),
       decoration: BoxDecoration(
         color: Colors.grey.shade300,

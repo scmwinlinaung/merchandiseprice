@@ -1,4 +1,4 @@
-package com.example.merchandiseprice_new
+package com.booleantech.merchandiseprice_new
 
 import io.flutter.embedding.android.FlutterActivity
 
