@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:get/get.dart';
-import 'package:myanmarmarketprice/common/widgets/empty_image.dart';
 import 'package:myanmarmarketprice/pages/category/widgets/category_item.dart';
 import '../../controllers/category_controller.dart';
 
@@ -16,7 +15,7 @@ class CategoryPage extends StatelessWidget {
       init: categoryController,
       builder: (controller) {
         if (controller.categoryList.isEmpty) {
-          return const Center(child: EmptyImage());
+          return const Center(child: CircularProgressIndicator());
         }
 
         List<Widget> categoryRows = [];
