@@ -83,8 +83,6 @@ class DashboardState extends State<Dashboard> {
           break;
       }
     });
-    WidgetsBinding.instance.addPostFrameCallback((timeStamp) async {});
-
     setState(() {
       tabs = [
         //CustomBottomNavigationItem(
