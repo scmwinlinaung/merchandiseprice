@@ -50,7 +50,11 @@ class _CreateItemPageState extends State<CreateItemPage> {
 
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Item created successfully ✅')),
+        
+          const SnackBar(content: Text('Item created successfully ✅'),
+          backgroundColor: Colors.green,
+            duration:  Duration(seconds: 2),
+          ),
         );
         Future.delayed(const Duration(milliseconds: 1500), () {
           if (mounted) Get.back();

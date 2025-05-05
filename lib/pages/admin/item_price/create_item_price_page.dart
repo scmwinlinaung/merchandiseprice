@@ -145,15 +145,45 @@ void initState() {
                       ),
                     )),
                 const SizedBox(height: 20),
-                ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: ColorConstant.primary,
-                    padding: const EdgeInsets.symmetric(vertical: 16.0),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
-                  ),
-                  onPressed: _submit,
-                  child: Text('Create', style: TextStyle(fontSize: fontSize, color: ColorConstant.light, fontWeight: FontWeight.bold)),
-                ),
+              ElevatedButton(
+  style: ElevatedButton.styleFrom(
+    backgroundColor: ColorConstant.primary,
+    padding: const EdgeInsets.symmetric(vertical: 16.0),
+    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
+  ),
+  onPressed: () async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Confirm'),
+        content: const Text('Are you sure you want to create this item price?'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: const Text('Cancel'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: const Text('Confirm'),
+          ),
+        ],
+      ),
+    );
+
+    if (confirmed == true) {
+      _submit();
+    }
+  },
+  child: Text(
+    'Create',
+    style: TextStyle(
+      fontSize: fontSize,
+      color: ColorConstant.light,
+      fontWeight: FontWeight.bold,
+    ),
+  ),
+),
+
               ],
             ),
           ),
