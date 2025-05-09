@@ -1,1 +1,1 @@
-flutter build appbundle --build-number=1 --build-name=1.0.0
+flutter build appbundle --build-number=2 --build-name=1.0.0

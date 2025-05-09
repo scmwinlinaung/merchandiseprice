@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:get/get.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
+import 'package:myanmarmarketprice/constants/color_constant.dart';
 
 import '../../controllers/converter_controller.dart';
 import '../../constants/ad_helper.dart';
@@ -125,9 +126,9 @@ class _ConverterPageState extends State<ConverterPage> {
                 });
               },
               borderRadius: BorderRadius.circular(8),
-              selectedColor: Colors.white,
-              color: Colors.black,
-              fillColor: Theme.of(context).primaryColor,
+              selectedColor: Colors.black,
+              color: Colors.white,
+              fillColor: ColorConstant.light,
               children: [
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: width * 0.04),
