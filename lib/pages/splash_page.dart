@@ -1,10 +1,10 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:internet_connection_checker_plus/internet_connection_checker_plus.dart';
-import 'package:myanmarmarketprice/common/extensions/context_extension.dart';
+//import 'package:myanmarmarketprice/common/extensions/context_extension.dart';
 import 'package:myanmarmarketprice/common/routes/route_names.dart';
 import '../constants/color_constant.dart';
-import '../constants/widget_constant.dart';
+//import '../constants/widget_constant.dart';
 
 class SplashPage extends StatefulWidget {
   const SplashPage({Key? key}) : super(key: key);
@@ -28,56 +28,56 @@ class SplashPageState extends State<SplashPage> {
 
   @override
   void initState() {
-    listener =
-        InternetConnection().onStatusChange.listen((InternetStatus status) {
-      switch (status) {
-        case InternetStatus.connected:
-          Future.sync(() {
-            ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-              backgroundColor: Colors.white,
-              content: Row(
-                children: [
-                  SizedBox(
-                    width: context.screenWidth * 0.8,
-                    child: const Text(
-                      WidgetConstant.connectionTitle,
-                      style: TextStyle(fontSize: 14, color: Colors.black),
-                    ),
-                  ),
-                  const Icon(
-                    Icons.wifi,
-                    size: 30,
-                  )
-                ],
-              ),
-            ));
-          });
+    //listener =
+    //    InternetConnection().onStatusChange.listen((InternetStatus status) {
+    //  switch (status) {
+    //    case InternetStatus.connected:
+    //      Future.sync(() {
+    //        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+    //          backgroundColor: Colors.white,
+    //          content: Row(
+    //            children: [
+    //              SizedBox(
+    //                width: context.screenWidth * 0.8,
+    //                child: const Text(
+    //                  WidgetConstant.connectionTitle,
+    //                  style: TextStyle(fontSize: 14, color: Colors.black),
+    //                ),
+    //              ),
+    //              const Icon(
+    //                Icons.wifi,
+    //                size: 30,
+    //              )
+    //            ],
+    //          ),
+    //        ));
+    //      });
 
-          break;
-        case InternetStatus.disconnected:
-          Future.sync(() {
-            ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-              backgroundColor: Colors.white,
-              content: Row(
-                children: [
-                  SizedBox(
-                    width: context.screenWidth * 0.8,
-                    child: const Text(
-                      WidgetConstant.noConnectionTitle,
-                      style: TextStyle(fontSize: 14, color: Colors.black),
-                    ),
-                  ),
-                  const Icon(
-                    Icons.wifi_off,
-                    size: 30,
-                  )
-                ],
-              ),
-            ));
-          });
-          break;
-      }
-    });
+    //      break;
+    //    case InternetStatus.disconnected:
+    //      Future.sync(() {
+    //        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+    //          backgroundColor: Colors.white,
+    //          content: Row(
+    //            children: [
+    //              SizedBox(
+    //                width: context.screenWidth * 0.8,
+    //                child: const Text(
+    //                  WidgetConstant.noConnectionTitle,
+    //                  style: TextStyle(fontSize: 14, color: Colors.black),
+    //                ),
+    //              ),
+    //              const Icon(
+    //                Icons.wifi_off,
+    //                size: 30,
+    //              )
+    //            ],
+    //          ),
+    //        ));
+    //      });
+    //      break;
+    //  }
+    //});
     startTime();
     super.initState();
   }

@@ -6,6 +6,7 @@ import 'package:myanmarmarketprice/constants/ad_helper.dart';
 import 'package:myanmarmarketprice/constants/color_constant.dart';
 import 'package:myanmarmarketprice/controllers/currency_controller.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:myanmarmarketprice/models/item.dart';
 
 class CurrencyListPage extends StatefulWidget {
   const CurrencyListPage({super.key});
@@ -115,14 +116,66 @@ class _CurrencyListPageState extends State<CurrencyListPage> {
                                       child: Text(item.unit,
                                           style: TextStyle(fontSize: fontSize),
                                           textAlign: TextAlign.center)),
-                                  Expanded(
-                                      child: Text(item.buyPrice.toStringAsFixed(2),
+                                        Expanded(
+                                    child: Row(
+                                      mainAxisAlignment: MainAxisAlignment.center,
+                                      children: [
+                                        Text(
+                                          item.buyPrice.toStringAsFixed(2),
                                           style: TextStyle(fontSize: fontSize),
-                                          textAlign: TextAlign.center)),
-                                  Expanded(
-                                      child: Text(item.sellPrice.toStringAsFixed(2),
-                                          style: TextStyle(fontSize: fontSize),
-                                          textAlign: TextAlign.center)),
+                                        ),
+                                        const SizedBox(width: 4),
+                                        if (item.status == Status.UP)
+                                          const Icon(
+                                            Icons.arrow_upward,
+                                            color: ColorConstant.primary,
+                                            size: 25,
+                                          )
+                                        else if (item.status == Status.DOWN)
+                                          const Icon(
+                                            Icons.arrow_downward,
+                                            color: ColorConstant.danger,
+                                            size: 25,
+                                          )
+                                        else
+                                          const Icon(
+                                            Icons.remove_circle,
+                                            color: Colors.grey,
+                                            size: 25,
+                                          ),
+                                      ],
+                                    ),
+                                  ),
+                                    Expanded(
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Text(
+                                        item.sellPrice.toStringAsFixed(2),
+                                        style: TextStyle(fontSize: fontSize),
+                                      ),
+                                      const SizedBox(width: 4),
+                                      if (item.status == Status.UP)
+                                        const Icon(
+                                          Icons.arrow_upward,
+                                          color: ColorConstant.primary,
+                                          size: 25,
+                                        )
+                                      else if (item.status == Status.DOWN)
+                                        const Icon(
+                                          Icons.arrow_downward,
+                                          color: ColorConstant.danger,
+                                          size: 25,
+                                        )
+                                      else
+                                        const Icon(
+                                          Icons.remove_circle,
+                                          color: Colors.grey,
+                                          size: 25,
+                                        ),
+                                    ],
+                                  ),
+                                ),
                                 ],
                               ),
                             ),
