@@ -8,6 +8,7 @@ import 'package:myanmarmarketprice/services/api_service.dart';
 class AdminService extends ApiService{
   Future<void> createItemPrice(ItemPrice temPrice) async {
     final response = await dio.post("${AppConfig.shared.apiHttp}/itemPrice", data: temPrice.toJson());
+    print("response ==== ${response.data}");
     if (response.statusCode == 200) {
     } else {
     }
