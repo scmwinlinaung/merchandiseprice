@@ -25,9 +25,13 @@ class AdminService extends ApiService{
 
     return (result.data as Iterable).map((e) => Market.fromJson(e)).toList();
   }
-  Future<List<Item>> retrieveItems(String marketId) async {
-    final result = await dio.get("${AppConfig.shared.apiHttp}/itemByMarketId/${marketId.trim()}");
-    print("result ==== ${result.data}");
+  Future<List<Item>> retrieveItems(String marketId, String locationId) async {
+    final result = await dio.get("${AppConfig.shared.apiHttp}/itemByMarketId",
+        data: {
+          "marketId": marketId,
+        "locationId": locationId
+        });
+    print("result ==== ${result.data as Iterable}");
     return (result.data as Iterable).map((e) => Item.fromJson(e)).toList();
   }
 
@@ -35,5 +39,15 @@ class AdminService extends ApiService{
     final result = await dio.get("${AppConfig.shared.apiHttp}/location");
 
     return (result.data as Iterable).map((e) => Location.fromJson(e)).toList();
+  }
+  Future<List<Item>> retrieveItem(String marketId, String locationId) async {
+    final result = await dio
+        .get("${AppConfig.shared.apiHttp}/allItemWithLatestPrice",
+        queryParameters: {
+          "marketId": marketId,
+          "locationId": locationId
+        });
+
+    return (result.data as Iterable).map((e) => Item.fromJson(e)).toList();
   }
 }

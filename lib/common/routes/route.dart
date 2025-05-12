@@ -32,7 +32,7 @@ class RoutePage {
         const PetrolAndDisealListPage(),
     MerchandisePriceRoute.petrolAndDisealHistory: (context) =>
         const PetrolAndDisealHistoryPage(),
-    MerchandisePriceRoute.createItemPrice:(context) => const CreateItemPricePage(),
+    MerchandisePriceRoute.createItemPrice:(context) =>  CreateItemPricePage(),
     MerchandisePriceRoute.createItem:(context) => const CreateItemPage(),
   };
 }
