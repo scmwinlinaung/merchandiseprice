@@ -126,10 +126,15 @@ class _GoldHistoryPageState extends State<GoldHistoryPage> {
                                       color: const WidgetStatePropertyAll(Colors.white70),
                                       label: Row(
                                         children: [
-                                          CircleAvatar(
-                                            minRadius: context.screenWidth * 0.08,
-                                            backgroundColor:
+                                          Container(
+                                            padding:const EdgeInsets.all(10),
+                                            decoration: BoxDecoration(
+                                              borderRadius:
+                                                  BorderRadius.circular(10),
+                                               color:
                                                 ColorConstant.primary.withOpacity(0.5),
+                                            ),
+                                           
                                             child: Text(
                                               goldController.goldPriceHistoryList[j].name,
                                               style: Theme.of(context)
@@ -138,6 +143,7 @@ class _GoldHistoryPageState extends State<GoldHistoryPage> {
                                                   .copyWith(
                                                     fontSize:
                                                         textScaler.scale(18),
+                                                        color: Colors.black
                                                   ),
                                             ),
                                           ),
@@ -159,6 +165,7 @@ class _GoldHistoryPageState extends State<GoldHistoryPage> {
                                                   .copyWith(
                                                     fontSize:
                                                         textScaler.scale(16),
+                                                        color: Colors.black
                                                   ),
                                             ),
                                           ),

@@ -35,7 +35,7 @@ class CustomDataTable extends StatelessWidget {
                     style: Theme.of(context)
                         .textTheme
                         .bodyMedium!
-                        .copyWith(fontSize: context.textScaleFactor * 14),
+                        .copyWith(fontSize: context.textScaleFactor * 14,   color: Colors.black,),
                   ),
                 ),
               ),
@@ -69,7 +69,7 @@ class CustomDataTable extends StatelessWidget {
                         style: Theme.of(context)
                             .textTheme
                             .bodyMedium!
-                            .copyWith(fontSize: context.textScaleFactor * 14),
+                            .copyWith(fontSize: context.textScaleFactor * 14,  color: Colors.black,),
                       ),
                     ),
                   ),
@@ -80,7 +80,7 @@ class CustomDataTable extends StatelessWidget {
                           style: Theme.of(context)
                               .textTheme
                               .bodyMedium!
-                              .copyWith(fontSize: context.textScaleFactor * 14)),
+                              .copyWith(fontSize: context.textScaleFactor * 14,   color: Colors.black,)),
                     ),
                   ),
                   // Buy Price and Status Column
@@ -93,7 +93,7 @@ class CustomDataTable extends StatelessWidget {
                           style: Theme.of(context)
                               .textTheme
                               .bodyMedium!
-                              .copyWith(fontSize: context.textScaleFactor * 14),
+                              .copyWith(fontSize: context.textScaleFactor * 14,  color: Colors.black,),
                         ),
                         if (items[j].status == Status.UP)
                           const Icon(
@@ -126,7 +126,7 @@ class CustomDataTable extends StatelessWidget {
                           style: Theme.of(context)
                               .textTheme
                               .bodyMedium!
-                              .copyWith(fontSize: context.textScaleFactor * 14),
+                              .copyWith(fontSize: context.textScaleFactor * 14,   color: Colors.black,),
                         ),
                         if (items[j].status == Status.UP)
                           const Icon(

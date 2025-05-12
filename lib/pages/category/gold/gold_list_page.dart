@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:myanmarmarketprice/common/extensions/context_extension.dart';
-import 'package:myanmarmarketprice/common/widgets/empty_image.dart';
 import 'package:myanmarmarketprice/constants/color_constant.dart';
 import 'package:myanmarmarketprice/constants/ad_helper.dart';
 import 'package:myanmarmarketprice/controllers/gold_controller.dart';
@@ -43,7 +42,6 @@ class _GoldListPageState extends State<GoldListPage> {
     final GoldController goldController = Get.put(GoldController());
 
     final screenWidth = context.screenWidth;
-    final screenHeight = context.screenHeight;
     final textScaler = MediaQuery.textScalerOf(context);
     final double fontSize = textScaler.scale(15);
     final double headerFontSize = textScaler.scale(16);
@@ -110,7 +108,6 @@ class _GoldListPageState extends State<GoldListPage> {
                       itemCount: list.length,
                       itemBuilder: (_, index) {
                         final item = list[index];
-                        final isSelected = index == controller.selectedRowIndex.value;
 
                         final statusIcon = item.status == Status.UNCHANGE
                             ? Icon(Icons.remove_circle, color: Colors.grey, size: iconSize)
@@ -121,7 +118,7 @@ class _GoldListPageState extends State<GoldListPage> {
                               );
 
                         return Animate(
-                          effects: [FadeEffect(duration: 300.ms), SlideEffect(begin: const Offset(0.2, 0))],
+                          effects: [FadeEffect(duration: 300.ms), const SlideEffect(begin: const Offset(0.2, 0))],
                           child: InkWell(
                             onTap: () {
                               controller.selectRow(index);
@@ -147,11 +144,11 @@ class _GoldListPageState extends State<GoldListPage> {
                                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Expanded(child: Text(item.name, style: TextStyle(fontSize: fontSize))),
+                                  Expanded(child: Text(item.name, style: TextStyle(fontSize: fontSize, color: Colors.black))),
                                   Expanded(
                                     child: Text(
                                       item.unit,
-                                      style: TextStyle(fontSize: fontSize),
+                                      style: TextStyle(fontSize: fontSize, color: Colors.black),
                                       textAlign: TextAlign.center,
                                     ),
                                   ),
@@ -159,7 +156,7 @@ class _GoldListPageState extends State<GoldListPage> {
                                     child: Column(
                                       crossAxisAlignment: CrossAxisAlignment.center,
                                       children: [
-                                        Text(item.buyPrice.toStringAsFixed(2), style: TextStyle(fontSize: fontSize)),
+                                        Text(item.buyPrice.toStringAsFixed(2), style: TextStyle(fontSize: fontSize, color: Colors.black)),
                                         statusIcon,
                                       ],
                                     ),
@@ -168,7 +165,7 @@ class _GoldListPageState extends State<GoldListPage> {
                                     child: Column(
                                       crossAxisAlignment: CrossAxisAlignment.center,
                                       children: [
-                                        Text(item.sellPrice.toStringAsFixed(2), style: TextStyle(fontSize: fontSize)),
+                                        Text(item.sellPrice.toStringAsFixed(2), style: TextStyle(fontSize: fontSize, color: Colors.black)),
                                         statusIcon,
                                       ],
                                     ),
@@ -200,10 +197,10 @@ class _GoldListPageState extends State<GoldListPage> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Expanded(child: Text("GOLD", style: TextStyle(fontSize: fontSize, fontWeight: FontWeight.bold))),
-          Expanded(child: Text("UNIT", style: TextStyle(fontSize: fontSize, fontWeight: FontWeight.bold), textAlign: TextAlign.center)),
-          Expanded(child: Text("BUY", style: TextStyle(fontSize: fontSize, fontWeight: FontWeight.bold), textAlign: TextAlign.center)),
-          Expanded(child: Text("SELL", style: TextStyle(fontSize: fontSize, fontWeight: FontWeight.bold), textAlign: TextAlign.center)),
+          Expanded(child: Text("GOLD", style: TextStyle(fontSize: fontSize, fontWeight: FontWeight.bold, color: Colors.black))),
+          Expanded(child: Text("UNIT", style: TextStyle(fontSize: fontSize, fontWeight: FontWeight.bold, color: Colors.black), textAlign: TextAlign.center)),
+          Expanded(child: Text("BUY", style: TextStyle(fontSize: fontSize, fontWeight: FontWeight.bold, color: Colors.black), textAlign: TextAlign.center)),
+          Expanded(child: Text("SELL", style: TextStyle(fontSize: fontSize, fontWeight: FontWeight.bold, color: Colors.black), textAlign: TextAlign.center)),
         ],
       ),
     );
