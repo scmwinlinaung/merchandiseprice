@@ -129,11 +129,16 @@ class _CurrencyHistoryPageState extends State<CurrencyHistoryPage> {
                                         Colors.white70),
                                     label: Row(
                                       children: [
-                                        CircleAvatar(
-                                          minRadius: 25,
-                                          backgroundColor: ColorConstant.primary
-                                              .withOpacity(0.5),
-                                          child: Text(
+                                      Container(
+                                            padding:const EdgeInsets.all(10),
+                                            decoration: BoxDecoration(
+                                              borderRadius:
+                                                  BorderRadius.circular(10),
+                                               color:
+                                                ColorConstant.primary.withOpacity(0.5),
+                                            ),
+                                           
+                                            child:Text(
                                             currencyController
                                                 .currencyPriceHistoryList[j]
                                                 .name,
@@ -144,6 +149,7 @@ class _CurrencyHistoryPageState extends State<CurrencyHistoryPage> {
                                                   fontSize: MediaQuery.textScalerOf(context).scale(
                                                     Theme.of(context).textTheme.titleLarge?.fontSize ?? 20,
                                                   ),
+                                                  color: Colors.black,
                                                 ),
                                           ),
                                         ),
@@ -162,6 +168,7 @@ class _CurrencyHistoryPageState extends State<CurrencyHistoryPage> {
                                                 fontSize: MediaQuery.textScalerOf(context).scale(
                                                   Theme.of(context).textTheme.titleMedium?.fontSize ?? 18,
                                                 ),
+                                                  color: Colors.black,
                                               ),
                                         ),
                                       ],

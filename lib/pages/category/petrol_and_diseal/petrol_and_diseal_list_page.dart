@@ -89,7 +89,7 @@ class _PetrolAndDisealListPageState extends State<PetrolAndDisealListPage> {
                     items: controller.locationList.map((location) {
                       return DropdownMenuItem(
                         value: location,
-                        child: Text(location.state),
+                        child: Text(location.state, style: TextStyle(fontSize: fontSize, color: Colors.black)),
                       );
                     }).toList(),
                     decoration: const InputDecoration(
@@ -119,6 +119,7 @@ class _PetrolAndDisealListPageState extends State<PetrolAndDisealListPage> {
               style: TextStyle(
                 fontSize: headerFontSize,
                 fontWeight: FontWeight.bold,
+                color: Colors.black
               ),
             ),
           ),
@@ -173,13 +174,13 @@ class _PetrolAndDisealListPageState extends State<PetrolAndDisealListPage> {
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Expanded(child: Text(item.name, style: TextStyle(fontSize: fontSize))),
-                          Expanded(child: Text(item.unit, style: TextStyle(fontSize: fontSize), textAlign: TextAlign.center)),
+                          Expanded(child: Text(item.name, style: TextStyle(fontSize: fontSize, color: Colors.black))),
+                          Expanded(child: Text(item.unit, style: TextStyle(fontSize: fontSize, color: Colors.black), textAlign: TextAlign.center)),
                           Expanded(
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                Text(item.buyPrice.toStringAsFixed(2), style: TextStyle(fontSize: fontSize)),
+                                Text(item.buyPrice.toStringAsFixed(2), style: TextStyle(fontSize: fontSize, color: Colors.black)),
                                 const SizedBox(width: 4),
                                 statusIcon,
                               ],
@@ -189,7 +190,7 @@ class _PetrolAndDisealListPageState extends State<PetrolAndDisealListPage> {
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                Text(item.sellPrice.toStringAsFixed(2), style: TextStyle(fontSize: fontSize)),
+                                Text(item.sellPrice.toStringAsFixed(2), style: TextStyle(fontSize: fontSize, color: Colors.black)),
                                 const SizedBox(width: 4),
                                 statusIcon,
                               ],
@@ -219,10 +220,10 @@ class _PetrolAndDisealListPageState extends State<PetrolAndDisealListPage> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Expanded(child: Text("FUEL", style: TextStyle(fontSize: fontSize, fontWeight: FontWeight.bold))),
-          Expanded(child: Text("UNIT", style: TextStyle(fontSize: fontSize, fontWeight: FontWeight.bold), textAlign: TextAlign.center)),
-          Expanded(child: Text("BUY", style: TextStyle(fontSize: fontSize, fontWeight: FontWeight.bold), textAlign: TextAlign.center)),
-          Expanded(child: Text("SELL", style: TextStyle(fontSize: fontSize, fontWeight: FontWeight.bold), textAlign: TextAlign.center)),
+          Expanded(child: Text("FUEL", style: TextStyle(fontSize: fontSize, fontWeight: FontWeight.bold, color: Colors.black))),
+          Expanded(child: Text("UNIT", style: TextStyle(fontSize: fontSize, fontWeight: FontWeight.bold, color: Colors.black), textAlign: TextAlign.center)),
+          Expanded(child: Text("BUY", style: TextStyle(fontSize: fontSize, fontWeight: FontWeight.bold, color: Colors.black), textAlign: TextAlign.center)),
+          Expanded(child: Text("SELL", style: TextStyle(fontSize: fontSize, fontWeight: FontWeight.bold, color: Colors.black), textAlign: TextAlign.center)),
         ],
       ),
     );

@@ -111,10 +111,10 @@ class _CurrencyListPageState extends State<CurrencyListPage> {
                                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                 children: [
                                   Expanded(
-                                      child: Text(item.name, style: TextStyle(fontSize: fontSize))),
+                                      child: Text(item.name, style: TextStyle(fontSize: fontSize, color: Colors.black))),
                                   Expanded(
                                       child: Text(item.unit,
-                                          style: TextStyle(fontSize: fontSize),
+                                          style: TextStyle(fontSize: fontSize, color: Colors.black),
                                           textAlign: TextAlign.center)),
                                         Expanded(
                                     child: Row(
@@ -122,7 +122,7 @@ class _CurrencyListPageState extends State<CurrencyListPage> {
                                       children: [
                                         Text(
                                           item.buyPrice.toStringAsFixed(2),
-                                          style: TextStyle(fontSize: fontSize),
+                                          style: TextStyle(fontSize: fontSize, color: Colors.black),
                                         ),
                                         const SizedBox(width: 4),
                                         if (item.status == Status.UP)
@@ -152,7 +152,7 @@ class _CurrencyListPageState extends State<CurrencyListPage> {
                                     children: [
                                       Text(
                                         item.sellPrice.toStringAsFixed(2),
-                                        style: TextStyle(fontSize: fontSize),
+                                        style: TextStyle(fontSize: fontSize, color: Colors.black),
                                       ),
                                       const SizedBox(width: 4),
                                       if (item.status == Status.UP)
@@ -203,10 +203,10 @@ class _CurrencyListPageState extends State<CurrencyListPage> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Expanded(child: Text("CURRENCY", style: TextStyle(fontSize: fontSize, fontWeight: FontWeight.bold))),
-          Expanded(child: Text("UNIT", style: TextStyle(fontSize: fontSize, fontWeight: FontWeight.bold), textAlign: TextAlign.center)),
-          Expanded(child: Text("BUY", style: TextStyle(fontSize: fontSize, fontWeight: FontWeight.bold), textAlign: TextAlign.center)),
-          Expanded(child: Text("SELL", style: TextStyle(fontSize: fontSize, fontWeight: FontWeight.bold), textAlign: TextAlign.center)),
+          Expanded(child: Text("CURRENCY", style: TextStyle(fontSize: fontSize, fontWeight: FontWeight.bold, color: Colors.black))),
+          Expanded(child: Text("UNIT", style: TextStyle(fontSize: fontSize, fontWeight: FontWeight.bold, color: Colors.black), textAlign: TextAlign.center)),
+          Expanded(child: Text("BUY", style: TextStyle(fontSize: fontSize, fontWeight: FontWeight.bold, color: Colors.black), textAlign: TextAlign.center)),
+          Expanded(child: Text("SELL", style: TextStyle(fontSize: fontSize, fontWeight: FontWeight.bold, color: Colors.black), textAlign: TextAlign.center)),
         ],
       ),
     );
