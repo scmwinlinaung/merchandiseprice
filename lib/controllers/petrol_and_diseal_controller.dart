@@ -13,6 +13,7 @@ class PetrolAndDisealController extends GetxController {
   var petrolAndDisealList = <Item>[].obs;
   var locationList = <Location>[].obs;
   var isLoading = false.obs;
+  var hasError = false.obs;
   var petrolAndDisealPriceHistoryList = <SummaryOfItem>[].obs;
   var selectedRowIndex = (-1).obs;
 
@@ -41,9 +42,18 @@ class PetrolAndDisealController extends GetxController {
   }
 
   Future<void> retrievePetrolAndDiseal(String marketId, String locationId) async {
-    final petrolAndDisealService = PetrolAndDisealService();
+    try {
+      setLoading(true);
+      hasError.value = false;
+          final petrolAndDisealService = PetrolAndDisealService();
     petrolAndDisealList.value =
         await petrolAndDisealService.retrievePetrolAndDiseal(marketId, locationId);
+    } catch (e) {
+      hasError.value = true;
+    } finally {
+      setLoading(false);
+    }
+
     update();
   }
 

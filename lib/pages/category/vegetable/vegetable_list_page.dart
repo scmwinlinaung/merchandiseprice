@@ -84,7 +84,7 @@ class _VegetableListPageState extends State<VegetableListPage> {
                     items: controller.locationList.map((location) {
                       return DropdownMenuItem(
                         value: location,
-                        child: Text(location.state, style: TextStyle(fontSize: fontSize, color: Colors.black),),
+                        child: Text(location.state, style: TextStyle(fontSize: fontSize, color: Colors.black)),
                       );
                     }).toList(),
                     decoration: const InputDecoration(
@@ -128,9 +128,39 @@ class _VegetableListPageState extends State<VegetableListPage> {
           // Content
           Expanded(
             child: Obx(() {
+              if (controller.isLoading.value) {
+                return const Center(
+                  child: CircularProgressIndicator(
+                    color: ColorConstant.primary,
+                  ),
+                );
+              }
+
+              if (controller.hasError.value) {
+                return Center(
+                  child: Text(
+                    "Failed to load vegetable data",
+                    style: TextStyle(
+                      fontSize: fontSize,
+                      color: Colors.grey,
+                    ),
+                  ),
+                );
+              }
+
               final list = controller.vegetableList;
 
-              if (list.isEmpty)  return const Expanded(child: Center(child: Text("No vegetable data found.")));
+              if (list.isEmpty) {
+                return Center(
+                  child: Text(
+                    "No vegetable data found",
+                    style: TextStyle(
+                      fontSize: fontSize,
+                      color: Colors.grey,
+                    ),
+                  ),
+                );
+              }
 
               return ListView.separated(
                 padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
@@ -172,13 +202,13 @@ class _VegetableListPageState extends State<VegetableListPage> {
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Expanded(child: Text(item.name, style: TextStyle(fontSize: fontSize,color:Colors.black))),
-                          Expanded(child: Text(item.unit, style: TextStyle(fontSize: fontSize,color:Colors.black), textAlign: TextAlign.center)),
+                          Expanded(child: Text(item.name, style: TextStyle(fontSize: fontSize, color: Colors.black))),
+                          Expanded(child: Text(item.unit, style: TextStyle(fontSize: fontSize, color: Colors.black), textAlign: TextAlign.center)),
                           Expanded(
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                Text(item.buyPrice.toStringAsFixed(2), style: TextStyle(fontSize: fontSize,color:Colors.black)),
+                                Text(item.buyPrice.toStringAsFixed(2), style: TextStyle(fontSize: fontSize, color: Colors.black)),
                                 const SizedBox(width: 4),
                                 statusIcon,
                               ],
@@ -188,7 +218,7 @@ class _VegetableListPageState extends State<VegetableListPage> {
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                Text(item.sellPrice.toStringAsFixed(2), style: TextStyle(fontSize: fontSize,color:Colors.black)),
+                                Text(item.sellPrice.toStringAsFixed(2), style: TextStyle(fontSize: fontSize, color: Colors.black)),
                                 const SizedBox(width: 4),
                                 statusIcon,
                               ],

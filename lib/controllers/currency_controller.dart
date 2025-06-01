@@ -10,6 +10,7 @@ class CurrencyController extends GetxController {
   var locationId = "".obs;
   var currencyList = <Item>[].obs;
   var isLoading = false.obs;
+  var hasError = false.obs;
   var currencyPriceHistoryList = <SummaryOfItem>[].obs;
   var selectedRowIndex = (-1).obs;
 
@@ -38,8 +39,16 @@ class CurrencyController extends GetxController {
   }
 
   Future<void> retrieveCurrency(String marketId, String locationId) async {
-    final currencyService = CurrencyService();
-    currencyList.value = await currencyService.retrieveCurrency(marketId, locationId);
+    try {
+      isLoading.value = true;
+      hasError.value = false;
+      final currencyService = CurrencyService();
+      currencyList.value = await currencyService.retrieveCurrency(marketId, locationId);
+    } catch (e) {
+      hasError.value = true;
+    } finally {
+      isLoading.value = false;
+    }
     update();
   }
 
