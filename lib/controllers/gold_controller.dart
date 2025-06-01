@@ -55,10 +55,20 @@ class GoldController extends GetxController {
 
   Future<void> summaryOfAItemPrice(String itemId, String locationId,
       String startDate, String endDate) async {
-    final goldService = GoldService();
-    final summaryOfPriceHistory = await goldService.summaryOfAItemPrice(
-        itemId, locationId, startDate, endDate);
-    goldPriceHistoryList += summaryOfPriceHistory;
+        
+    try {
+      isLoading.value = true;
+      hasError.value = false;
+      final goldService = GoldService();
+      final summaryOfPriceHistory = await goldService.summaryOfAItemPrice(
+      itemId, locationId, startDate, endDate);
+      goldPriceHistoryList += summaryOfPriceHistory;
+    } catch (e) {
+      hasError.value = true;
+    } finally {
+      isLoading.value = false;
+    }
+   
     update();
   }
 }

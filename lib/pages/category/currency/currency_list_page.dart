@@ -125,7 +125,7 @@ class _CurrencyListPageState extends State<CurrencyListPage> {
                         return Animate(
                           effects: [
                             FadeEffect(duration: 300.ms),
-                            SlideEffect(begin: const Offset(0.2, 0))
+                            const SlideEffect(begin: Offset(0.2, 0))
                           ],
                           child: InkWell(
                             onTap: () {

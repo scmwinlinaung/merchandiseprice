@@ -187,10 +187,10 @@ class _GoldHistoryPageState extends State<GoldHistoryPage> {
                             );
                           },
                         ),
-                        if (controller.isLoading.value)
+                        if (controller.isLoading.value )
                           Positioned(
-                            left: context.screenWidth * 0.42,
-                            bottom: context.screenHeight * 0.02,
+                            left: context.screenWidth * 0.4,
+                            bottom:controller.goldPriceHistoryList.isEmpty ?context.screenHeight * 0.5 :  context.screenHeight * 0.02,
                             child: const CustomLoading(),
                           ),
                       ],

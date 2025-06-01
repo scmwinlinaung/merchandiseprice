@@ -3,8 +3,6 @@ import 'package:get/get.dart';
 import 'package:myanmarmarketprice/models/market.dart';
 import 'package:myanmarmarketprice/services/category_service.dart';
 
-import '../constants/ad_helper.dart';
-
 class CategoryController extends GetxController {
   var categoryList = <Market>[].obs;
   //BannerAd? bannerAd;

@@ -111,7 +111,7 @@ class _GoldListPageState extends State<GoldListPage> {
                 _buildTableHeader(size, fontSize),
 
                 if (isLoading)
-                  Expanded(
+                 const Expanded(
                     child: Center(
                       child: CircularProgressIndicator(
                         color: ColorConstant.primary,
@@ -145,7 +145,7 @@ class _GoldListPageState extends State<GoldListPage> {
                         return Animate(
                           effects: [
                             FadeEffect(duration: 300.ms),
-                            SlideEffect(begin: const Offset(0.2, 0))
+                            const SlideEffect(begin: Offset(0.2, 0))
                           ],
                           child: InkWell(
                             onTap: () {

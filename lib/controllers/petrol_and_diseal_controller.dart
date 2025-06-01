@@ -46,23 +46,29 @@ class PetrolAndDisealController extends GetxController {
       setLoading(true);
       hasError.value = false;
           final petrolAndDisealService = PetrolAndDisealService();
-    petrolAndDisealList.value =
+      petrolAndDisealList.value =
         await petrolAndDisealService.retrievePetrolAndDiseal(marketId, locationId);
     } catch (e) {
       hasError.value = true;
     } finally {
       setLoading(false);
     }
-
     update();
   }
-
   Future<void> summaryOfAItemPrice(String itemId, String locationId,
       String startDate, String endDate) async {
-    final petrolAndDisealService = PetrolAndDisealService();
-    final summaryOfPriceHistory = await petrolAndDisealService
+    try {
+      isLoading.value = true;
+      hasError.value = false;
+      final petrolAndDisealService = PetrolAndDisealService();
+      final summaryOfPriceHistory = await petrolAndDisealService
         .summaryOfAItemPrice(itemId, locationId, startDate, endDate);
-    petrolAndDisealPriceHistoryList += summaryOfPriceHistory;
+      petrolAndDisealPriceHistoryList += summaryOfPriceHistory;
+    } catch (e) {
+      hasError.value = true;
+    } finally {
+      isLoading.value = false;
+    }
     update();
   }
   Future<void> retrieveLocation()async {

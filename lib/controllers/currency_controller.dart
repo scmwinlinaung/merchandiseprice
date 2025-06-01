@@ -45,6 +45,7 @@ class CurrencyController extends GetxController {
       final currencyService = CurrencyService();
       currencyList.value = await currencyService.retrieveCurrency(marketId, locationId);
     } catch (e) {
+      isLoading.value = false;
       hasError.value = true;
     } finally {
       isLoading.value = false;
@@ -54,10 +55,18 @@ class CurrencyController extends GetxController {
 
   Future<void> summaryOfAItemPrice(String itemId, String locationId,
       String startDate, String endDate) async {
-    final currencyService = CurrencyService();
-    final summaryOfPriceHistory = await currencyService.summaryOfAItemPrice(
-        itemId, locationId, startDate, endDate);
-    currencyPriceHistoryList += summaryOfPriceHistory;
+    try {
+      isLoading.value = true;
+      hasError.value = false;
+      final currencyService = CurrencyService();
+      final summaryOfPriceHistory = await currencyService.summaryOfAItemPrice(
+      itemId, locationId, startDate, endDate);
+      currencyPriceHistoryList += summaryOfPriceHistory;
+    } catch (e) {
+      hasError.value = true;
+    } finally {
+      isLoading.value = false;
+    }
     update();
   }
 }

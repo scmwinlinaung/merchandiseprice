@@ -57,17 +57,37 @@ class VegetableController extends GetxController {
 }
 
   Future<void> retrieveVegetable(String marketId, String locationId) async {
-    final vegetableService = VegetableService();
-    vegetableList.value = await vegetableService.retrieveVegetable(marketId, locationId);
+    try {
+      isLoading.value = true;
+      hasError.value = false;
+      final vegetableService = VegetableService();
+      vegetableList.value = await vegetableService.retrieveVegetable(marketId, locationId);
+    } catch (e) {
+      hasError.value = true;
+    } finally {
+      isLoading.value = false;
+    }
+    
     update();
   }
 
   Future<void> summaryOfAItemPrice(String itemId, String locationId,
       String startDate, String endDate) async {
-    final vegetableService = VegetableService();
-    final summaryOfPriceHistory = await vegetableService.summaryOfAItemPrice(
-        itemId, locationId, startDate, endDate);
-    vegetablePriceHistoryList += summaryOfPriceHistory;
+    try {
+        isLoading.value = true;
+        hasError.value = false;
+        final vegetableService = VegetableService();
+        final summaryOfPriceHistory = await vegetableService.summaryOfAItemPrice(
+            itemId, locationId, startDate, endDate);
+        vegetablePriceHistoryList += summaryOfPriceHistory;
+    } 
+    catch (e) {
+      hasError.value = true;
+    }
+    finally {
+      isLoading.value = false;
+    }
+   
     update();
   }
 }
