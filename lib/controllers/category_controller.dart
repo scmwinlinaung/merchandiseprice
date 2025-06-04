@@ -2,6 +2,7 @@ import 'package:get/get.dart';
 //import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:myanmarmarketprice/models/market.dart';
 import 'package:myanmarmarketprice/services/category_service.dart';
+
 class CategoryController extends GetxController {
   var categoryList = <Market>[].obs;
   //BannerAd? bannerAd;

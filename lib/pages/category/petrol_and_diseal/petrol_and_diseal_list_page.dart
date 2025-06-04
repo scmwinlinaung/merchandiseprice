@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
-import 'package:myanmarmarketprice/common/extensions/context_extension.dart';
 import 'package:myanmarmarketprice/constants/color_constant.dart';
 import 'package:myanmarmarketprice/models/item.dart';
 import 'package:myanmarmarketprice/models/location.dart';
@@ -51,8 +50,6 @@ class _PetrolAndDisealListPageState extends State<PetrolAndDisealListPage> {
   Widget build(BuildContext context) {
     final String marketId = ModalRoute.of(context)!.settings.arguments as String;
     final controller = Get.put(PetrolAndDisealController());
-
-    final screenWidth = context.screenWidth;
     final textScaler = MediaQuery.textScalerOf(context);
     final fontSize = textScaler.scale(15);
     final headerFontSize = textScaler.scale(16);
@@ -128,11 +125,41 @@ class _PetrolAndDisealListPageState extends State<PetrolAndDisealListPage> {
 
           Expanded(
             child: Obx(() {
+              if (controller.isLoading.value) {
+                return const Center(
+                  child: CircularProgressIndicator(
+                    color: ColorConstant.primary,
+                  ),
+                );
+              }
+
+              if (controller.hasError.value) {
+                return Center(
+                  child: Text(
+                    "Failed to load petrol and diesel data",
+                    style: TextStyle(
+                      fontSize: fontSize,
+                      color: Colors.grey,
+                    ),
+                  ),
+                );
+              }
+
               final filteredList = controller.petrolAndDisealList
                   .where((e) => controller.locationId.value.isEmpty || e.locationId == controller.locationId.value)
                   .toList();
 
-              if (filteredList.isEmpty)  return  const Expanded(child: Center(child: Text("No petrol and diseal data found.")));
+              if (filteredList.isEmpty) {
+                return Center(
+                  child: Text(
+                    "No petrol and diesel data found",
+                    style: TextStyle(
+                      fontSize: fontSize,
+                      color: Colors.grey,
+                    ),
+                  ),
+                );
+              }
 
               return ListView.separated(
                 padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),

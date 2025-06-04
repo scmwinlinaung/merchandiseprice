@@ -11,8 +11,9 @@ class VegetableController extends GetxController {
   var itemId = "".obs;
   var locationId = "".obs;
   var vegetableList = <Item>[].obs;
-    var locationList = <Location>[].obs;
+  var locationList = <Location>[].obs;
   var isLoading = false.obs;
+  var hasError = false.obs;
   var vegetablePriceHistoryList = <SummaryOfItem>[].obs;
   var selectedRowIndex = (-1).obs;
 
@@ -41,24 +42,52 @@ class VegetableController extends GetxController {
   }
 
   Future<void> retrieveLocation()async {
-    final vegetableService = VegetableService();
-    locationList.value = await vegetableService.retrieveLocation();
-    setLocationId(locationList.first.id);
+    try {
+      setLoading(true);
+      hasError.value = false;
+      final vegetableService = VegetableService();
+      locationList.value = await vegetableService.retrieveLocation();
+      setLocationId(locationList.first.id);
+    } catch (e) {
+      hasError.value = true;
+    } finally {
+      setLoading(false);
+    }
     update();
 }
 
   Future<void> retrieveVegetable(String marketId, String locationId) async {
-    final vegetableService = VegetableService();
-    vegetableList.value = await vegetableService.retrieveVegetable(marketId, locationId);
+    try {
+      isLoading.value = true;
+      hasError.value = false;
+      final vegetableService = VegetableService();
+      vegetableList.value = await vegetableService.retrieveVegetable(marketId, locationId);
+    } catch (e) {
+      hasError.value = true;
+    } finally {
+      isLoading.value = false;
+    }
+    
     update();
   }
 
   Future<void> summaryOfAItemPrice(String itemId, String locationId,
       String startDate, String endDate) async {
-    final vegetableService = VegetableService();
-    final summaryOfPriceHistory = await vegetableService.summaryOfAItemPrice(
-        itemId, locationId, startDate, endDate);
-    vegetablePriceHistoryList += summaryOfPriceHistory;
+    try {
+        isLoading.value = true;
+        hasError.value = false;
+        final vegetableService = VegetableService();
+        final summaryOfPriceHistory = await vegetableService.summaryOfAItemPrice(
+            itemId, locationId, startDate, endDate);
+        vegetablePriceHistoryList += summaryOfPriceHistory;
+    } 
+    catch (e) {
+      hasError.value = true;
+    }
+    finally {
+      isLoading.value = false;
+    }
+   
     update();
   }
 }

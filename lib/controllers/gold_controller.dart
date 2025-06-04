@@ -11,6 +11,7 @@ class GoldController extends GetxController {
   var locationId = "".obs;
   var goldList = <Item>[].obs;
   var isLoading = false.obs;
+  var hasError = false.obs;
   var goldPriceHistoryList = <SummaryOfItem>[].obs;
   var selectedRowIndex = (-1).obs;
 
@@ -39,17 +40,35 @@ class GoldController extends GetxController {
   }
 
   Future<void> retrieveGold(String marketId, String locationId) async {
-    final goldService = GoldService();
-    goldList.value = await goldService.retrieveGold(marketId, locationId);
+    try{
+      isLoading.value = true;
+      hasError.value = false;
+      final goldService = GoldService();
+      goldList.value = await goldService.retrieveGold(marketId, locationId);
+    } catch (e) {
+      hasError.value = true;
+    } finally {
+      isLoading.value = false;
+    }
     update();
   }
 
   Future<void> summaryOfAItemPrice(String itemId, String locationId,
       String startDate, String endDate) async {
-    final goldService = GoldService();
-    final summaryOfPriceHistory = await goldService.summaryOfAItemPrice(
-        itemId, locationId, startDate, endDate);
-    goldPriceHistoryList += summaryOfPriceHistory;
+        
+    try {
+      isLoading.value = true;
+      hasError.value = false;
+      final goldService = GoldService();
+      final summaryOfPriceHistory = await goldService.summaryOfAItemPrice(
+      itemId, locationId, startDate, endDate);
+      goldPriceHistoryList += summaryOfPriceHistory;
+    } catch (e) {
+      hasError.value = true;
+    } finally {
+      isLoading.value = false;
+    }
+   
     update();
   }
 }

@@ -13,6 +13,7 @@ class PetrolAndDisealController extends GetxController {
   var petrolAndDisealList = <Item>[].obs;
   var locationList = <Location>[].obs;
   var isLoading = false.obs;
+  var hasError = false.obs;
   var petrolAndDisealPriceHistoryList = <SummaryOfItem>[].obs;
   var selectedRowIndex = (-1).obs;
 
@@ -41,18 +42,33 @@ class PetrolAndDisealController extends GetxController {
   }
 
   Future<void> retrievePetrolAndDiseal(String marketId, String locationId) async {
-    final petrolAndDisealService = PetrolAndDisealService();
-    petrolAndDisealList.value =
+    try {
+      setLoading(true);
+      hasError.value = false;
+          final petrolAndDisealService = PetrolAndDisealService();
+      petrolAndDisealList.value =
         await petrolAndDisealService.retrievePetrolAndDiseal(marketId, locationId);
+    } catch (e) {
+      hasError.value = true;
+    } finally {
+      setLoading(false);
+    }
     update();
   }
-
   Future<void> summaryOfAItemPrice(String itemId, String locationId,
       String startDate, String endDate) async {
-    final petrolAndDisealService = PetrolAndDisealService();
-    final summaryOfPriceHistory = await petrolAndDisealService
+    try {
+      isLoading.value = true;
+      hasError.value = false;
+      final petrolAndDisealService = PetrolAndDisealService();
+      final summaryOfPriceHistory = await petrolAndDisealService
         .summaryOfAItemPrice(itemId, locationId, startDate, endDate);
-    petrolAndDisealPriceHistoryList += summaryOfPriceHistory;
+      petrolAndDisealPriceHistoryList += summaryOfPriceHistory;
+    } catch (e) {
+      hasError.value = true;
+    } finally {
+      isLoading.value = false;
+    }
     update();
   }
   Future<void> retrieveLocation()async {

@@ -218,8 +218,8 @@ class _PetrolAndDisealHistoryPageState
                       ),
                       if (controller.isLoading.value)
                         Positioned(
-                          left: context.screenWidth * 0.42,
-                          bottom: 0,
+                          left: context.screenWidth * 0.4,
+                          bottom:controller.petrolAndDisealPriceHistoryList.isEmpty ?context.screenHeight * 0.5 :  context.screenHeight * 0.02,
                           child: const CustomLoading(),
                         ),
                     ],

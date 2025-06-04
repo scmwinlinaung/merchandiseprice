@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_animate/flutter_animate.dart';
 import 'package:get/get.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:myanmarmarketprice/constants/color_constant.dart';
@@ -32,7 +31,7 @@ class _ConverterPageState extends State<ConverterPage> {
   bool _isTopBannerLoaded = false;
   bool _isBottomBannerLoaded = false;
 
-  bool _isFromFieldEditing = true; // Track which field is being edited
+  bool _isFromFieldEditing = true;
 
   @override
   void initState() {
@@ -44,7 +43,6 @@ class _ConverterPageState extends State<ConverterPage> {
         if (controller.goldItems.isNotEmpty) {
           toGoldItemName = controller.goldItems.first.name;
         }
-        // Perform initial conversion
         _updateToCurrencyField();
       });
     });
@@ -85,17 +83,13 @@ class _ConverterPageState extends State<ConverterPage> {
     final height = MediaQuery.of(context).size.height;
     final textScaler = MediaQuery.textScalerOf(context);
 
-    // Responsive font sizes and spacing
-    final double dropdownFontSize = textScaler.scale(width * 0.045);
-    final double inputFontSize = textScaler.scale(width * 0.045);
-    final double resultFontSize = textScaler.scale(width * 0.055);
-    final double errorFontSize = textScaler.scale(width * 0.04);
+    final double dropdownFontSize = textScaler.scale(width * 0.045).clamp(12.0, 18.0);
+    final double inputFontSize = textScaler.scale(width * 0.045).clamp(12.0, 18.0);
+    final double resultFontSize = textScaler.scale(width * 0.055).clamp(14.0, 24.0);
+    final double errorFontSize = textScaler.scale(width * 0.04).clamp(12.0, 18.0);
     final double spacingHeight = height * 0.02;
 
-    if (controller.items.isEmpty ||
-        fromItemName == null ||
-        toCurrencyItemName == null ||
-        (controller.goldItems.isNotEmpty && toGoldItemName == null)) {
+    if (controller.items.isEmpty || fromItemName == null || toCurrencyItemName == null || (controller.goldItems.isNotEmpty && toGoldItemName == null)) {
       return const Center(child: CircularProgressIndicator());
     }
 
@@ -105,43 +99,36 @@ class _ConverterPageState extends State<ConverterPage> {
           SizedBox(
             width: _topBanner.size.width.toDouble(),
             height: _topBanner.size.height.toDouble(),
-            child: AdWidget(ad: _topBanner)
-                .animate()
-                .fadeIn(duration: 600.ms)
-                .slideY(begin: -0.3),
+            child: AdWidget(ad: _topBanner),
           ),
 
-        Obx(
-          () => Padding(
-            padding: EdgeInsets.only(
-              left: width * 0.65,
-              top: height * 0.18),
-            child: ToggleButtons(
-              isSelected: ['buy', 'sell'].map((e) => e == _conversionType.value).toList(),
-              onPressed: (index) {
-                setState(() {
-                  _conversionType.value = ['buy', 'sell'][index];
-                  errorMessage = '';
-                  _updateToCurrencyField();
-                });
-              },
-              borderRadius: BorderRadius.circular(8),
-              selectedColor: Colors.black,
-              color: Colors.white,
-              fillColor: ColorConstant.light,
-              children: [
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: width * 0.04),
-                  child: Text('Buy', style: TextStyle(fontSize: textScaler.scale(14))),
-                ),
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: width * 0.04),
-                  child: Text('Sell', style: TextStyle(fontSize: textScaler.scale(14))),
-                ),
-              ],
-            ),
+        Obx(() => Padding(
+          padding: EdgeInsets.only(left: width * 0.65, top: height * 0.18),
+          child: ToggleButtons(
+            isSelected: ['buy', 'sell'].map((e) => e == _conversionType.value).toList(),
+            onPressed: (index) {
+              setState(() {
+                _conversionType.value = ['buy', 'sell'][index];
+                errorMessage = '';
+                _updateToCurrencyField();
+              });
+            },
+            borderRadius: BorderRadius.circular(8),
+            selectedColor: Colors.black,
+            color: Colors.white,
+            fillColor: ColorConstant.light,
+            children: [
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: width * 0.04),
+                child: Text('Buy', style: TextStyle(fontSize: dropdownFontSize)),
+              ),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: width * 0.04),
+                child: Text('Sell', style: TextStyle(fontSize: dropdownFontSize)),
+              ),
+            ],
           ),
-        ),
+        )),
 
         Expanded(
           child: SingleChildScrollView(
@@ -154,11 +141,7 @@ class _ConverterPageState extends State<ConverterPage> {
                     padding: EdgeInsets.symmetric(vertical: height * 0.01),
                     child: Text(
                       errorMessage,
-                      style: TextStyle(
-                        color: Colors.red,
-                        fontWeight: FontWeight.bold,
-                        fontSize: errorFontSize,
-                      ),
+                      style: TextStyle(color: Colors.red, fontWeight: FontWeight.bold, fontSize: errorFontSize),
                     ),
                   ),
 
@@ -184,7 +167,7 @@ class _ConverterPageState extends State<ConverterPage> {
                   dropdownFontSize: dropdownFontSize,
                   inputFontSize: inputFontSize,
                   resultFontSize: resultFontSize,
-                ).animate().slideX(begin: -1).fadeIn(),
+                ),
 
                 SizedBox(height: spacingHeight),
 
@@ -214,7 +197,7 @@ class _ConverterPageState extends State<ConverterPage> {
                   dropdownFontSize: dropdownFontSize,
                   inputFontSize: inputFontSize,
                   resultFontSize: resultFontSize,
-                ).animate().slideX(begin: 1).fadeIn(),
+                ),
 
                 SizedBox(height: spacingHeight),
 
@@ -225,7 +208,6 @@ class _ConverterPageState extends State<ConverterPage> {
                     onCurrencyChanged: (val) {
                       setState(() {
                         toGoldItemName = val;
-                        // Gold is always a derived value, so recompute based on the "From" field
                         _updateToCurrencyField();
                       });
                     },
@@ -234,7 +216,7 @@ class _ConverterPageState extends State<ConverterPage> {
                     items: controller.goldItems.map((e) => e.name).toList(),
                     dropdownFontSize: dropdownFontSize,
                     resultFontSize: resultFontSize,
-                  ).animate(delay: 300.ms).slideX(begin: -1).fadeIn(),
+                  ),
               ],
             ),
           ),
@@ -244,10 +226,7 @@ class _ConverterPageState extends State<ConverterPage> {
           SizedBox(
             width: _bottomBanner.size.width.toDouble(),
             height: _bottomBanner.size.height.toDouble(),
-            child: AdWidget(ad: _bottomBanner)
-                .animate()
-                .fadeIn(duration: 600.ms)
-                .slideY(begin: 0.3),
+            child: AdWidget(ad: _bottomBanner),
           ),
       ],
     );
@@ -275,20 +254,20 @@ class _ConverterPageState extends State<ConverterPage> {
         padding: EdgeInsets.all(width * 0.04),
         child: Row(
           children: [
-            DropdownButton<String>(
-              value: currency,
-              onChanged: (val) => onCurrencyChanged(val!),
-              underline: const SizedBox(),
-              style: TextStyle(
-                fontSize: dropdownFontSize,
-                fontWeight: FontWeight.bold,
-                color: Colors.black,
+            Flexible(
+              child: DropdownButton<String>(
+                isExpanded: true,
+                value: currency,
+                onChanged: (val) => onCurrencyChanged(val!),
+                underline: const SizedBox(),
+                style: TextStyle(fontSize: dropdownFontSize, fontWeight: FontWeight.bold, color: Colors.black),
+                items: items.map((c) => DropdownMenuItem(
+                  value: c,
+                  child: Text(c, style: TextStyle(fontSize: dropdownFontSize)),
+                )).toList(),
               ),
-              items: items.map((c) => DropdownMenuItem(
-                value: c,
-                child: Text(c, style: TextStyle(fontSize: dropdownFontSize)),
-              )).toList(),
             ),
+
             SizedBox(width: width * 0.03),
             Expanded(
               child: controller != null
@@ -307,10 +286,10 @@ class _ConverterPageState extends State<ConverterPage> {
                   : Text(
                       value ?? "0.00",
                       textAlign: TextAlign.end,
-                      style: TextStyle(
-                        fontSize: resultFontSize,
-                        fontWeight: FontWeight.bold,
-                      ),
+                      overflow: TextOverflow.ellipsis,
+                      maxLines: 1,
+                      softWrap: false,
+                      style: TextStyle(fontSize: resultFontSize, fontWeight: FontWeight.bold),
                     ),
             ),
           ],

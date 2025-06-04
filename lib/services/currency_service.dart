@@ -5,7 +5,6 @@ import '../common/utils/app_config.dart';
 
 class CurrencyService extends ApiService {
   Future<List<Item>> retrieveCurrency(String marketId, String locationId) async {
-    try {
       final result = await dio.get(
         "${AppConfig.shared.apiHttp}/allItemWithLatestPrice",
         queryParameters: {
@@ -14,11 +13,7 @@ class CurrencyService extends ApiService {
         },
       );
       return (result.data as Iterable).map((e) => Item.fromJson(e)).toList();
-    } catch (e, stackTrace) {
-      print("❌ Error retrieving currency list: $e");
-      print(stackTrace);
-      return [];
-    }
+  
   }
 
   Future<List<SummaryOfItem>> summaryOfAItemPrice(

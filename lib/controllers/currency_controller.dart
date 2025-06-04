@@ -10,6 +10,7 @@ class CurrencyController extends GetxController {
   var locationId = "".obs;
   var currencyList = <Item>[].obs;
   var isLoading = false.obs;
+  var hasError = false.obs;
   var currencyPriceHistoryList = <SummaryOfItem>[].obs;
   var selectedRowIndex = (-1).obs;
 
@@ -38,17 +39,34 @@ class CurrencyController extends GetxController {
   }
 
   Future<void> retrieveCurrency(String marketId, String locationId) async {
-    final currencyService = CurrencyService();
-    currencyList.value = await currencyService.retrieveCurrency(marketId, locationId);
+    try {
+      isLoading.value = true;
+      hasError.value = false;
+      final currencyService = CurrencyService();
+      currencyList.value = await currencyService.retrieveCurrency(marketId, locationId);
+    } catch (e) {
+      isLoading.value = false;
+      hasError.value = true;
+    } finally {
+      isLoading.value = false;
+    }
     update();
   }
 
   Future<void> summaryOfAItemPrice(String itemId, String locationId,
       String startDate, String endDate) async {
-    final currencyService = CurrencyService();
-    final summaryOfPriceHistory = await currencyService.summaryOfAItemPrice(
-        itemId, locationId, startDate, endDate);
-    currencyPriceHistoryList += summaryOfPriceHistory;
+    try {
+      isLoading.value = true;
+      hasError.value = false;
+      final currencyService = CurrencyService();
+      final summaryOfPriceHistory = await currencyService.summaryOfAItemPrice(
+      itemId, locationId, startDate, endDate);
+      currencyPriceHistoryList += summaryOfPriceHistory;
+    } catch (e) {
+      hasError.value = true;
+    } finally {
+      isLoading.value = false;
+    }
     update();
   }
 }
