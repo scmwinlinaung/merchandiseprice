@@ -1,6 +1,7 @@
 import 'dart:io';
 
 class AdHelper {
+  // test ad unit IDs ca-app-pub-3940256099942544/6300978111
   static String get banner1Id {
     if (Platform.isAndroid) {
       return 'ca-app-pub-5381552973021157/5146203247';
