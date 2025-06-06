@@ -27,6 +27,7 @@ void main() async {
   final box = await _initHiveData();
   AppService appService = AppService();
   // generating jwt token
+  await box.delete(AppConstant.jwtSecureToken);
   final token = await appService.generateToken();
   box.put(AppConstant.jwtSecureToken, token);
   runApp(const MyApp());
