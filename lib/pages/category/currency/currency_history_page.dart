@@ -47,11 +47,14 @@ class _CurrencyHistoryPageState extends State<CurrencyHistoryPage> {
       final currencyController = Get.find<CurrencyController>();
       currencyController.setLoading(true);
       debounce = Timer(const Duration(milliseconds: 500), () async {
-        currencyController.setEndDate(currencyController.startDate.value);
+        currencyController.setEndDate(DateFormation()
+            .convertDateToYYYYMMDDString(DateFormation()
+                .generateSpecifiedDaysBefore(
+                    currencyController.startDate.value, days: 1)));
         currencyController.setStartDate(DateFormation()
             .convertDateToYYYYMMDDString(DateFormation()
                 .generateSpecifiedDaysBefore(
-                    currencyController.startDate.value)));
+                    currencyController.startDate.value, days: 5)));
 
         await currencyController.summaryOfAItemPrice(
           currencyController.itemId.value,
@@ -87,7 +90,7 @@ class _CurrencyHistoryPageState extends State<CurrencyHistoryPage> {
             state.controller?.currencyPriceHistoryList.value = [];
             state.controller?.setStartDate(DateFormation()
                 .convertDateToYYYYMMDDString(DateFormation()
-                    .generateSpecifiedDaysBefore(DateTime.now().toString())));
+                    .generateSpecifiedDaysBefore(DateTime.now().toString(),days: 5)));
             state.controller?.setEndDate(
                 DateFormation().convertDateToYYYYMMDDString(DateTime.now()));
             state.controller?.setItemId(arguments["itemId"]);

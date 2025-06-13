@@ -55,11 +55,14 @@ class _VegetableHistoryPageState extends State<VegetableHistoryPage> {
       final vegetableController = Get.find<VegetableController>();
       vegetableController.setLoading(true);
       debounce = Timer(const Duration(milliseconds: 500), () async {
-        vegetableController.setEndDate(vegetableController.startDate.value);
+        vegetableController.setEndDate(DateFormation()
+            .convertDateToYYYYMMDDString(DateFormation()
+                .generateSpecifiedDaysBefore(
+                    vegetableController.startDate.value, days: 1)));
         vegetableController.setStartDate(DateFormation()
             .convertDateToYYYYMMDDString(DateFormation()
                 .generateSpecifiedDaysBefore(
-                    vegetableController.startDate.value)));
+                    vegetableController.startDate.value,days: 5)));
         await vegetableController.summaryOfAItemPrice(
           vegetableController.itemId.value,
           vegetableController.locationId.value,
@@ -105,7 +108,7 @@ class _VegetableHistoryPageState extends State<VegetableHistoryPage> {
                   state.controller?.vegetablePriceHistoryList.value = [];
                   state.controller?.setStartDate(DateFormation()
                       .convertDateToYYYYMMDDString(DateFormation()
-                          .generateSpecifiedDaysBefore(DateTime.now().toString())));
+                          .generateSpecifiedDaysBefore(DateTime.now().toString(),days:5)));
                   state.controller?.setEndDate(
                       DateFormation().convertDateToYYYYMMDDString(DateTime.now()));
                   state.controller?.setItemId(arguments["itemId"]);

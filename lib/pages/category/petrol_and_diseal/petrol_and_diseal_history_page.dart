@@ -61,11 +61,14 @@ class _PetrolAndDisealHistoryPageState
       petrolAndDisealController.setLoading(true);
       debounce = Timer(const Duration(milliseconds: 500), () async {
         petrolAndDisealController
-            .setEndDate(petrolAndDisealController.startDate.value);
+            .setEndDate(DateFormation()
+            .convertDateToYYYYMMDDString(DateFormation()
+                .generateSpecifiedDaysBefore(
+                    petrolAndDisealController.startDate.value, days: 1)));
         petrolAndDisealController.setStartDate(DateFormation()
             .convertDateToYYYYMMDDString(DateFormation()
                 .generateSpecifiedDaysBefore(
-                    petrolAndDisealController.startDate.value)));
+                    petrolAndDisealController.startDate.value,days: 5)));
 
         await petrolAndDisealController.summaryOfAItemPrice(
           petrolAndDisealController.itemId.value,
@@ -113,7 +116,7 @@ class _PetrolAndDisealHistoryPageState
                   state.controller?.setStartDate(DateFormation()
                       .convertDateToYYYYMMDDString(DateFormation()
                           .generateSpecifiedDaysBefore(
-                              DateTime.now().toString())));
+                              DateTime.now().toString(),days: 5)));
                   state.controller?.setEndDate(
                       DateFormation().convertDateToYYYYMMDDString(DateTime.now()));
                   state.controller?.setItemId(arguments["itemId"]);

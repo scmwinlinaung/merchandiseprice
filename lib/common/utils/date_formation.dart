@@ -21,10 +21,16 @@ DateTime convertStringToYYYYMMDDHHMMSS(String dateString) {
     }
   }
 
-  DateTime generateSpecifiedDaysBefore(String date) {
+  DateTime generateSpecifiedDaysBefore(String date, {int days = 5}) {
     DateTime parsedDate = DateTime.parse(date);
-    DateTime specifiedDaysBefore = parsedDate.subtract(const Duration(days: 5));
+    DateTime specifiedDaysBefore = parsedDate.subtract( Duration(days: days));
     return specifiedDaysBefore;
+  }
+
+  DateTime generateSpecifiedDaysAfter(String date, {int days = 5}) {
+    DateTime parsedDate = DateTime.parse(date);
+    DateTime specifiedDaysAfter = parsedDate.add(Duration(days: days));
+    return specifiedDaysAfter;
   }
 
   String convertDateToYYYYMMDDString(DateTime dateTime) {
