@@ -5,4 +5,5 @@ class AppConstant {
   static const String host ="merchandiseprice-api.onrender.com/";
   static const String port = "";
   static const String appName = "MyanMarket";
+  static const String privacyPolicyUrl = "http://www.myanmarket.site/";
 }

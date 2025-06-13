@@ -60,6 +60,13 @@ class CategoryItem extends StatelessWidget {
           decoration: BoxDecoration(
             color: ColorConstant.primary.withOpacity(0.1),
             borderRadius: BorderRadius.circular(15),
+             boxShadow: [
+                                  BoxShadow(
+                                    color: ColorConstant.primary.withOpacity(0.1),
+                                    blurRadius: 15,
+                                    offset: const Offset(0, 8),
+                                  ),
+                                ],
           ),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.center,
