@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:get/get.dart';
 import 'package:myanmarmarketprice/constants/ad_helper.dart';
+import 'package:myanmarmarketprice/constants/app_constant.dart';
 import 'package:myanmarmarketprice/pages/category/widgets/category_item.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
+import 'package:url_launcher/url_launcher.dart'; // Import url_launcher
 
 import '../../controllers/category_controller.dart';
 
@@ -30,7 +32,7 @@ class _CategoryPageState extends State<CategoryPage> {
     )..load();
 
     _bottomBanner = BannerAd(
-      adUnitId: AdHelper.banner3Id, // Use a different ad unit ID for the bottom banner
+      adUnitId: AdHelper.banner3Id,
       size: AdSize.banner,
       request: const AdRequest(),
       listener: BannerAdListener(
@@ -107,6 +109,36 @@ class _CategoryPageState extends State<CategoryPage> {
                             .fadeIn(duration: 600.ms)
                             .slideY(begin: 0.3),
                       ),
+                    // Privacy Policy button
+                    const SizedBox(height: 10),
+                    TextButton(
+                      onPressed: () async {
+                        final url = Uri.parse(AppConstant.privacyPolicyUrl);
+                          if (!await launchUrl(
+                                    url,
+                                    mode: LaunchMode.externalApplication,
+                                  )) {
+                          Get.snackbar(
+                            'Error',
+                            'Could not open Privacy Policy',
+                            snackPosition: SnackPosition.BOTTOM,
+                          );
+                        }
+                      },
+                      child:const Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Icon(Icons.privacy_tip, color: Colors.blue),
+                          SizedBox(width: 8),
+                           Text(
+                            'Privacy Policy',
+                            style: TextStyle(
+                              color: Colors.blue,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
                   ],
                 ),
               ),
