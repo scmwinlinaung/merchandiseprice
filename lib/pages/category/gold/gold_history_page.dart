@@ -46,10 +46,13 @@ class _GoldHistoryPageState extends State<GoldHistoryPage> {
       final goldController = Get.find<GoldController>();
       goldController.setLoading(true);
       debounce = Timer(const Duration(milliseconds: 500), () async {
-        goldController.setEndDate(goldController.startDate.value);
+        goldController.setEndDate(DateFormation()
+            .convertDateToYYYYMMDDString(DateFormation()
+                .generateSpecifiedDaysBefore(
+                    goldController.startDate.value, days: 1)));
         goldController.setStartDate(DateFormation().convertDateToYYYYMMDDString(
             DateFormation().generateSpecifiedDaysBefore(
-                goldController.startDate.value)));
+                goldController.startDate.value,days: 5)));
         await goldController.summaryOfAItemPrice(
           goldController.itemId.value,
           goldController.locationId.value,
@@ -85,7 +88,7 @@ class _GoldHistoryPageState extends State<GoldHistoryPage> {
             state.controller?.goldPriceHistoryList.value = [];
             state.controller?.setStartDate(DateFormation()
                 .convertDateToYYYYMMDDString(DateFormation()
-                    .generateSpecifiedDaysBefore(DateTime.now().toString())));
+                    .generateSpecifiedDaysBefore(DateTime.now().toString(),days: 5)));
             state.controller
                 ?.setEndDate(DateFormation().convertDateToYYYYMMDDString(DateTime.now()));
             state.controller?.setItemId(arguments["itemId"]);
