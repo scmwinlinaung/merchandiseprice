@@ -20,9 +20,9 @@ void main() async {
   // String baseHttpUrl = dotenv.env['BASEHTTPURL']!;
   AppConfig.create(
       appName: AppConstant.appName,
-      apiHttp: "https://merchandiseprice-api.onrender.com/api/v1",
+      // apiHttp: "https://merchandiseprice-api.onrender.com/api/v1",
       //apiHttp: "http://192.168.1.130:7000/api/v1",
-      //apiHttp: "http://${AppConstant.host}:${AppConstant.port}/api/v1",
+      apiHttp: "http://${AppConstant.host}:${AppConstant.port}/api/v1",
       apiWebsocket: "",
       flavor: Flavor.dev,
       session: 6000);

@@ -18,7 +18,7 @@ class SummaryOfItem {
         name: json["name"] ?? "",
         unit: json["unit"] ?? "",
         date: DateFormation().convertStringToYYYYMMDDHHMMSS(json["date"] ?? ""),
-        priceHistory: List.from(json["priceHistory"])
+        priceHistory: List.from(json["priceHistory"] ?? [])
             .map((e) => Item.fromJson(e))
             .toList());
   }
