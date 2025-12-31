@@ -4,8 +4,17 @@ import '../common/utils/app_config.dart';
 
 class CategoryService extends ApiService {
   Future<List<Market>> retrieveMarket() async {
-    final result = await dio.get("${AppConfig.shared.apiHttp}/market");
+    try {
+      print("CategoryService: Fetching markets from ${AppConfig.shared.apiHttp}/market");
+      final result = await dio.get("${AppConfig.shared.apiHttp}/market");
+      print("CategoryService: Received ${result.data}");
 
-    return (result.data as Iterable).map((e) => Market.fromJson(e)).toList();
+      final markets = (result.data as Iterable).map((e) => Market.fromJson(e)).toList();
+      print("CategoryService: Parsed ${markets.length} markets");
+      return markets;
+    } catch (e) {
+      print("CategoryService: Error fetching markets - $e");
+      rethrow;
+    }
   }
 }

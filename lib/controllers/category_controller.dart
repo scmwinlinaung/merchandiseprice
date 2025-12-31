@@ -34,8 +34,15 @@ class CategoryController extends GetxController {
   }
 
   Future<void> retrieveMarket() async {
-    final categoryService = CategoryService();
-    categoryList.value = await categoryService.retrieveMarket();
-    update();
+    try {
+      final categoryService = CategoryService();
+      categoryList.value = await categoryService.retrieveMarket();
+      print("CategoryController: Loaded ${categoryList.length} categories");
+      update();
+    } catch (e) {
+      print("CategoryController: Error - $e");
+      categoryList.value = [];
+      update();
+    }
   }
 }

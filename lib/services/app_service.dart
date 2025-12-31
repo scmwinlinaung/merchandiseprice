@@ -8,8 +8,9 @@ class AppService {
     try {
       print("Generating token...");
       final result = await dio.get("${AppConfig.shared.apiHttp}/generateToken");
+      print("result.data[] = ${result.data["token"]} ");
       return result.data["token"] as String;
-    } catch(e) {
+    } catch (e) {
       print("Error generating token: $e");
       return "";
     }
