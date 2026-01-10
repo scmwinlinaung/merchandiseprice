@@ -16,12 +16,31 @@ class CurrencyListPage extends StatefulWidget {
 }
 
 class _CurrencyListPageState extends State<CurrencyListPage> {
-  final BannerAd topBanner = BannerAd(
-    adUnitId: AdHelper.banner1Id,
-    size: AdSize.banner,
-    request: const AdRequest(),
-    listener: const BannerAdListener(),
-  )..load();
+  BannerAd? topBanner;
+
+  @override
+  void initState() {
+    super.initState();
+
+    // Only load ads on supported platforms (Android and iOS)
+    if (AdHelper.isSupportedPlatform) {
+      final bannerId = AdHelper.banner1Id;
+      if (bannerId != null) {
+        topBanner = BannerAd(
+          adUnitId: bannerId,
+          size: AdSize.banner,
+          request: const AdRequest(),
+          listener: const BannerAdListener(),
+        )..load();
+      }
+    }
+  }
+
+  @override
+  void dispose() {
+    topBanner?.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -59,11 +78,12 @@ class _CurrencyListPageState extends State<CurrencyListPage> {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
-                SizedBox(
-                  width: topBanner.size.width.toDouble(),
-                  height: topBanner.size.height.toDouble(),
-                  child: AdWidget(ad: topBanner),
-                ),
+                if (topBanner != null)
+                  SizedBox(
+                    width: topBanner!.size.width.toDouble(),
+                    height: topBanner!.size.height.toDouble(),
+                    child: AdWidget(ad: topBanner!),
+                  ),
                 Container(
                   margin: EdgeInsets.only(
                     left: size.width * 0.03,

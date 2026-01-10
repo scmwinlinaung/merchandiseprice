@@ -25,8 +25,14 @@ class _VegetableListPageState extends State<VegetableListPage> {
   }
 
   void _loadBannerAd() {
+    // Only load ads on supported platforms (Android and iOS)
+    if (!AdHelper.isSupportedPlatform) return;
+
+    final bannerId = AdHelper.banner1Id;
+    if (bannerId == null) return;
+
     _bannerAd = BannerAd(
-      adUnitId: AdHelper.banner1Id,
+      adUnitId: bannerId,
       size: AdSize.banner,
       request: const AdRequest(),
       listener: BannerAdListener(

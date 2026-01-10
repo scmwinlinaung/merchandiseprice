@@ -16,22 +16,29 @@ class GoldListPage extends StatefulWidget {
 }
 
 class _GoldListPageState extends State<GoldListPage> {
-  late final BannerAd _topBanner;
+  BannerAd? _topBanner;
 
   @override
   void initState() {
     super.initState();
-    _topBanner = BannerAd(
-      adUnitId: AdHelper.banner1Id,
-      size: AdSize.banner,
-      request: const AdRequest(),
-      listener: const BannerAdListener(),
-    )..load();
+
+    // Only load ads on supported platforms (Android and iOS)
+    if (AdHelper.isSupportedPlatform) {
+      final bannerId = AdHelper.banner1Id;
+      if (bannerId != null) {
+        _topBanner = BannerAd(
+          adUnitId: bannerId,
+          size: AdSize.banner,
+          request: const AdRequest(),
+          listener: const BannerAdListener(),
+        )..load();
+      }
+    }
   }
 
   @override
   void dispose() {
-    _topBanner.dispose();
+    _topBanner?.dispose();
     super.dispose();
   }
 
@@ -79,11 +86,12 @@ class _GoldListPageState extends State<GoldListPage> {
             return Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                SizedBox(
-                  width: _topBanner.size.width.toDouble(),
-                  height: _topBanner.size.height.toDouble(),
-                  child: AdWidget(ad: _topBanner),
-                ),
+                if (_topBanner != null)
+                  SizedBox(
+                    width: _topBanner!.size.width.toDouble(),
+                    height: _topBanner!.size.height.toDouble(),
+                    child: AdWidget(ad: _topBanner!),
+                  ),
                 Container(
                   margin: EdgeInsets.only(
                     left: size.width * 0.03,

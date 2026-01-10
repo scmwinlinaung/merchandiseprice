@@ -26,8 +26,8 @@ class _ConverterPageState extends State<ConverterPage> {
 
   final RxString _conversionType = 'buy'.obs;
 
-  late final BannerAd _topBanner;
-  late final BannerAd _bottomBanner;
+  BannerAd? _topBanner;
+  BannerAd? _bottomBanner;
   bool _isTopBannerLoaded = false;
   bool _isBottomBannerLoaded = false;
 
@@ -47,33 +47,43 @@ class _ConverterPageState extends State<ConverterPage> {
       });
     });
 
-    _topBanner = BannerAd(
-      adUnitId: AdHelper.banner1Id,
-      size: AdSize.banner,
-      request: const AdRequest(),
-      listener: BannerAdListener(
-        onAdLoaded: (_) => setState(() => _isTopBannerLoaded = true),
-        onAdFailedToLoad: (_, __) => setState(() => _isTopBannerLoaded = false),
-      ),
-    )..load();
+    // Only load ads on supported platforms (Android and iOS)
+    if (AdHelper.isSupportedPlatform) {
+      final banner1Id = AdHelper.banner1Id;
+      final banner3Id = AdHelper.banner3Id;
 
-    _bottomBanner = BannerAd(
-      adUnitId: AdHelper.banner3Id,
-      size: AdSize.banner,
-      request: const AdRequest(),
-      listener: BannerAdListener(
-        onAdLoaded: (_) => setState(() => _isBottomBannerLoaded = true),
-        onAdFailedToLoad: (_, __) => setState(() => _isBottomBannerLoaded = false),
-      ),
-    )..load();
+      if (banner1Id != null) {
+        _topBanner = BannerAd(
+          adUnitId: banner1Id,
+          size: AdSize.banner,
+          request: const AdRequest(),
+          listener: BannerAdListener(
+            onAdLoaded: (_) => setState(() => _isTopBannerLoaded = true),
+            onAdFailedToLoad: (_, __) => setState(() => _isTopBannerLoaded = false),
+          ),
+        )..load();
+      }
+
+      if (banner3Id != null) {
+        _bottomBanner = BannerAd(
+          adUnitId: banner3Id,
+          size: AdSize.banner,
+          request: const AdRequest(),
+          listener: BannerAdListener(
+            onAdLoaded: (_) => setState(() => _isBottomBannerLoaded = true),
+            onAdFailedToLoad: (_, __) => setState(() => _isBottomBannerLoaded = false),
+          ),
+        )..load();
+      }
+    }
   }
 
   @override
   void dispose() {
     fromAmountController.dispose();
     toCurrencyAmountController.dispose();
-    _topBanner.dispose();
-    _bottomBanner.dispose();
+    _topBanner?.dispose();
+    _bottomBanner?.dispose();
     super.dispose();
   }
 
@@ -95,11 +105,11 @@ class _ConverterPageState extends State<ConverterPage> {
 
     return Column(
       children: [
-        if (_isTopBannerLoaded)
+        if (_isTopBannerLoaded && _topBanner != null)
           SizedBox(
-            width: _topBanner.size.width.toDouble(),
-            height: _topBanner.size.height.toDouble(),
-            child: AdWidget(ad: _topBanner),
+            width: _topBanner!.size.width.toDouble(),
+            height: _topBanner!.size.height.toDouble(),
+            child: AdWidget(ad: _topBanner!),
           ),
 
         Obx(() => Padding(
@@ -222,11 +232,11 @@ class _ConverterPageState extends State<ConverterPage> {
           ),
         ),
 
-        if (_isBottomBannerLoaded)
+        if (_isBottomBannerLoaded && _bottomBanner != null)
           SizedBox(
-            width: _bottomBanner.size.width.toDouble(),
-            height: _bottomBanner.size.height.toDouble(),
-            child: AdWidget(ad: _bottomBanner),
+            width: _bottomBanner!.size.width.toDouble(),
+            height: _bottomBanner!.size.height.toDouble(),
+            child: AdWidget(ad: _bottomBanner!),
           ),
       ],
     );

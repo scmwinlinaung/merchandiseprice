@@ -24,18 +24,24 @@ class _CurrencyHistoryPageState extends State<CurrencyHistoryPage> {
   final scrollController = ScrollController();
   Timer? debounce;
 
-  late final BannerAd topBanner;
+  BannerAd? topBanner;
 
   @override
   void initState() {
     scrollController.addListener(onScroll);
 
-    topBanner = BannerAd(
-      adUnitId: AdHelper.banner2Id,
-      size: AdSize.banner,
-      request: const AdRequest(),
-      listener: const BannerAdListener(),
-    )..load();
+    // Only load ads on supported platforms (Android and iOS)
+    if (AdHelper.isSupportedPlatform) {
+      final bannerId = AdHelper.banner2Id;
+      if (bannerId != null) {
+        topBanner = BannerAd(
+          adUnitId: bannerId,
+          size: AdSize.banner,
+          request: const AdRequest(),
+          listener: const BannerAdListener(),
+        )..load();
+      }
+    }
 
     super.initState();
   }
@@ -71,7 +77,7 @@ class _CurrencyHistoryPageState extends State<CurrencyHistoryPage> {
   void dispose() {
     scrollController.dispose();
     debounce?.cancel();
-    topBanner.dispose();
+    topBanner?.dispose();
     super.dispose();
   }
 
@@ -109,11 +115,12 @@ class _CurrencyHistoryPageState extends State<CurrencyHistoryPage> {
               children: [
                 Column(
                   children: [
-                    SizedBox(
-                      width: topBanner.size.width.toDouble(),
-                      height: topBanner.size.height.toDouble(),
-                      child: AdWidget(ad: topBanner),
-                    ),
+                    if (topBanner != null)
+                      SizedBox(
+                        width: topBanner!.size.width.toDouble(),
+                        height: topBanner!.size.height.toDouble(),
+                        child: AdWidget(ad: topBanner!),
+                      ),
                     Expanded(
                       child: ListView.builder(
                         controller: scrollController,

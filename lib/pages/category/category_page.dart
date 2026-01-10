@@ -17,38 +17,49 @@ class CategoryPage extends StatefulWidget {
 }
 
 class _CategoryPageState extends State<CategoryPage> {
-  late final BannerAd _topBanner;
-  late final BannerAd _bottomBanner;
+  BannerAd? _topBanner;
+  BannerAd? _bottomBanner;
   bool _isBottomBannerLoaded = false;
 
   @override
   void initState() {
     super.initState();
-    _topBanner = BannerAd(
-      adUnitId: AdHelper.banner1Id,
-      size: AdSize.banner,
-      request: const AdRequest(),
-      listener: const BannerAdListener(),
-    )..load();
 
-    _bottomBanner = BannerAd(
-      adUnitId: AdHelper.banner3Id,
-      size: AdSize.banner,
-      request: const AdRequest(),
-      listener: BannerAdListener(
-        onAdLoaded: (_) => setState(() => _isBottomBannerLoaded = true),
-        onAdFailedToLoad: (ad, error) {
-          ad.dispose();
-          setState(() => _isBottomBannerLoaded = false);
-        },
-      ),
-    )..load();
+    // Only load ads on supported platforms (Android and iOS)
+    if (AdHelper.isSupportedPlatform) {
+      final banner1Id = AdHelper.banner1Id;
+      final banner3Id = AdHelper.banner3Id;
+
+      if (banner1Id != null) {
+        _topBanner = BannerAd(
+          adUnitId: banner1Id,
+          size: AdSize.banner,
+          request: const AdRequest(),
+          listener: const BannerAdListener(),
+        )..load();
+      }
+
+      if (banner3Id != null) {
+        _bottomBanner = BannerAd(
+          adUnitId: banner3Id,
+          size: AdSize.banner,
+          request: const AdRequest(),
+          listener: BannerAdListener(
+            onAdLoaded: (_) => setState(() => _isBottomBannerLoaded = true),
+            onAdFailedToLoad: (ad, error) {
+              ad.dispose();
+              setState(() => _isBottomBannerLoaded = false);
+            },
+          ),
+        )..load();
+      }
+    }
   }
 
   @override
   void dispose() {
-    _topBanner.dispose();
-    _bottomBanner.dispose();
+    _topBanner?.dispose();
+    _bottomBanner?.dispose();
     super.dispose();
   }
 
@@ -100,11 +111,11 @@ class _CategoryPageState extends State<CategoryPage> {
                     // Add spacing before the bottom banner
                     const SizedBox(height: 10),
                     // Bottom banner ad
-                    if (_isBottomBannerLoaded)
+                    if (_isBottomBannerLoaded && _bottomBanner != null)
                       SizedBox(
-                        width: _bottomBanner.size.width.toDouble(),
-                        height: _bottomBanner.size.height.toDouble(),
-                        child: AdWidget(ad: _bottomBanner)
+                        width: _bottomBanner!.size.width.toDouble(),
+                        height: _bottomBanner!.size.height.toDouble(),
+                        child: AdWidget(ad: _bottomBanner!)
                             .animate()
                             .fadeIn(duration: 600.ms)
                             .slideY(begin: 0.3),
