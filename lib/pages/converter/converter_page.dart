@@ -277,13 +277,20 @@ class _ConverterPageState extends State<ConverterPage> {
                   return DropdownMenuItem(
                     value: c,
                     child: Row(
-                      mainAxisSize: MainAxisSize.min,
                       children: [
                         if (flag != null) ...[
                           Text(flag, style: TextStyle(fontSize: dropdownFontSize)),
                           SizedBox(width: width * 0.02),
                         ],
-                        Text(c, style: TextStyle(fontSize: dropdownFontSize)),
+                        Expanded(
+                          child: Text(
+                            c,
+                            style: TextStyle(fontSize: dropdownFontSize),
+                            overflow: TextOverflow.ellipsis,
+                            maxLines: 1,
+                            softWrap: false,
+                          ),
+                        ),
                       ],
                     ),
                   );
