@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:myanmarmarketprice/constants/color_constant.dart';
+import 'package:myanmarmarketprice/common/utils/currency_flag.dart';
 
 import '../../controllers/converter_controller.dart';
 import '../../constants/ad_helper.dart';
@@ -261,10 +262,22 @@ class _ConverterPageState extends State<ConverterPage> {
                 onChanged: (val) => onCurrencyChanged(val!),
                 underline: const SizedBox(),
                 style: TextStyle(fontSize: dropdownFontSize, fontWeight: FontWeight.bold, color: Colors.black),
-                items: items.map((c) => DropdownMenuItem(
-                  value: c,
-                  child: Text(c, style: TextStyle(fontSize: dropdownFontSize)),
-                )).toList(),
+                items: items.map((c) {
+                  final flag = CurrencyFlag.emojiOf(c);
+                  return DropdownMenuItem(
+                    value: c,
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        if (flag != null) ...[
+                          Text(flag, style: TextStyle(fontSize: dropdownFontSize)),
+                          SizedBox(width: width * 0.02),
+                        ],
+                        Text(c, style: TextStyle(fontSize: dropdownFontSize)),
+                      ],
+                    ),
+                  );
+                }).toList(),
               ),
             ),
 

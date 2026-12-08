@@ -4,6 +4,7 @@ import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:myanmarmarketprice/common/routes/route_names.dart';
 import 'package:myanmarmarketprice/constants/ad_helper.dart';
 import 'package:myanmarmarketprice/constants/color_constant.dart';
+import 'package:myanmarmarketprice/common/utils/currency_flag.dart';
 import 'package:myanmarmarketprice/controllers/currency_controller.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:myanmarmarketprice/models/item.dart';
@@ -154,13 +155,21 @@ class _CurrencyListPageState extends State<CurrencyListPage> {
                                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                 children: [
                                   Expanded(
-                                    child: Text(
-                                      item.name,
-                                      style: TextStyle(
-                                        fontSize: fontSize,
-                                        color: Colors.black,
-                                      ),
-                                      overflow: TextOverflow.ellipsis,
+                                    child: Row(
+                                      children: [
+                                        _buildFlag(item.name, fontSize),
+                                        SizedBox(width: size.width * 0.015),
+                                        Expanded(
+                                          child: Text(
+                                            item.name,
+                                            style: TextStyle(
+                                              fontSize: fontSize,
+                                              color: Colors.black,
+                                            ),
+                                            overflow: TextOverflow.ellipsis,
+                                          ),
+                                        ),
+                                      ],
                                     ),
                                   ),
                                   Expanded(
@@ -290,6 +299,12 @@ class _CurrencyListPageState extends State<CurrencyListPage> {
         ],
       ),
     );
+  }
+
+  Widget _buildFlag(String currencyCode, double fontSize) {
+    final flag = CurrencyFlag.emojiOf(currencyCode);
+    if (flag == null) return const SizedBox.shrink();
+    return Text(flag, style: TextStyle(fontSize: fontSize * 1.1));
   }
 
   Widget _buildStatusIcon(Status status) {

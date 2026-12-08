@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:myanmarmarketprice/common/extensions/context_extension.dart';
+import 'package:myanmarmarketprice/common/utils/currency_flag.dart';
 import 'package:myanmarmarketprice/common/utils/date_formation.dart';
 import 'package:myanmarmarketprice/common/widgets/custom_data_table.dart';
 import 'package:myanmarmarketprice/common/widgets/custom_loading.dart';
@@ -141,21 +142,42 @@ class _CurrencyHistoryPageState extends State<CurrencyHistoryPage> {
                                                 ColorConstant.primary.withOpacity(0.5),
                                             ),
                                            
-                                            child:Text(
-                                            currencyController
-                                                .currencyPriceHistoryList[j]
-                                                .name,
-                                            style: Theme.of(context)
-                                                .textTheme
-                                                .titleLarge
-                                                ?.copyWith(
-                                                  fontSize: MediaQuery.textScalerOf(context).scale(
-                                                    Theme.of(context).textTheme.titleLarge?.fontSize ?? 20,
-                                                  ),
-                                                  color: Colors.black,
+                                            child:Row(
+                                              mainAxisSize: MainAxisSize.min,
+                                              children: [
+                                                Builder(builder: (_) {
+                                                  final flag = CurrencyFlag
+                                                      .emojiOf(currencyController
+                                                          .currencyPriceHistoryList[j]
+                                                          .name);
+                                                  return Text(
+                                                    flag ?? '',
+                                                    style: TextStyle(
+                                                      fontSize: MediaQuery.textScalerOf(context).scale(
+                                                        Theme.of(context).textTheme.titleLarge?.fontSize ?? 20,
+                                                      ),
+                                                      color: Colors.black,
+                                                    ),
+                                                  );
+                                                }),
+                                                const SizedBox(width: 6),
+                                                Text(
+                                                  currencyController
+                                                      .currencyPriceHistoryList[j]
+                                                      .name,
+                                                  style: Theme.of(context)
+                                                      .textTheme
+                                                      .titleLarge
+                                                      ?.copyWith(
+                                                        fontSize: MediaQuery.textScalerOf(context).scale(
+                                                          Theme.of(context).textTheme.titleLarge?.fontSize ?? 20,
+                                                        ),
+                                                        color: Colors.black,
+                                                      ),
                                                 ),
+                                              ],
+                                            ),
                                           ),
-                                        ),
                                         const SizedBox(width: 10),
                                         Text(
                                           DateFormation()
