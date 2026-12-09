@@ -6,6 +6,7 @@ class CategoryConstant {
     Icons.oil_barrel,
     Icons.attach_money,
     Icons.local_grocery_store,
+    Icons.account_balance,
   ];
 
   static const List<String> currencyHeader = [

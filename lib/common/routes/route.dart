@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:myanmarmarketprice/common/routes/route_names.dart';
+import 'package:myanmarmarketprice/pages/category/cbm/cbm_list_page.dart';
 import 'package:myanmarmarketprice/pages/category/currency/currency_history_page.dart';
 import 'package:myanmarmarketprice/pages/category/currency/currency_list_page.dart';
 import 'package:myanmarmarketprice/pages/category/gold/gold_list_page.dart';
@@ -20,6 +21,7 @@ class RoutePage {
         const CurrencyListPage(),
     MerchandisePriceRoute.currencyHistory: (context) =>
         const CurrencyHistoryPage(),
+    MerchandisePriceRoute.cbmListing: (context) => const CbmListPage(),
     MerchandisePriceRoute.goldListing: (context) => const GoldListPage(),
     MerchandisePriceRoute.goldHistory: (context) => const GoldHistoryPage(),
     MerchandisePriceRoute.vegetableListing: (context) =>

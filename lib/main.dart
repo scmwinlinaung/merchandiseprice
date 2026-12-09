@@ -28,10 +28,12 @@ void main() async {
       session: 6000);
   final box = await _initHiveData();
   AppService appService = AppService();
-  // generating jwt token
-  await box.delete(AppConstant.jwtSecureToken);
-  final token = await appService.generateToken();
-  box.put(AppConstant.jwtSecureToken, token);
+  // Reuse the stored refresh token when possible; fall back to issuing a
+  // brand new token pair. Both paths persist the access + refresh tokens.
+  final token = await appService.refreshToken() ?? await appService.generateToken();
+  if (token.isNotEmpty) {
+    box.put(AppConstant.jwtSecureToken, token);
+  }
   runApp(const MyApp());
 }
 

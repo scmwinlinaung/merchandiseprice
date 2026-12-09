@@ -45,6 +45,9 @@ class CategoryItem extends StatelessWidget {
           case "Petrol And Diseal Price":
             Navigator.pushNamed(context, MerchandisePriceRoute.petrolAndDisealListing, arguments: id);
             break;
+          case "CBM Official Rate":
+            Navigator.pushNamed(context, MerchandisePriceRoute.cbmListing, arguments: id);
+            break;
         }
       },
       child: Card(
