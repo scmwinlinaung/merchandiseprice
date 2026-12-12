@@ -3,7 +3,6 @@ import 'package:get/get.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:myanmarmarketprice/constants/color_constant.dart';
 import 'package:myanmarmarketprice/models/item.dart';
-import 'package:myanmarmarketprice/models/location.dart';
 import '../../../common/routes/route_names.dart';
 import '../../../constants/ad_helper.dart';
 import '../../../controllers/vegetable_controller.dart';
@@ -11,7 +10,7 @@ import '../../../controllers/vegetable_controller.dart';
 // Items display in Myanmar with an icon; item.name stays the API enum value.
 const Map<String, String> vegetableDisplayNames = {
   'CONE': '🌽 ပြောင်းဖူး',
-  'PALM OIL': '🛢️ ပါမဆီ',
+  'PALM OIL': '🛢️ စားအုန်းဆီ',
   'PAW SAN MWE': '🍚 ပေါ်ဆန်းမွှေး',
   'PAW SAN YIN': '🍚 ပေါ်ဆန်းရင်',
   'MANAW THUKHA': '🍚 မနောသုခ',
@@ -77,41 +76,16 @@ class _VegetableListPageState extends State<VegetableListPage> {
               child: AdWidget(ad: _bannerAd!),
             ),
 
-          // Location Dropdown
+          // Vegetable prices are national wholesale quotes, so there is no
+          // location filter here - unlike fuel, every state sees the same row.
           GetBuilder<VegetableController>(
             init: controller,
             initState: (state) async {
               WidgetsBinding.instance.addPostFrameCallback((_) async {
-                await state.controller?.retrieveLocation();
-                await state.controller?.retrieveVegetable(marketId, state.controller!.locationId.value);
+                await state.controller?.retrieveVegetable(marketId, "");
               });
             },
-            builder: (_) {
-              return Padding(
-                padding: const EdgeInsets.all(12.0),
-                child: Obx(() {
-                  return DropdownButtonFormField<Location>(
-                    value: controller.locationList.firstWhereOrNull((l) => l.id == controller.locationId.value),
-                    items: controller.locationList.map((location) {
-                      return DropdownMenuItem(
-                        value: location,
-                        child: Text(location.state, style: TextStyle(fontSize: fontSize, color: Colors.black)),
-                      );
-                    }).toList(),
-                    decoration: const InputDecoration(
-                      labelText: 'Select Location',
-                      border: OutlineInputBorder(),
-                    ),
-                    onChanged: (val) {
-                      if (val != null) {
-                        controller.setLocationId(val.id);
-                        controller.retrieveVegetable(marketId, val.id);
-                      }
-                    },
-                  );
-                }),
-              );
-            },
+            builder: (_) => const SizedBox.shrink(),
           ),
 
           // Date
