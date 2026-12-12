@@ -21,8 +21,9 @@ class ConverterController extends GetxController {
   List<Item> get currencyItems =>
       items.where((item) => item.marketName == "Currency").toList();
 
-  List<Item> get goldItems =>
-      items.where((item) => item.marketName == "Gold Price").toList();
-
-  Item? getItemByName(String name) => items.firstWhereOrNull((item) => item.name == name);
+  // Resolve against the street Currency market only. The CBM Official Rate
+  // market duplicates USD/THB/etc. at official peg rates, so a lookup over
+  // every item would convert at CBM prices depending on row order.
+  Item? getItemByName(String name) =>
+      currencyItems.firstWhereOrNull((item) => item.name == name);
 }

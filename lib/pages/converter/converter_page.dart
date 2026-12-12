@@ -22,7 +22,6 @@ class _ConverterPageState extends State<ConverterPage> {
 
   String? fromItemName;
   String? toCurrencyItemName;
-  String? toGoldItemName;
   String errorMessage = '';
 
   final RxString _conversionType = 'buy'.obs;
@@ -41,9 +40,6 @@ class _ConverterPageState extends State<ConverterPage> {
       setState(() {
         fromItemName = controller.currencyItems.firstOrNull?.name;
         toCurrencyItemName = controller.currencyItems.lastOrNull?.name;
-        if (controller.goldItems.isNotEmpty) {
-          toGoldItemName = controller.goldItems.first.name;
-        }
         _updateToCurrencyField();
       });
     });
@@ -90,7 +86,7 @@ class _ConverterPageState extends State<ConverterPage> {
     final double errorFontSize = textScaler.scale(width * 0.04).clamp(12.0, 18.0);
     final double spacingHeight = height * 0.02;
 
-    if (controller.items.isEmpty || fromItemName == null || toCurrencyItemName == null || (controller.goldItems.isNotEmpty && toGoldItemName == null)) {
+    if (controller.items.isEmpty || fromItemName == null || toCurrencyItemName == null) {
       return const Center(child: CircularProgressIndicator());
     }
 
@@ -200,24 +196,6 @@ class _ConverterPageState extends State<ConverterPage> {
                   resultFontSize: resultFontSize,
                 ),
 
-                SizedBox(height: spacingHeight),
-
-                if (controller.goldItems.isNotEmpty && toGoldItemName != null)
-                  _buildConverterCard(
-                    label: "To Gold",
-                    currency: toGoldItemName!,
-                    onCurrencyChanged: (val) {
-                      setState(() {
-                        toGoldItemName = val;
-                        _updateToCurrencyField();
-                      });
-                    },
-                    value: _convertToItem(fromItemName!, toGoldItemName!, isGold: true),
-                    color: Colors.amber.shade100,
-                    items: controller.goldItems.map((e) => e.name).toList(),
-                    dropdownFontSize: dropdownFontSize,
-                    resultFontSize: resultFontSize,
-                  ),
               ],
             ),
           ),
@@ -328,7 +306,7 @@ class _ConverterPageState extends State<ConverterPage> {
     fromAmountController.text = result;
   }
 
-  String _convertToItem(String fromName, String toName, {bool isGold = false}) {
+  String _convertToItem(String fromName, String toName) {
     if (fromAmountController.text.trim().isEmpty) return "0.00";
 
     final input = double.tryParse(fromAmountController.text.replaceAll(',', ''));

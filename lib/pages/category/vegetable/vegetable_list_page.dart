@@ -8,6 +8,17 @@ import '../../../common/routes/route_names.dart';
 import '../../../constants/ad_helper.dart';
 import '../../../controllers/vegetable_controller.dart';
 
+// Items display in Myanmar with an icon; item.name stays the API enum value.
+const Map<String, String> vegetableDisplayNames = {
+  'CONE': '🌽 ပြောင်းဖူး',
+  'PALM OIL': '🛢️ ပါမဆီ',
+  'PAW SAN MWE': '🍚 ပေါ်ဆန်းမွှေး',
+  'PAW SAN YIN': '🍚 ပေါ်ဆန်းရင်',
+  'MANAW THUKHA': '🍚 မနောသုခ',
+  'ERAMIN': '🍚 ဧရာမင်း',
+  'RATANA TOE': '🍚 ရတနာတိုး',
+};
+
 class VegetableListPage extends StatefulWidget {
   const VegetableListPage({super.key});
 
@@ -202,7 +213,7 @@ class _VegetableListPageState extends State<VegetableListPage> {
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Expanded(child: Text(item.name, style: TextStyle(fontSize: fontSize, color: Colors.black))),
+                          Expanded(child: Text(vegetableDisplayNames[item.name] ?? item.name, style: TextStyle(fontSize: fontSize, color: Colors.black))),
                           Expanded(child: Text(item.unit, style: TextStyle(fontSize: fontSize, color: Colors.black), textAlign: TextAlign.center)),
                           Expanded(
                             child: Row(

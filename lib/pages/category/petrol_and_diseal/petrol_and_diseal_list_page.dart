@@ -203,16 +203,9 @@ class _PetrolAndDisealListPageState extends State<PetrolAndDisealListPage> {
                         children: [
                           Expanded(child: Text(item.name, style: TextStyle(fontSize: fontSize, color: Colors.black))),
                           Expanded(child: Text(item.unit, style: TextStyle(fontSize: fontSize, color: Colors.black), textAlign: TextAlign.center)),
-                          Expanded(
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Text(item.buyPrice.toStringAsFixed(2), style: TextStyle(fontSize: fontSize, color: Colors.black)),
-                                const SizedBox(width: 4),
-                                statusIcon,
-                              ],
-                            ),
-                          ),
+                          // Regulated retail prices carry a single value - the
+                          // stored buy and sell sides are identical - so one
+                          // column shows the price.
                           Expanded(
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.center,
@@ -249,8 +242,7 @@ class _PetrolAndDisealListPageState extends State<PetrolAndDisealListPage> {
         children: [
           Expanded(child: Text("FUEL", style: TextStyle(fontSize: fontSize, fontWeight: FontWeight.bold, color: Colors.black))),
           Expanded(child: Text("UNIT", style: TextStyle(fontSize: fontSize, fontWeight: FontWeight.bold, color: Colors.black), textAlign: TextAlign.center)),
-          Expanded(child: Text("BUY", style: TextStyle(fontSize: fontSize, fontWeight: FontWeight.bold, color: Colors.black), textAlign: TextAlign.center)),
-          Expanded(child: Text("SELL", style: TextStyle(fontSize: fontSize, fontWeight: FontWeight.bold, color: Colors.black), textAlign: TextAlign.center)),
+          Expanded(child: Text("PRICE", style: TextStyle(fontSize: fontSize, fontWeight: FontWeight.bold, color: Colors.black), textAlign: TextAlign.center)),
         ],
       ),
     );
