@@ -9,13 +9,18 @@ import '../../../controllers/vegetable_controller.dart';
 
 // Items display in Myanmar with an icon; item.name stays the API enum value.
 const Map<String, String> vegetableDisplayNames = {
-  'CONE': '🌽 ပြောင်းဖူး',
-  'PALM OIL': '🛢️ စားအုန်းဆီ',
   'PAW SAN MWE': '🍚 ပေါ်ဆန်းမွှေး',
-  'PAW SAN YIN': '🍚 ပေါ်ဆန်းရင်',
-  'MANAW THUKHA': '🍚 မနောသုခ',
-  'ERAMIN': '🍚 ဧရာမင်း',
-  'RATANA TOE': '🍚 ရတနာတိုး',
+  'POTATO': '🥔 အာလူး',
+  'ONION': '🧅 ကြက်သွန်နီ',
+  'GARLIC': '🧄 ကြက်သွန်ဖြူ',
+  'TOMATO': '🍅 ခရမ်းချဥ်သီး',
+  'GINGER': '🫚 ချင်း',
+  'CHILI': '🌶️ ငရုတ်သီး',
+  'CARROT': '🥕 မုန်လာဥနီ',
+  'EGGPLANT': '🍆 ခရမ်းသီး',
+  'CAULIFLOWER': '🥦 ပန်းဂေါ်ဖီ',
+  'CABBAGE': '🥬 ဂေါ်ဖီထုပ်',
+  'MUSHROOM': '🍄 မှို',
 };
 
 class VegetableListPage extends StatefulWidget {
@@ -189,16 +194,9 @@ class _VegetableListPageState extends State<VegetableListPage> {
                         children: [
                           Expanded(child: Text(vegetableDisplayNames[item.name] ?? item.name, style: TextStyle(fontSize: fontSize, color: Colors.black))),
                           Expanded(child: Text(item.unit, style: TextStyle(fontSize: fontSize, color: Colors.black), textAlign: TextAlign.center)),
-                          Expanded(
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Text(item.buyPrice.toStringAsFixed(2), style: TextStyle(fontSize: fontSize, color: Colors.black)),
-                                const SizedBox(width: 4),
-                                statusIcon,
-                              ],
-                            ),
-                          ),
+                          // City Mall retail prices carry a single value - the
+                          // stored buy and sell sides are identical - so one
+                          // column shows the price.
                           Expanded(
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.center,
@@ -235,8 +233,8 @@ class _VegetableListPageState extends State<VegetableListPage> {
         children: [
           Expanded(child: Text("VEGETABLE", style: TextStyle(fontSize: fontSize, fontWeight: FontWeight.bold, color: Colors.black))),
           Expanded(child: Text("UNIT", style: TextStyle(fontSize: fontSize, fontWeight: FontWeight.bold, color: Colors.black), textAlign: TextAlign.center)),
-          Expanded(child: Text("BUY", style: TextStyle(fontSize: fontSize, fontWeight: FontWeight.bold, color: Colors.black), textAlign: TextAlign.center)),
-          Expanded(child: Text("SELL", style: TextStyle(fontSize: fontSize, fontWeight: FontWeight.bold, color: Colors.black), textAlign: TextAlign.center)),
+          // Matches the row layout - vegetables show one price, not BUY/SELL.
+          Expanded(child: Text("PRICE", style: TextStyle(fontSize: fontSize, fontWeight: FontWeight.bold, color: Colors.black), textAlign: TextAlign.center)),
         ],
       ),
     );
