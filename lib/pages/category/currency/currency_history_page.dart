@@ -6,6 +6,7 @@ import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:myanmarmarketprice/common/extensions/context_extension.dart';
 import 'package:myanmarmarketprice/common/utils/currency_flag.dart';
 import 'package:myanmarmarketprice/common/utils/date_formation.dart';
+import 'package:myanmarmarketprice/common/utils/interstitial_ad_manager.dart';
 import 'package:myanmarmarketprice/common/widgets/custom_data_table.dart';
 import 'package:myanmarmarketprice/common/widgets/custom_loading.dart';
 import 'package:myanmarmarketprice/constants/ad_helper.dart';
@@ -26,6 +27,7 @@ class _CurrencyHistoryPageState extends State<CurrencyHistoryPage> {
   Timer? debounce;
 
   late final BannerAd topBanner;
+  final interstitialAdManager = InterstitialAdManager();
 
   @override
   void initState() {
@@ -37,6 +39,9 @@ class _CurrencyHistoryPageState extends State<CurrencyHistoryPage> {
       request: const AdRequest(),
       listener: const BannerAdListener(),
     )..load();
+
+    interstitialAdManager.load();
+    interstitialAdManager.showWhenReady();
 
     super.initState();
   }
@@ -73,6 +78,7 @@ class _CurrencyHistoryPageState extends State<CurrencyHistoryPage> {
     scrollController.dispose();
     debounce?.cancel();
     topBanner.dispose();
+    interstitialAdManager.dispose();
     super.dispose();
   }
 

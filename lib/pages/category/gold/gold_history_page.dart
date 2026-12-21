@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:myanmarmarketprice/common/extensions/context_extension.dart';
 import 'package:myanmarmarketprice/common/utils/date_formation.dart';
+import 'package:myanmarmarketprice/common/utils/interstitial_ad_manager.dart';
 import 'package:myanmarmarketprice/common/widgets/custom_data_table.dart';
 import 'package:myanmarmarketprice/common/widgets/custom_loading.dart';
 import 'package:myanmarmarketprice/constants/category_constant.dart';
@@ -25,6 +26,7 @@ class _GoldHistoryPageState extends State<GoldHistoryPage> {
   Timer? debounce;
 
   late final BannerAd _topBanner;
+  final interstitialAdManager = InterstitialAdManager();
 
   @override
   void initState() {
@@ -37,6 +39,9 @@ class _GoldHistoryPageState extends State<GoldHistoryPage> {
       request: const AdRequest(),
       listener: const BannerAdListener(),
     )..load();
+
+    interstitialAdManager.load();
+    interstitialAdManager.showWhenReady();
   }
 
   void onScroll() async {
@@ -69,6 +74,7 @@ class _GoldHistoryPageState extends State<GoldHistoryPage> {
     scrollController.dispose();
     debounce?.cancel();
     _topBanner.dispose();
+    interstitialAdManager.dispose();
     super.dispose();
   }
 

@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart'; // <-- Added
 import 'package:myanmarmarketprice/common/extensions/context_extension.dart';
 import 'package:myanmarmarketprice/common/utils/date_formation.dart';
+import 'package:myanmarmarketprice/common/utils/interstitial_ad_manager.dart';
 import 'package:myanmarmarketprice/common/widgets/custom_data_table.dart';
 import 'package:myanmarmarketprice/common/widgets/custom_loading.dart';
 import 'package:myanmarmarketprice/constants/category_constant.dart';
@@ -29,12 +30,15 @@ class _PetrolAndDisealHistoryPageState
   Timer? debounce;
 
   BannerAd? _bannerAd;
+  final interstitialAdManager = InterstitialAdManager();
 
   @override
   void initState() {
     scrollController.addListener(onScroll);
     super.initState();
     _loadBannerAd();
+    interstitialAdManager.load();
+    interstitialAdManager.showWhenReady();
   }
 
   void _loadBannerAd() {
@@ -86,6 +90,7 @@ class _PetrolAndDisealHistoryPageState
     scrollController.dispose();
     debounce?.cancel();
     _bannerAd?.dispose();
+    interstitialAdManager.dispose();
     super.dispose();
   }
 

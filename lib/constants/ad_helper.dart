@@ -4,9 +4,9 @@ class AdHelper {
   // test ad unit IDs ca-app-pub-3940256099942544/6300978111
   static String get banner1Id {
     if (Platform.isAndroid) {
-      return 'ca-app-pub-5381552973021157/9632161988';
+      return 'ca-app-pub-3550184481313879/5347979146';
     } else if (Platform.isIOS) {
-      return 'ca-app-pub-5381552973021157/9632161988';
+      return 'ca-app-pub-3550184481313879/5347979146';
     } else {
       throw UnsupportedError('Unsupported platform');
     }
@@ -14,9 +14,9 @@ class AdHelper {
 
     static String get banner2Id {
     if (Platform.isAndroid) {
-      return 'ca-app-pub-5381552973021157/2402772175';
+      return 'ca-app-pub-3550184481313879/2337159656';
     } else if (Platform.isIOS) {
-      return 'ca-app-pub-5381552973021157/2402772175';
+      return 'ca-app-pub-3550184481313879/2337159656';
     } else {
       throw UnsupportedError('Unsupported platform');
     }
@@ -24,9 +24,9 @@ class AdHelper {
 
     static String get banner3Id {
     if (Platform.isAndroid) {
-      return 'ca-app-pub-5381552973021157/2485133858';
+      return 'ca-app-pub-3550184481313879/7014771268';
     } else if (Platform.isIOS) {
-      return 'ca-app-pub-5381552973021157/2485133858';
+      return 'ca-app-pub-3550184481313879/7014771268';
     } else {
       throw UnsupportedError('Unsupported platform');
     }
@@ -34,9 +34,9 @@ class AdHelper {
 
   static String get interstitialAdUnitId {
     if (Platform.isAndroid) {
-      return 'ca-app-pub-3550184481313879/9229650692';
+      return 'ca-app-pub-3550184481313879/1053510918';
     } else if (Platform.isIOS) {
-      return 'ca-app-pub-3550184481313879/9229650692';
+      return 'ca-app-pub-3550184481313879/1053510918';
     } else {
       throw UnsupportedError('Unsupported platform');
     }
