@@ -10,6 +10,7 @@ import 'package:myanmarmarketprice/common/widgets/custom_data_table.dart';
 import 'package:myanmarmarketprice/common/widgets/custom_loading.dart';
 import 'package:myanmarmarketprice/constants/category_constant.dart';
 import 'package:myanmarmarketprice/constants/color_constant.dart';
+import 'package:myanmarmarketprice/pages/category/widgets/item_price_history_chart.dart';
 import 'package:myanmarmarketprice/constants/ad_helper.dart';
 
 import '../../../controllers/gold_controller.dart';
@@ -115,6 +116,10 @@ class _GoldHistoryPageState extends State<GoldHistoryPage> {
                     height: _topBanner.size.height.toDouble(),
                     alignment: Alignment.center,
                     child: AdWidget(ad: _topBanner),
+                  ),
+                  ItemPriceHistoryChart(
+                    itemId: arguments["itemId"],
+                    locationId: arguments["locationId"],
                   ),
                   Expanded(
                     child: Stack(

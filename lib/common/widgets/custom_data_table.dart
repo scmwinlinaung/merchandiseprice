@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get_utils/src/extensions/context_extensions.dart';
+import 'package:intl/intl.dart';
 import 'package:myanmarmarketprice/common/extensions/context_extension.dart';
 import 'package:myanmarmarketprice/common/utils/date_formation.dart';
 import '../../constants/color_constant.dart';
@@ -14,6 +15,15 @@ class CustomDataTable extends StatelessWidget {
       required this.headers,
       required this.items,
       required this.unit});
+
+  /// Comma-grouped currency format (e.g. "9,930,000"). A zero-width space
+  /// is added after each comma so long prices can still wrap to the next
+  /// line instead of overflowing.
+  String _formatPrice(double price) {
+    const zeroWidthSpace = '​';
+    final formatted = NumberFormat('#,##0.##').format(price);
+    return formatted.replaceAll(',', ',$zeroWidthSpace');
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -55,7 +65,11 @@ class CustomDataTable extends StatelessWidget {
                     : Colors.transparent,
               ),
               width: context.screenWidth,
-              height: context.screenHeight * 0.05,
+              // Grows with wrapped price text instead of clipping it.
+              constraints: BoxConstraints(
+                minHeight: context.screenHeight * 0.05,
+              ),
+              alignment: Alignment.center,
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
@@ -88,12 +102,14 @@ class CustomDataTable extends StatelessWidget {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Text(
-                          items[j].buyPrice.toString(),
-                          style: Theme.of(context)
-                              .textTheme
-                              .bodyMedium!
-                              .copyWith(fontSize: context.textScaleFactor * 14,  color: Colors.black,),
+                        Flexible(
+                          child: Text(
+                            _formatPrice(items[j].buyPrice),
+                            style: Theme.of(context)
+                                .textTheme
+                                .bodyMedium!
+                                .copyWith(fontSize: context.textScaleFactor * 14,  color: Colors.black,),
+                          ),
                         ),
                         if (items[j].status == Status.UP)
                           const Icon(
@@ -121,12 +137,14 @@ class CustomDataTable extends StatelessWidget {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Text(
-                          items[j].sellPrice.toString(),
-                          style: Theme.of(context)
-                              .textTheme
-                              .bodyMedium!
-                              .copyWith(fontSize: context.textScaleFactor * 14,   color: Colors.black,),
+                        Flexible(
+                          child: Text(
+                            _formatPrice(items[j].sellPrice),
+                            style: Theme.of(context)
+                                .textTheme
+                                .bodyMedium!
+                                .copyWith(fontSize: context.textScaleFactor * 14,   color: Colors.black,),
+                          ),
                         ),
                         if (items[j].status == Status.UP)
                           const Icon(

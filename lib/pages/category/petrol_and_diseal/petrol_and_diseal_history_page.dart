@@ -10,6 +10,7 @@ import 'package:myanmarmarketprice/common/widgets/custom_data_table.dart';
 import 'package:myanmarmarketprice/common/widgets/custom_loading.dart';
 import 'package:myanmarmarketprice/constants/category_constant.dart';
 import 'package:myanmarmarketprice/constants/color_constant.dart';
+import 'package:myanmarmarketprice/pages/category/widgets/item_price_history_chart.dart';
 
 import '../../../constants/ad_helper.dart';
 import '../../../controllers/petrol_and_diseal_controller.dart';
@@ -112,6 +113,10 @@ class _PetrolAndDisealHistoryPageState
               height: _bannerAd!.size.height.toDouble(),
               child: AdWidget(ad: _bannerAd!),
             ),
+          ItemPriceHistoryChart(
+            itemId: arguments["itemId"],
+            locationId: arguments["locationId"],
+          ),
           Expanded(
             child: GetBuilder<PetrolAndDisealController>(
               init: petrolAndDisealController,

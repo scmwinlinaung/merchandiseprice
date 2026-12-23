@@ -12,6 +12,7 @@ import 'package:myanmarmarketprice/common/widgets/custom_loading.dart';
 import 'package:myanmarmarketprice/constants/ad_helper.dart';
 import 'package:myanmarmarketprice/constants/category_constant.dart';
 import 'package:myanmarmarketprice/constants/color_constant.dart';
+import 'package:myanmarmarketprice/pages/category/widgets/item_price_history_chart.dart';
 
 import '../../../controllers/currency_controller.dart';
 
@@ -120,6 +121,10 @@ class _CurrencyHistoryPageState extends State<CurrencyHistoryPage> {
                       width: topBanner.size.width.toDouble(),
                       height: topBanner.size.height.toDouble(),
                       child: AdWidget(ad: topBanner),
+                    ),
+                    ItemPriceHistoryChart(
+                      itemId: arguments["itemId"],
+                      locationId: arguments["locationId"],
                     ),
                     Expanded(
                       child: ListView.builder(

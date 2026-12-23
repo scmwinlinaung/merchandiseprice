@@ -45,8 +45,14 @@ class InterstitialAdManager {
     _ad = null;
     _wantShow = false;
     ad.fullScreenContentCallback = FullScreenContentCallback(
-      onAdDismissedFullScreenContent: (ad) => ad.dispose(),
-      onAdFailedToShowFullScreenContent: (ad, error) => ad.dispose(),
+      onAdDismissedFullScreenContent: (ad) {
+        ad.dispose();
+        load(); // Reload so the next request has an ad ready.
+      },
+      onAdFailedToShowFullScreenContent: (ad, error) {
+        ad.dispose();
+        load();
+      },
     );
     ad.show();
   }

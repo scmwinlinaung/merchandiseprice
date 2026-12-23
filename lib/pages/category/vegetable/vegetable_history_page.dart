@@ -10,6 +10,7 @@ import 'package:myanmarmarketprice/common/widgets/custom_data_table.dart';
 import 'package:myanmarmarketprice/common/widgets/custom_loading.dart';
 import 'package:myanmarmarketprice/constants/category_constant.dart';
 import 'package:myanmarmarketprice/constants/color_constant.dart';
+import 'package:myanmarmarketprice/pages/category/widgets/item_price_history_chart.dart';
 
 import '../../../controllers/vegetable_controller.dart';
 import '../../../constants/ad_helper.dart'; // <-- Added for ad unit ID
@@ -105,6 +106,10 @@ class _VegetableHistoryPageState extends State<VegetableHistoryPage> {
               height: _bannerAd!.size.height.toDouble(),
               child: AdWidget(ad: _bannerAd!),
             ),
+          ItemPriceHistoryChart(
+            itemId: arguments["itemId"],
+            locationId: arguments["locationId"],
+          ),
           Expanded(
             child: GetBuilder<VegetableController>(
               init: vegetableController,
