@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:get/get.dart';
+import 'package:in_app_review/in_app_review.dart';
 import 'package:myanmarmarketprice/constants/ad_helper.dart';
 import 'package:myanmarmarketprice/constants/app_constant.dart';
 import 'package:myanmarmarketprice/pages/category/widgets/category_item.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart'; // Import url_launcher
 
 import '../../controllers/category_controller.dart';
@@ -53,6 +55,39 @@ class _CategoryPageState extends State<CategoryPage> {
           ),
         )..load();
       }
+    }
+  }
+
+  Future<void> _rateApp() async {
+    try {
+      // Opens the Play Store listing page for the current package.
+      await InAppReview.instance.openStoreListing();
+    } catch (_) {
+      final url = Uri.parse(AppConstant.playStoreUrl);
+      if (!await launchUrl(url, mode: LaunchMode.externalApplication)) {
+        Get.snackbar(
+          'Error',
+          'Could not open the Play Store',
+          snackPosition: SnackPosition.BOTTOM,
+        );
+      }
+    }
+  }
+
+  Future<void> _shareApp() async {
+    try {
+      await SharePlus.instance.share(
+        ShareParams(
+          title: AppConstant.appName,
+          text: AppConstant.appShareText,
+        ),
+      );
+    } catch (_) {
+      Get.snackbar(
+        'Error',
+        'Could not open the share sheet',
+        snackPosition: SnackPosition.BOTTOM,
+      );
     }
   }
 
@@ -120,8 +155,40 @@ class _CategoryPageState extends State<CategoryPage> {
                             .fadeIn(duration: 600.ms)
                             .slideY(begin: 0.3),
                       ),
-                    // Privacy Policy button
+                    // Rate, Share and Privacy Policy buttons
                     const SizedBox(height: 10),
+                    TextButton(
+                      onPressed: _rateApp,
+                      child: const Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Icon(Icons.star_rate_outlined, color: Colors.blue),
+                          SizedBox(width: 8),
+                          Text(
+                            'Rate App',
+                            style: TextStyle(
+                              color: Colors.blue,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    TextButton(
+                      onPressed: _shareApp,
+                      child: const Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Icon(Icons.share_outlined, color: Colors.blue),
+                          SizedBox(width: 8),
+                          Text(
+                            'Share App',
+                            style: TextStyle(
+                              color: Colors.blue,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
                     TextButton(
                       onPressed: () async {
                         final url = Uri.parse(AppConstant.privacyPolicyUrl);
